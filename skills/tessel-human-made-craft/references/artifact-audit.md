@@ -1,6 +1,6 @@
 # Artifact Audit
 
-Audit before selecting a pass, before calling an asset done, and before export. Judge the asset itself against its contract. For sky, apply [sky-assets.md](sky-assets.md) in addition to this checklist.
+Audit before selecting a pass, before calling an asset done, and before export. Judge the asset itself against its contract.
 
 ## Three scales
 

@@ -24,7 +24,6 @@ Use only when the active tool is Tessel MCP. Other tools keep the same contract 
 - `mesh_validate_topology` and `mesh_preflight` are part of the audit, not optional polish.
 - Use `scene_batch` only when the batch is atomic and placeholders are verified against the active schema.
 - After export, re-inspect the exported glb visually. Scene state alone is not a render check.
-- For skydomes, keep the sky light-field rules from the Tessel craft skill if installed.
 
 ## Smallest sufficient set
 

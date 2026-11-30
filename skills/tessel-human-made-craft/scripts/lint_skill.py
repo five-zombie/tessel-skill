@@ -65,7 +65,6 @@ REQUIRED_TOKENS = {
         "Wrong medium grammar",
         "Reference-as-standard drift",
         "Source-of-truth contradiction",
-        "sky-assets.md",
     ],
     "references/craft-contract.md": [
         "Assumptions",
@@ -95,7 +94,6 @@ REQUIRED_TOKENS = {
     "references/artifact-audit.md": [
         "Source of truth",
         "Definition of done",
-        "sky-assets.md",
     ],
     "references/stop-condition-templates.md": [
         "Stop-Condition Templates",

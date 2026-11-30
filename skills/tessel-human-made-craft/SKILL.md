@@ -55,13 +55,13 @@ Keep one medium grammar per asset (step 2). Consult a companion only when its sp
 
 ### 0. Diagnose the generative failure modes first
 
-Before asking about style, name what an AI agent would do by default for this brief — duplicate a module to fill space, mirror a character to "complete" it, bevel every edge, scatter uniform noise, over-center the subject, or choose the easiest medium instead of the brief's medium — and decide which moves are **forbidden by cause**. For sky, the default tell is a blue gradient plus scattered cloud stamps; treat sky as a light field instead (see [sky-assets.md](references/sky-assets.md)).
+Before asking about style, name what an AI agent would do by default for this brief — duplicate a module to fill space, mirror a character to "complete" it, bevel every edge, scatter uniform noise, over-center the subject, or choose the easiest medium instead of the brief's medium — and decide which moves are **forbidden by cause**.
 
 Mirroring is a legitimate tool: use it for bilateral subjects and as a baseline to be intentionally broken, never as a default shortcut for an asymmetric subject. Write the forbidden and permitted moves into the craft contract in step 3. See [ai-failure-modes.md](references/ai-failure-modes.md).
 
 ### 1. Resolve the brief (do not invent)
 
-Capture: audience, final placement and crop, dimensions, mode (`pixel` / `voxel` / `lowpoly` / `character`; sky is usually `pixel` texture or `lowpoly` skydome), subject and specific action, emotional register, palette constraints, non-negotiable content, and **assumptions**. If a decisive item is missing, ask the user before building. Do not fill gaps with generic "high quality" adjectives. If an assumption would decide identity, crop, handedness, era, or culture, it is decisive — ask.
+Capture: audience, final placement and crop, dimensions, mode (`pixel` / `voxel` / `lowpoly` / `character`), subject and specific action, emotional register, palette constraints, non-negotiable content, and **assumptions**. If a decisive item is missing, ask the user before building. Do not fill gaps with generic "high quality" adjectives. If an assumption would decide identity, crop, handedness, era, or culture, it is decisive — ask.
 
 Call `scene_inspect` to see the current scene, then `scene_set_mode` to lock the intended mode.
 
@@ -99,12 +99,12 @@ Every choice must be explainable as capture, craft, story, or function. A choice
 2. **Cap tool exploration.** Choose the smallest sufficient tool set for the current pass. Do not explore every tool definition just because it exists.
 3. **Work in passes.** Silhouette → major forms → joints/mechanics → surface marks → animation → audit → export. Use `scene_batch` for atomic multi-call passes and `$N.field` placeholders to carry returned `node_id`s forward.
 4. **Inspect between passes.** `pixel_inspect`, `voxel_inspect`, `mesh_inspect`, `mesh_list_vertices`, `character_inspect_weights`, `character_sample_pose`, `scene_inspect`. Do not stack blind mutations.
-5. **Apply causal irregularity only.** Put wear where hands, weather, friction, gravity, or assembly would create it. Use mirror flags only where the subject itself is symmetric. Keep quiet regions quiet. See the playbook for mode-specific tool mappings and [sky-assets.md](references/sky-assets.md) for sky.
+5. **Apply causal irregularity only.** Put wear where hands, weather, friction, gravity, or assembly would create it. Use mirror flags only where the subject itself is symmetric. Keep quiet regions quiet. See the playbook for mode-specific tool mappings.
 6. **Preserve approvals.** Once the user approves a silhouette or master, freeze its geometry, composition, camera, and non-target regions. Change one localized region at a time; use `history_undo` if a pass drifts.
 
 ### 5. Audit before export
 
-Audit at three scales and by material region: silhouette at a glance, composition and medium consistency at normal size, then high-risk details (hands, face, joints, seams, tool contact, text) enlarged. Use `viewport_set_shading_mode` with `silhouette_check` and `luminance_value_check`, plus `viewport_screenshot` or `viewport_render_turntable_gif`, and `mesh_validate_topology` / `mesh_preflight` for low-poly. Apply [artifact-audit.md](references/artifact-audit.md), the symptom catalog in [visual-ai-tells.md](references/visual-ai-tells.md), and [sky-assets.md](references/sky-assets.md) for sky.
+Audit at three scales and by material region: silhouette at a glance, composition and medium consistency at normal size, then high-risk details (hands, face, joints, seams, tool contact, text) enlarged. Use `viewport_set_shading_mode` with `silhouette_check` and `luminance_value_check`, plus `viewport_screenshot` or `viewport_render_turntable_gif`, and `mesh_validate_topology` / `mesh_preflight` for low-poly. Apply [artifact-audit.md](references/artifact-audit.md), the symptom catalog in [visual-ai-tells.md](references/visual-ai-tells.md).
 
 If you cannot visually inspect the rendered result, do not claim the audit passed: ask the user to confirm the three scales. Querying scene state is not a substitute for looking at the asset.
 
@@ -162,4 +162,4 @@ Reject or repair when any of these remain:
 
 When translating the brief into tool arguments or a Direct AI prompt, use observable causes instead of quality soup. Avoid "masterpiece, stunning, ultra-detailed, 8K, HDR, cinematic" as substitutes for decisions. Describe who/what, doing what, where, viewed from where, under what motivated light, through which medium, with which material consequences. "Handmade"/"human-made-feel" is only allowed when the contract says what visible decisions produce it.
 
-A concrete translation looks like: brief sentence → contract line → smallest tool pass → audit check. The worked example in [tests/brief-to-contract.md](tests/brief-to-contract.md) uses a dusk sky texture.
+A concrete translation looks like: brief sentence → contract line → smallest tool pass → audit check. The worked example in [tests/brief-to-contract.md](tests/brief-to-contract.md) shows the full translation.

@@ -2,7 +2,7 @@
 
 Write this contract before the first mutating tool call. It is the record of decisions that make the asset read as intentionally authored; if a line cannot be justified as capture, craft, story, or function, delete it.
 
-Derive the contract from the user's request, the current scene, and the failure-mode audit in [ai-failure-modes.md](ai-failure-modes.md); for sky, also [sky-assets.md](sky-assets.md).
+Derive the contract from the user's request, the current scene, and the failure-mode audit in [ai-failure-modes.md](ai-failure-modes.md)
 
 ```text
 Intent: <what the asset communicates and why it exists>
@@ -28,7 +28,7 @@ Provenance: <AI-assisted; describe the workflow truthfully>
 
 - **Assumptions are not silent.** If an assumption decides identity, crop, handedness, era, or culture, ask before building. Record confirmed assumptions in the contract; never promote a guess to a fact.
 - **Capture vs craft comes first.** Capture means the asset follows a reality rule given by the brief or observation (for example, dusk light coming from a low sun). Craft means the asset is deliberately made or assembled (for example, hand-placed pixels). Wear, dirt, chips, ink weight, and hand marks require a cause that the stated source of truth can produce. A pristine manufactured object does not get random distress.
-- **Irregularity is evidence of process, not decoration.** Wear belongs where hands, weather, friction, gravity, or time would create it. Fabric creases at joints; pigment pools at wet edges; a tool marks the side it is used from. For sky, cloud irregularity comes from wind, altitude, and distance, not scattered stamps.
+- **Irregularity is evidence of process, not decoration.** Wear belongs where hands, weather, friction, gravity, or time would create it. Fabric creases at joints; pigment pools at wet edges; a tool marks the side it is used from.
 - **Keep quiet regions quiet.** Uniform micro-detail, universal sharpness, and evenly distributed distress read as procedural.
 - **Mirror is a baseline, not a finish.** List exactly where bilateral symmetry is justified and which causal details break it. See the mirror tests in the failure-mode reference.
 - **Duplication must be varied by cause.** Repetition is allowed when manufacture or pattern explains it; each copy still gets a reason for its specific scale, angle, wear, or placement.

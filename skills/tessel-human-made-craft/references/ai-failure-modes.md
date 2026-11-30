@@ -2,7 +2,7 @@
 
 Diagnose these **before** the brief is turned into tool calls. The question is not "does this look detailed?" but "would a human have made this decision, and why?"
 
-This standard is defined here, from cause. For sky-specific causes, read [sky-assets.md](sky-assets.md).
+This standard is defined here, from cause.
 
 ## 1. Duplication — copy-paste used as design
 
@@ -63,7 +63,6 @@ For the full symptom catalog by composition, anatomy, lighting, texture, medium,
 - **Reference-as-standard drift.** Treating a user reference's exact arrangement as the target. References inform principles only; permission is session-local.
 - **Silent decisive assumption.** Filling identity, crop, handedness, era, or culture with a guess. If it decides the silhouette or meaning, ask.
 - **Source-of-truth contradiction.** Adding wear, dirt, or hand marks to a surface whose stated source of truth cannot produce them. Capture and craft decisions come before surface marks.
-- **Sky default tell.** A generic blue gradient plus scattered cloud stamps, or mirrored weather. See [sky-assets.md](sky-assets.md) for cause-based repair.
 - **Uniform detail.** Micro-noise, bevel, texel density, or roughness applied everywhere. Silence in some regions is authored; uniformity is procedural.
 - **Generic bevel.** `mesh_bevel` on every edge regardless of whether the object was manufactured or carved. Prefer selective `mesh_inset_face` / `mesh_extrude_face` / `mesh_add_modifier` with intent.
 - **Over-centering and generic camera.** Subject dead-center, iso view by reflex, no crop or negative-space decision. Use `camera_set_pose` / `camera_preset` deliberately; use `viewport_screenshot` to verify.
@@ -74,7 +73,7 @@ For the full symptom catalog by composition, anatomy, lighting, texture, medium,
 
 ## Detection protocol (first pass of every session)
 
-1. Write the AI's likely default move for this brief in one sentence, including the likely wrong medium and, for sky, gradient-plus-stamps.
+1. Write the AI's likely default move for this brief in one sentence, including the likely wrong medium.
 2. Mark it **permitted** only if a cause exists in the subject's physics, manufacture, anatomy, story, or stated light source.
 3. Decide capture vs craft, then put the decision in the contract: `No mirror_* on <region>; duplication permitted for <elements> only, varied by <attribute>; medium = <mode>; references = principles only.`
 4. Verify with `scene_inspect`, `pixel_inspect` / `voxel_inspect` / `mesh_inspect`, `character_inspect_clip`, `silhouette_check`, and `luminance_value_check`. Scene state alone is not visual proof; ask the user to confirm if you cannot see the render.
