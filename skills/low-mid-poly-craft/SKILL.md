@@ -27,10 +27,13 @@ Read supporting references as needed:
 - [silhouette-and-proportion.md](references/silhouette-and-proportion.md) for mass, signature, groundedness, and authored asymmetry.
 - [facet-and-edge-strategy.md](references/facet-and-edge-strategy.md) for facet hierarchy, planar regions, bevels, and hard/soft edges.
 - [edge-map-template.md](references/edge-map-template.md) to turn edge strategy into an auditable per-region table.
+- [joint-patterns.md](references/joint-patterns.md) before building any hinge, dial, elbow, arch corner, or cloth contact.
 - [topology-budget.md](references/topology-budget.md) for quads, tris, poles, n-gons, and deformation zones.
 - [material-and-shading.md](references/material-and-shading.md) for material count, vertex colors, and normal strategy.
+- [platform-and-lod.md](references/platform-and-lod.md) when the mesh is engine-bound or uses LODs.
 - [lowpoly-tells.md](references/lowpoly-tells.md) when auditing: symptoms by silhouette, facets, topology, shading, and workflow.
 - [lowpoly-audit.md](references/lowpoly-audit.md) before repair passes and before export.
+- [audit-scorecard.md](references/audit-scorecard.md) to score the three audit levels before export.
 - [repair-playbook.md](references/repair-playbook.md) when a specific failure appears: exact next pass, not a guess.
 - [stop-condition-templates.md](references/stop-condition-templates.md) when a session must stop.
 - [tessel-module.md](references/tessel-module.md) only if the active tool is Tessel MCP.
@@ -48,6 +51,19 @@ Use a **localized route** for one bounded technical fix with an exact node/face/
 4. Still obey non-negotiable rules, recheck budget, and audit before export.
 
 Escalate to full workflow if silhouette, proportion, symmetry, material identity, or an approved master would change.
+
+## Companion routing
+
+Pair this skill with another only when the request crosses that skill's boundary. No skill depends on another.
+
+| Signal | Companion | Scope |
+| --- | --- | --- |
+| Material response, substrate, process, or vertex-color intent | `texture-intent-contract` | surface decisions only |
+| Full asset audit before export, across craft domains | `tessel-human-made-craft` | audit only |
+| User asks to polish, clean up, or fix an existing mesh | `repair-intent-gate` | repair intent gate only |
+| Tessel tool names or schemas are needed | `tessel-module.md` in this skill | tool mapping only |
+
+Do not load a companion for a bounded technical fix that this skill already covers.
 
 ## Step 0 — diagnose before modeling
 
@@ -122,14 +138,27 @@ One deliberate pass at a time; inspect between passes:
 3. Facet allocation — macro planes first, then meso turns where the form changes.
 4. Edge strategy — set hard/soft per true crease; bevel only catch-light edges.
 5. Material separation — distinct response per material, vertex colors for local causality.
-6. Topology cleanup — remove n-gons at joints, move poles off silhouette, check deformation zones.
-7. Budget check and turntable audit.
+6. Topology cleanup — use [joint-patterns.md](references/joint-patterns.md) at each joint; remove n-gons, move poles off silhouette, check deformation zones.
+7. Budget check and turntable audit — score all three levels with [audit-scorecard.md](references/audit-scorecard.md).
 
 Never regenerate the whole mesh for a localized drift; undo the pass and restate invariants.
 
 ## Audit and stop
 
 Audit at three levels: **target-size read**, **turntable / rotated view**, and **topology + budget check**. See [lowpoly-audit.md](references/lowpoly-audit.md). If you cannot see the render and the user has not confirmed, the audit item is `no`.
+
+Score the audit before export:
+
+```text
+## Audit score
+
+Target-size read: <0-100>
+Turntable read: <0-100>
+Topology + budget: <0-100>
+Verification: seen / user-confirmed / none
+```
+
+Pass requires overall 80 or above, no level below 60, and verification of `seen` or `user-confirmed`. Run `python3 scripts/score_audit.py <audit-report>`. A failed score means no export.
 
 Use [stop-condition-templates.md](references/stop-condition-templates.md) for exact wording when the brief is incoherent, budget or screen size is missing, reference permission is unclear, the render is invisible, a living-artist style is requested, or a localized fix escalates into a design change. Do not hide a stopped condition with texture or bloom.
 
@@ -145,7 +174,7 @@ All ten must be `yes`:
 6. Hard/soft edges assigned by crease logic, not blanket flat or smooth.
 7. Mirror and duplication decisions are causal.
 8. Topology clean at joints and silhouette; budget respected.
-9. Turntable audit passed and materials stay distinct when rotated.
+9. Audit scorecard passed: overall 80+, no level below 60, verification recorded; materials distinct on turntable.
 10. Provenance states AI-assisted; no example or contoh low-poly asset was used as a standard.
 
 ## Hard failures
@@ -156,6 +185,8 @@ All ten must be `yes`:
 - Uniform bevel, uniform flat shading, or uniform smoothing.
 - Random displacement called handmade.
 - Mirrored detail on a handed object.
+- N-gon at a joint or pole on the silhouette.
+- Export without a passing audit scorecard.
 - Final render never seen or user-confirmed.
 
 ## Prompt discipline

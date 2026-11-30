@@ -50,6 +50,14 @@ jobs:
             python3 -B skills/low-mid-poly-craft/scripts/check_contract.py "$contract" || exit 1
           done
 
+      - name: Score low-mid poly audits
+        run: |
+          for report in skills/low-mid-poly-craft/tests/camera-prop.md \
+                        skills/low-mid-poly-craft/tests/character-bust.md \
+                        skills/low-mid-poly-craft/tests/stone-arch.md; do
+            python3 -B skills/low-mid-poly-craft/scripts/score_audit.py "$report" || exit 1
+          done
+
       - name: Validate repair intent plans
         run: |
           for plan in skills/repair-intent-gate/tests/building-facade.md \

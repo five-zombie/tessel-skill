@@ -8,7 +8,7 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
 
 - `tessel-human-made-craft` — guides AI agents designing assets through Tessel MCP from the first prompt, so results read as intentionally authored instead of generatively uniform. Diagnoses duplication and mirroring first, writes a causal craft contract before the first mutation, and audits before export. Bundled example assets and showcase sky assets are never the standard.
 - `texture-intent-contract` — generic texture/material skill. Forces substrate, process, history, scale, tiling, and light-response decisions before any texture mark, then audits at three distances. Tool-agnostic with an optional Tessel MCP module. Example textures are never the standard.
-- `low-mid-poly-craft` — generic low-poly skill for "mid feel but low poly". Declares polygon budget and target screen size first, spends facets on silhouette and joints, controls hard/soft edges, and audits at target size, turntable, and topology. Example low-poly assets are never the standard.
+- `low-mid-poly-craft` — generic low-poly skill for "mid feel but low poly". Declares polygon budget and target screen size first, spends facets on silhouette and joints, controls hard/soft edges, scores the three-level audit from 0-100, and covers joint loops and platform LODs. Example low-poly assets are never the standard.
 - `repair-intent-gate` — generic gate for repair requests. Mirrors user intent with a 0-100 confidence score, rejects invented assumptions, locks the hero camera, records face identity, and blocks transform-as-polish before any mutation.
 
 ## Repository layout
@@ -65,18 +65,22 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
         ├── SKILL.md
         ├── agents/openai.yaml
         ├── references/
+        │   ├── audit-scorecard.md
         │   ├── edge-map-template.md
         │   ├── facet-and-edge-strategy.md
+        │   ├── joint-patterns.md
         │   ├── lowpoly-audit.md
         │   ├── lowpoly-tells.md
         │   ├── material-and-shading.md
         │   ├── perceived-density.md
+        │   ├── platform-and-lod.md
         │   ├── repair-playbook.md
         │   ├── silhouette-and-proportion.md
         │   ├── stop-condition-templates.md
         │   ├── tessel-module.md
         │   └── topology-budget.md
         ├── scripts/check_contract.py
+        ├── scripts/score_audit.py
         ├── scripts/lint_skill.py
         ├── tests/
         │   ├── README.md
@@ -138,6 +142,7 @@ python3 skills/tessel-human-made-craft/scripts/lint_skill.py
 python3 skills/texture-intent-contract/scripts/lint_skill.py
 python3 skills/low-mid-poly-craft/scripts/lint_skill.py
 python3 skills/low-mid-poly-craft/scripts/check_contract.py skills/low-mid-poly-craft/tests/camera-prop.md
+python3 skills/low-mid-poly-craft/scripts/score_audit.py skills/low-mid-poly-craft/tests/camera-prop.md
 python3 skills/repair-intent-gate/scripts/lint_skill.py
 python3 skills/repair-intent-gate/scripts/check_repair_intent.py skills/repair-intent-gate/tests/building-facade.md
 ```

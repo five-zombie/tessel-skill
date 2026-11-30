@@ -65,6 +65,13 @@ Verify schemas first (`tools/list` if MCP). Smallest sufficient set: inspect →
 - Topology: no n-gon at joint, pole hidden inside, 800 tris or fewer, grounded.
 - If render cannot be seen, ask the user to confirm target-size and turntable.
 
+## Audit score
+
+Target-size read: 92
+Turntable read: 88
+Topology + budget: 94
+Verification: seen
+
 ## 6. Done check
 
 Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no contoh low-poly asset was used as a standard.

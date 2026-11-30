@@ -10,6 +10,21 @@ Audit before selecting a repair pass, before calling a mesh done, and after expo
 
 If you cannot see the render and the user has not confirmed levels 1 and 2, those items are `no`. Scene state alone is not proof.
 
+## Scored audit
+
+Convert the three levels into numbers before export. See [audit-scorecard.md](audit-scorecard.md) for the rubric.
+
+```text
+## Audit score
+
+Target-size read: <0-100>
+Turntable read: <0-100>
+Topology + budget: <0-100>
+Verification: seen / user-confirmed / none
+```
+
+Weights are 40 / 30 / 30. Pass requires overall 80 or above, no level below 60, and verification of `seen` or `user-confirmed`. Run `python3 scripts/score_audit.py <audit-report>`. A failed score routes to the repair playbook by failed level. Do not carry a previous score forward after a repair.
+
 ## Region re-check
 
 For every region in the contract:

@@ -5,7 +5,8 @@ Usage:
     python3 scripts/lint_skill.py [skill_root]
 
 Checks structure, relative links, required concepts, eval coverage, Trigger/Then
-pairs, and that no file treats contoh low-poly or example meshes as a standard.
+pairs, contract gates, audit score gates, and that no file treats contoh
+low-poly or example meshes as a standard.
 """
 
 from __future__ import annotations
@@ -23,10 +24,13 @@ REQUIRED_FILES = [
     "references/silhouette-and-proportion.md",
     "references/facet-and-edge-strategy.md",
     "references/edge-map-template.md",
+    "references/joint-patterns.md",
     "references/topology-budget.md",
     "references/material-and-shading.md",
+    "references/platform-and-lod.md",
     "references/lowpoly-tells.md",
     "references/lowpoly-audit.md",
+    "references/audit-scorecard.md",
     "references/repair-playbook.md",
     "references/stop-condition-templates.md",
     "references/tessel-module.md",
@@ -35,6 +39,7 @@ REQUIRED_FILES = [
     "tests/character-bust.md",
     "tests/stone-arch.md",
     "scripts/check_contract.py",
+    "scripts/score_audit.py",
     "scripts/lint_skill.py",
 ]
 
@@ -51,6 +56,11 @@ REQUIRED_TOKENS = {
         "contoh low-poly ngak boleh jadi standard",
         "smallest sufficient tool set",
         "check_contract.py",
+        "score_audit.py",
+        "Companion routing",
+        "joint-patterns.md",
+        "platform-and-lod.md",
+        "audit-scorecard.md",
         "budget",
         "turntable",
         "hard",
@@ -63,7 +73,11 @@ REQUIRED_TOKENS = {
         "character-bust.md",
         "stone-arch.md",
         "check_contract.py",
+        "score_audit.py",
         "edge-map-template.md",
+        "joint-patterns.md",
+        "platform-and-lod.md",
+        "audit-scorecard.md",
         "repair-playbook.md",
         "stop-condition-templates.md",
     ],
@@ -96,6 +110,13 @@ REQUIRED_TOKENS = {
         "Hard/smooth",
         "scripts/check_contract.py",
     ],
+    "references/joint-patterns.md": [
+        "Joint Patterns",
+        "Quad path",
+        "N-gon",
+        "pole location",
+        "Audit",
+    ],
     "references/topology-budget.md": [
         "Region budget table",
         "Quads, triangles, poles, n-gons",
@@ -108,6 +129,13 @@ REQUIRED_TOKENS = {
         "Normal strategy",
         "No texture rescue",
     ],
+    "references/platform-and-lod.md": [
+        "Platform and LOD",
+        "Budget per LOD",
+        "Silhouette survival",
+        "UV seam and hard edge",
+        "Audit gate",
+    ],
     "references/lowpoly-tells.md": [
         "Low-Poly Tells",
         "Rule of thumb",
@@ -115,8 +143,18 @@ REQUIRED_TOKENS = {
     ],
     "references/lowpoly-audit.md": [
         "Three levels",
+        "Scored audit",
+        "score_audit.py",
         "Region re-check",
         "Definition of done",
+    ],
+    "references/audit-scorecard.md": [
+        "Audit Scorecard",
+        "Pass rule",
+        "Level 1: target-size read",
+        "Level 2: turntable read",
+        "Level 3: topology + budget",
+        "Repair routing",
     ],
     "references/repair-playbook.md": [
         "Repair Playbook",
@@ -145,6 +183,11 @@ REQUIRED_TOKENS = {
         "tools/list",
         "Mirror decision",
         "Duplication decision",
+        "Audit score",
+        "Target-size read:",
+        "Turntable read:",
+        "Topology + budget:",
+        "Verification:",
         "Audit",
         "Provenance",
         "no contoh low-poly",
@@ -153,6 +196,11 @@ REQUIRED_TOKENS = {
         "tools/list",
         "Mirror decision",
         "Duplication decision",
+        "Audit score",
+        "Target-size read:",
+        "Turntable read:",
+        "Topology + budget:",
+        "Verification:",
         "Audit",
         "Provenance",
         "no contoh low-poly",
@@ -161,6 +209,11 @@ REQUIRED_TOKENS = {
         "tools/list",
         "Mirror decision",
         "Duplication decision",
+        "Audit score",
+        "Target-size read:",
+        "Turntable read:",
+        "Topology + budget:",
+        "Verification:",
         "Audit",
         "Provenance",
         "no contoh low-poly",
@@ -195,6 +248,15 @@ NEGATION_RE = re.compile(
 )
 
 
+def _load_module(name: str, path: pathlib.Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main() -> int:
     root = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parents[1]
     errors: list[str] = []
@@ -202,10 +264,12 @@ def main() -> int:
     checker = None
     checker_path = root / "scripts" / "check_contract.py"
     if checker_path.is_file():
-        spec = importlib.util.spec_from_file_location("check_contract", checker_path)
-        if spec is not None and spec.loader is not None:
-            checker = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(checker)
+        checker = _load_module("check_contract", checker_path)
+
+    scorer = None
+    scorer_path = root / "scripts" / "score_audit.py"
+    if scorer_path.is_file():
+        scorer = _load_module("score_audit", scorer_path)
 
     for rel in REQUIRED_FILES:
         if not (root / rel).is_file():
@@ -215,10 +279,9 @@ def main() -> int:
         path = root / rel
         if not path.is_file():
             continue
-        text = path.read_text(encoding="utf-8")
-        lowered = text.lower()
+        text = path.read_text(encoding="utf-8").lower()
         for token in tokens:
-            if token.lower() not in lowered:
+            if token.lower() not in text:
                 errors.append(f"{rel}: missing required concept {token!r}")
 
     for md in sorted(root.rglob("*.md")):
@@ -266,7 +329,7 @@ def main() -> int:
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8")
-        for heading in ("Brief", "Step 0", "Craft contract", "Tool pass", "Audit"):
+        for heading in ("Brief", "Step 0", "Craft contract", "Tool pass", "Audit", "Audit score"):
             if heading.lower() not in text.lower():
                 errors.append(f"{rel}: eval missing section {heading!r}")
         lowered_text = text.lower()
@@ -274,6 +337,9 @@ def main() -> int:
             errors.append(f"{rel}: eval missing done check")
         if checker is not None:
             for error in checker.validate_contract(text):
+                errors.append(f"{rel}: {error}")
+        if scorer is not None:
+            for error in scorer.validate_score(text):
                 errors.append(f"{rel}: {error}")
 
     if errors:

@@ -65,6 +65,13 @@ Verify schemas first (`tools/list` if MCP). Smallest sufficient set: inspect mod
 - Topology: dial joint is quad-based, pole off silhouette, 1,200 tris or fewer.
 - If render cannot be seen, ask the user to confirm target-size and turntable.
 
+## Audit score
+
+Target-size read: 90
+Turntable read: 86
+Topology + budget: 92
+Verification: seen
+
 ## 6. Done check
 
 Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no contoh low-poly asset was used as a standard.

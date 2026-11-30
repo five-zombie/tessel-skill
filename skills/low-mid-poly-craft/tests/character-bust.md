@@ -66,6 +66,13 @@ Verify schemas first (`tools/list` if MCP). Smallest sufficient set: inspect →
 - Topology: poles at hairline, eyes quad-based, 900 tris or fewer, no n-gon at scarf.
 - If render cannot be seen, ask the user to confirm target-size and turntable.
 
+## Audit score
+
+Target-size read: 88
+Turntable read: 84
+Topology + budget: 90
+Verification: user-confirmed
+
 ## 6. Done check
 
 Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no contoh low-poly asset was used as a standard.
