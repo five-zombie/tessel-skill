@@ -9,7 +9,7 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
 - `tessel-human-made-craft` — guides AI agents designing assets through Tessel MCP from the first prompt, so results read as intentionally authored instead of generatively uniform. Diagnoses duplication and mirroring first, writes a causal craft contract before the first mutation, and audits before export. Bundled example assets and showcase sky assets are never the standard.
 - `texture-intent-contract` — generic texture/material skill. Forces substrate, process, history, scale, tiling, and light-response decisions before any texture mark, then audits at three distances. Tool-agnostic with an optional Tessel MCP module. Example textures are never the standard.
 - `low-mid-poly-craft` — generic low-poly skill for "mid feel but low poly". Declares polygon budget and target screen size first, spends facets on silhouette and joints, controls hard/soft edges, and audits at target size, turntable, and topology. Example low-poly assets are never the standard.
-- `repair-intent-gate` — generic gate for repair requests. Classifies intent from wording, locks the hero camera, records face identity, and blocks transform-as-polish before any mutation.
+- `repair-intent-gate` — generic gate for repair requests. Mirrors user intent with a 0-100 confidence score, rejects invented assumptions, locks the hero camera, records face identity, and blocks transform-as-polish before any mutation.
 
 ## Repository layout
 

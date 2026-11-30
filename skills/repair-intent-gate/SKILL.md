@@ -1,25 +1,28 @@
 ---
 name: repair-intent-gate
-description: Gate repair requests before any mutation so the AI fixes the requested class of problem instead of substituting a transform. Use when a user asks to polish, clean up, make parts read as one, hide a visible back face, fix composition, or change size. Requires request classification, a locked hero camera, face identity, a before/after assertion, and an explicit forbidden-operation check. Tool-agnostic.
+description: Gate repair requests before any mutation so the AI fixes the requested class of problem instead of substituting a transform. Use when a user asks to polish, clean up, make parts read as one, hide a visible back face, fix composition, or change size. Requires request classification, an intent mirror with a 0-100 confidence score, a locked hero camera, face identity, a before/after assertion, and an explicit forbidden-operation check. Tool-agnostic.
 metadata:
-  short-description: Classify repair intent before mutating, and block transform-as-polish
+  short-description: Mirror intent before mutating, and block transform-as-polish
 ---
 
 # Repair Intent Gate
 
-Load this skill **before any repair mutation**. It is a gate, not a generation skill. Its job is to stop the AI from replacing an appearance complaint with a transform.
+Load this skill **before any repair mutation**. It is a gate, not a generation skill. Its job is to stop the AI from replacing an appearance complaint with a transform, and to prove that the AI and the user mean the same thing before any change is made.
 
 ## Non-negotiable rules
 
 1. Classify the request before any tool call. The class decides which operations are allowed.
 2. A word that means polish, continuity, or a visible back face puts the request in `surface/finish`. **Rotate is not polish.**
-3. Lock the hero camera before repairing. "Front" means the direction of the camera, not the direction of the object.
-4. Give each face an identity: `front`, `side`, `rear`, `roof`. "Rear" is a geometric property, not an orientation result.
-5. Write a before/after assertion. After the repair, verify the assertion. If it failed, undo the pass.
-6. Do not duplicate a module to solve "too small". Scale one volume instead.
-7. Do not expand a localized repair into a global transform. Escalate and ask if the repair requires structural change.
-8. Truthful provenance: AI-assisted.
-9. Example assets and showcase models are not the standard. Derive decisions from the request and the locked camera.
+3. Write an intent mirror in the user's words. Do not replace it with a technical plan.
+4. Never invent a decisive assumption. If a decisive detail is missing, ask. If it is in the brief, label it `from brief`.
+5. Score intent from 0 to 100. The score belongs to the intent, not to confidence in the plan.
+6. Lock the hero camera before repairing. "Front" means the direction of the camera, not the direction of the object.
+7. Give each face an identity: `front`, `side`, `rear`, `roof`. "Rear" is a geometric property, not an orientation result.
+8. Write a before/after assertion. After the repair, verify the assertion. If it failed, undo the pass.
+9. Do not duplicate a module to solve "too small". Scale one volume instead.
+10. Do not expand a localized repair into a global transform. Escalate and ask if the repair requires structural change.
+11. Truthful provenance: AI-assisted.
+12. Example assets and showcase models are not the standard. Derive decisions from the request and the locked camera.
 
 Read supporting references as needed:
 
@@ -34,7 +37,7 @@ Use the **full gate** for any repair request, including polish, continuity, size
 
 Use a **localized route** only when the user names an exact region or property and no design decision is involved. In that route:
 
-1. Still classify the request and lock the hero view.
+1. Still classify the request, write the intent mirror, and lock the hero view.
 2. Make only the requested edit with the smallest sufficient tool set.
 3. Re-check the assertion for that region.
 4. Audit before export.
@@ -53,6 +56,43 @@ Read the user's words, not the desired implementation. Map them to exactly one c
 | `composition` | not unique, too uniform, more hierarchy | hierarchy, variation, ordering | copy-paste modules |
 
 If the wording fits more than one class, choose the class that matches the **visible symptom**, then ask before doing anything else.
+
+## Intent mirror and confidence score
+
+Before any tool call, write the mirror as one line with all five parts:
+
+```text
+Intent mirror: You want: <goal in the user's words> | Seen from: <locked hero view> | I will change: <allowed operations> | I will not change: <forbidden operations> | Success means: <checkable assertion>
+Assumption basis: asked / from brief / invented
+Intent confidence: <0-100>
+Intent confirmation: confirmed / pending / corrected
+```
+
+Score the intent, not the plan:
+
+| Score | State | Action |
+| --- | --- | --- |
+| 0-40 | Decisive detail missing or wording conflicts | Stop. Ask. |
+| 41-70 | Class known, hero view or face identity inferred | Ask for confirmation. |
+| 71-89 | Class, view, and assertion clear, no user confirmation | Proceed only with a low-risk repair. Mark confirmation pending. |
+| 90-100 | User confirmed the intent mirror | Proceed. Done only after the post-check. |
+
+Assumption basis:
+
+- `asked` — the user answered a direct question.
+- `from brief` — the value is stated in the brief.
+- `invented` — the AI supplied a decisive value that was never given. This fails the gate.
+
+Gate rules:
+
+- `invented` always fails.
+- `corrected` always fails. Rewrite the mirror and ask again.
+- `confirmed` requires a score of at least 90.
+- A score of 90 or above requires `confirmed`.
+- `pending` with a score below 71 fails.
+- A score below 71 always stops the session.
+
+If the user cannot confirm, keep the repair low-risk and leave confirmation pending. Do not claim shared intent from tool output alone.
 
 ## Camera frame contract
 
@@ -98,25 +138,31 @@ Run the gate before mutating:
 python3 scripts/check_repair_intent.py repair-plan.md
 ```
 
-A failed gate means no mutation and no partial fixes.
+The script checks class, intent mirror, assumption basis, confidence score, confirmation, camera frame, face identity, backface policy, forbidden operations, assertion, and provenance. A failed gate means no mutation and no partial fixes.
 
 ## Definition of done
 
-All eight must be `yes`:
+All ten must be `yes`:
 
 1. Request class chosen from the user's wording.
-2. Hero view and front face ID recorded.
-3. Face identity map covers the affected faces.
-4. Backface policy stated.
-5. Forbidden operations checked against the planned operations.
-6. Before/after assertion written before mutation.
-7. Assertion verified after mutation, or user-confirmed.
-8. Provenance states AI-assisted.
+2. Intent mirror written with all five parts, in the user's words.
+3. Assumption basis is `asked` or `from brief`; no decisive assumption invented.
+4. Intent score 0-100 recorded and consistent with confirmation.
+5. Hero view and front face ID recorded.
+6. Face identity map covers the affected faces.
+7. Backface policy stated.
+8. Forbidden operations checked; assertion written before mutation.
+9. Intent mirror confirmed, or pending only for a low-risk repair with score 71-89.
+10. Assertion verified after mutation, or user-confirmed; provenance states AI-assisted.
 
 ## Hard failures
 
 - Rotating, mirroring, scaling, or duplicating to answer a `surface/finish` request.
 - Duplicating a module to answer "too small".
+- Inventing a decisive assumption instead of asking.
+- Scoring intent below 71 and continuing the repair.
+- Marking intent `confirmed` below 90, or `pending` at 90 or above.
+- Using `corrected` as approval instead of writing a new mirror.
 - Changing face identity without recording it.
 - Losing the hero view frame during the repair.
 - Claiming the assertion passed without seeing or confirming the render.
@@ -124,4 +170,4 @@ All eight must be `yes`:
 
 ## Repair discipline
 
-One deliberate change at a time. Restate the class, the hero view, and the assertion before each pass. Prefer a localized edit over regenerating the whole asset. Undo a pass that breaks the assertion. If the class is wrong, stop and reclassify instead of continuing.
+One deliberate change at a time. Restate the class, the intent mirror, the hero view, and the assertion before each pass. Prefer a localized edit over regenerating the whole asset. Undo a pass that breaks the assertion. If the class is wrong, stop and reclassify instead of continuing.

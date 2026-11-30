@@ -1,6 +1,6 @@
 interface:
   display_name: "Repair Intent Gate"
-  short_description: "Classify repair intent before mutating, and block transform-as-polish"
-  default_prompt: "Use $repair-intent-gate before this repair. Classify the request from the user's wording, lock the hero view, record face identity, write a before/after assertion, run check_repair_intent.py, and verify the assertion after mutation. Do not rotate to polish. Keep provenance AI-assisted."
+  short_description: "Mirror intent before mutating, and block transform-as-polish"
+  default_prompt: "Use $repair-intent-gate before this repair. Classify the request from the user's wording, write the intent mirror in the user's words, record the assumption basis and a 0-100 intent confidence score, lock the hero view, record face identity, write a before/after assertion, run check_repair_intent.py, and verify the assertion after mutation. Do not invent a decisive assumption. Do not rotate to polish. Keep provenance AI-assisted."
 policy:
   allow_implicit_invocation: true

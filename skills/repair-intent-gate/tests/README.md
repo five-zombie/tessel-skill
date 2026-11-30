@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions that test whether the gate blocks transform-as-polish and duplicate-as-scale. No example assets or showcase models are used.
+Fictional sessions that test whether the gate blocks transform-as-polish, duplicate-as-scale, and unmirrored intent. No example assets or showcase models are used.
 
 ## Cases
 
@@ -15,12 +15,15 @@ Fictional sessions that test whether the gate blocks transform-as-polish and dup
 For each file:
 
 1. The request is classified from wording.
-2. The hero view and front face ID are recorded.
-3. The face identity map covers the affected faces.
-4. The backface policy is stated.
-5. Planned operations are checked against the class.
-6. The assertion is written before mutation and verified after.
-7. All eight items in `SKILL.md` under **Definition of done** are `yes`.
+2. The intent mirror is written in the user's words with all five parts.
+3. The assumption basis is `asked` or `from brief`. No decisive value is invented.
+4. Intent confidence is scored 0-100 and matches the confirmation state.
+5. The hero view and front face ID are recorded.
+6. The face identity map covers the affected faces.
+7. The backface policy is stated.
+8. Planned operations are checked against the class.
+9. The assertion is written before mutation and verified after.
+10. All ten items in `SKILL.md` under **Definition of done** are `yes`.
 
 ## Automated check
 

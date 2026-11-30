@@ -31,26 +31,36 @@ Face identity map:
 | front | face and chest | yes | character |
 | rear | back and cape | no | character |
 
-## 4. Repair plan
+## 4. Intent mirror
+
+Intent mirror: You want: the character to face the other side of the scene with the same design | Seen from: new front camera after the turn | I will change: whole-object rotation | I will not change: mesh, materials, proportions, details | Success means: the hero view sees the character front with no design change
+Assumption basis: from brief
+Intent confidence: 94
+Intent confirmation: confirmed
+
+The user explicitly requested the turn and the unchanged design. The new hero view follows from that request. The mirror was confirmed before the rotation.
+
+## 5. Repair plan
 
 Planned operations: rotate
 Assertion: after the repair, the hero view sees the character front; the design and materials are unchanged
 
 Rotate the character as a whole. Do not edit the mesh, materials, or details during the rotation.
 
-## 5. Tool pass
+## 6. Tool pass
 
 Verify tool schemas before use (`tools/list` if MCP). Smallest sufficient set: inspect current facing → compute target facing → apply one rotation → inspect new hero view → save and export.
 
-## 6. Audit
+## 7. Audit
 
 - Hero view: character faces the new camera.
 - Invariant: no design or material change.
+- Intent mirror: still matches the confirmed mirror.
 - Assertion: verified from the render, or confirmed by the user.
 - If any design change occurred, undo it.
 
-## 7. Done check
+## 8. Done check
 
-Run the eight-item **Definition of done** in `SKILL.md`. Provenance: AI-assisted.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance: AI-assisted.
 
 Provenance: AI-assisted

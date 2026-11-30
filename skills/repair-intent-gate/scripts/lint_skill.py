@@ -35,6 +35,15 @@ REQUIRED_TOKENS = {
         "form/scale",
         "orientation",
         "composition",
+        "Intent mirror",
+        "Assumption basis",
+        "Intent confidence",
+        "Intent confirmation",
+        "0-40",
+        "41-70",
+        "71-89",
+        "90-100",
+        "invented",
         "Hero view",
         "Front face id",
         "Backface policy",
@@ -45,6 +54,9 @@ REQUIRED_TOKENS = {
     ],
     "README.md": [
         "rotate is not polish",
+        "Intent mirror",
+        "0-100",
+        "Assumption basis",
         "check_repair_intent.py",
         "building-facade.md",
         "texture-polish.md",
@@ -52,6 +64,7 @@ REQUIRED_TOKENS = {
     ],
     "agents/openai.yaml": [
         "allow_implicit_invocation: true",
+        "Intent mirror",
         "Do not rotate to polish",
         "AI-assisted",
     ],
@@ -75,6 +88,7 @@ REQUIRED_TOKENS = {
     ],
     "tests/README.md": [
         "Eval Set",
+        "Intent mirror",
         "building-facade.md",
         "check_repair_intent.py",
     ],
@@ -83,6 +97,10 @@ REQUIRED_TOKENS = {
         "Hero view:",
         "Front face id:",
         "Backface policy:",
+        "Intent mirror:",
+        "Assumption basis:",
+        "Intent confidence:",
+        "Intent confirmation:",
         "Planned operations:",
         "Assertion:",
         "Provenance: AI-assisted",
@@ -92,6 +110,10 @@ REQUIRED_TOKENS = {
         "Hero view:",
         "Front face id:",
         "Planned operations:",
+        "Intent mirror:",
+        "Assumption basis:",
+        "Intent confidence:",
+        "Intent confirmation:",
         "Assertion:",
         "Provenance: AI-assisted",
     ],
@@ -100,6 +122,10 @@ REQUIRED_TOKENS = {
         "Hero view:",
         "Front face id:",
         "Planned operations:",
+        "Intent mirror:",
+        "Assumption basis:",
+        "Intent confidence:",
+        "Intent confirmation:",
         "Assertion:",
         "Provenance: AI-assisted",
     ],
@@ -183,8 +209,8 @@ def main() -> int:
         if "Definition of done" in text:
             done_section = text.split("## Definition of done", 1)[1].split("\n## ", 1)[0]
             count = len(re.findall(r"^\d+\.\s", done_section, re.MULTILINE))
-            if count != 8:
-                errors.append(f"SKILL.md: definition of done has {count} items, expected 8")
+            if count != 10:
+                errors.append(f"SKILL.md: definition of done has {count} items, expected 10")
 
     for rel in EVAL_FILES:
         path = root / rel
@@ -192,7 +218,7 @@ def main() -> int:
             continue
         text = path.read_text(encoding="utf-8")
         lowered = text.lower()
-        for heading in ("Request", "Classification", "Camera frame", "Repair plan", "Audit"):
+        for heading in ("Request", "Classification", "Camera frame", "Intent mirror", "Repair plan", "Audit"):
             if heading.lower() not in lowered:
                 errors.append(f"{rel}: eval missing section {heading!r}")
         if "done check" not in lowered and "definition of done" not in lowered:

@@ -48,3 +48,15 @@ Symptoms of a wrong-class repair. A tell clears only when the requested class is
 ## Rule of thumb
 
 Ask: **"Did the operation change the thing the user asked about, or did it change something else that made the symptom move?"** If the symptom moved but the request was not answered, the repair failed.
+
+## 6. Intent not mirrored
+
+| Tell | Check | Repair |
+| --- | --- | --- |
+| Plan shown before the mirror | Gate order | Mirror first, then plan |
+| Mirror uses technical words | User wording | Rewrite in the user's words |
+| Score below 71 with action taken | Confidence scale | Stop and ask |
+| Assumed hero view labeled `from brief` | Assumption basis | Ask, or mark confirmation pending |
+| Success claimed with pending confirmation | Confirmation state | Low-risk only, or ask |
+
+The score belongs to the intent, not to the plan. A technically correct plan with an unmirrored intent is a failed repair.

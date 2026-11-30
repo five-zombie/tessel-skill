@@ -54,3 +54,13 @@ If the plan contains a forbidden operation, the gate fails. Rewrite the plan or 
 ## Rule of thumb
 
 Ask: **"Did the user ask to change what the thing is, where it points, or how the visible surface reads?"** If they asked how the visible surface reads, the class is `surface/finish`.
+
+## Intent mirror check
+
+Classification is not enough. Before mutation, mirror the request back to the user:
+
+```text
+Intent mirror: You want: <goal in the user's words> | Seen from: <locked hero view> | I will change: <allowed operations> | I will not change: <forbidden operations> | Success means: <checkable assertion>
+```
+
+Score the intent from 0 to 100. Ask when a decisive value is missing. Never label an invented value as `from brief`. A score below 71 stops the session; a score of 90 or above requires user confirmation.
