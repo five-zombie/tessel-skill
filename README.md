@@ -184,7 +184,7 @@ Manual install: copy the desired `skills/<name>/` directory into your agent's sk
 agy plugin install https://github.com/<owner>/<repo>.git
 ```
 
-The plugin installs with all skills available as `/agent-skills:<skill-name>`.
+The plugin installs with all skills available as `/tessel-skill:<skill-name>`. The canonical project name is `tessel-skill` in both `package.json` and `plugin.json`; renaming either one changes the install namespace.
 
 ## Add a new skill
 
@@ -197,6 +197,8 @@ The plugin installs with all skills available as `/agent-skills:<skill-name>`.
 
 ```bash
 python3 scripts/validate-skill-package.py skills/<skill-name>/
+python3 scripts/check_metadata.py
+python3 scripts/check_tooling_parity.py
 python3 -m unittest discover -s tests -v
 python3 skills/tessel-human-made-craft/scripts/lint_skill.py
 python3 skills/texture-intent-contract/scripts/lint_skill.py
@@ -214,6 +216,17 @@ python3 skills/voxel-craft-contract/scripts/score_voxel_audit.py skills/voxel-cr
 ```
 
 The generic validator enforces package structure and links for every skill. The per-skill linter enforces that skill's own rules and eval coverage.
+
+## Repository integrity checks
+
+Skills are copied as standalone directories, so the scorer and linter scripts are intentionally duplicated inside each skill rather than imported from a shared module. Two repo-level guards keep that duplication from drifting silently:
+
+```bash
+python3 scripts/check_metadata.py        # canonical name, version sync, README/skill inventory
+python3 scripts/check_tooling_parity.py  # scorer shape + shared linter checks across skills
+```
+
+Both run in CI. When adding a skill or changing a scorer/linter, run them locally first. `npm run validate` runs both; `npm test` runs the unit suite.
 
 ## License
 

@@ -98,7 +98,7 @@ Ask only these six questions. If an answer would change identity, scale, handedn
 Intent / Moment
 Medium: low-mid poly
 Budget (total triangles/quads) + per-region allocation
-Target screen size / camera distance
+Target screen size: <N> px (camera distance)
 Silhouette signature
 Facet hierarchy (macro planes / meso turns / micro implied)
 Edge strategy (hard / smooth per region)

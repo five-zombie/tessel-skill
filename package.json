@@ -1,8 +1,17 @@
 {
-  "name": "agent-skills-collection",
+  "name": "tessel-skill",
   "version": "0.1.0",
   "description": "Installable Agent Skills for Tessel MCP craft, texture/material intent, low-mid poly meshing, pixel art, voxel art, and repair intent gating.",
   "license": "MIT",
+  "author": "Agent Skills Collection contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/five-zombie/tessel-skill.git"
+  },
+  "scripts": {
+    "validate": "python3 scripts/check_metadata.py && python3 scripts/check_tooling_parity.py",
+    "test": "python3 -m unittest discover -s tests -v"
+  },
   "files": [
     "skills"
   ],

@@ -81,7 +81,7 @@ def validate_score(text: str) -> list[str]:
     elif verification == "none":
         errors.append("audit cannot be verified; seen or user-confirmed is required")
 
-    if scores and all(name in scores for name, _ in LEVELS):
+    if all(name in scores for name, _ in LEVELS):
         total = overall_score(scores)
         if total < PASS_OVERALL:
             errors.append(f"overall audit score {total} is below {PASS_OVERALL}")
