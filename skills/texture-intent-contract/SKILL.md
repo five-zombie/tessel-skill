@@ -16,7 +16,7 @@ Load this skill **before the first texture, material, or surface-mark mutation**
 3. Declare **scale first**: world units per texel/mark and the intended viewing distances. A mark without scale is not a mark, it is decoration.
 4. Assign a **source of truth per region**: `capture` (observed behavior reduced to principles), `craft` (hand-authored at causal points), or `procedural` (repetition allowed only because the process repeats).
 5. Quiet regions are deliberate. If nothing caused a mark, the surface stays quiet.
-6. Example textures, showcase surfaces, and "contoh texture" assets are **not** the standard, reference board, or calibration set. Default: **contoh texture ngak boleh jadi standard**. A user may authorize principles for **one session only**; permission never persists.
+6. Example textures, showcase surfaces, and "example texture" assets are **not** the standard, reference board, or calibration set. Default: **example textures are never the standard**. A user may authorize principles for **one session only**; permission never persists.
 7. Target is a **human-made-feel surface**: motivated, authored decisions. Never claim a purely human-authored provenance for AI-assisted work.
 8. Texture never rescues a broken silhouette or wrong material. Stop and fix the cause instead of adding detail.
 
@@ -63,7 +63,7 @@ Name the likely AI defaults, then mark each permitted or forbidden by cause:
 
 ## Required intake
 
-Ask only these six questions. If an answer would change identity, era, culture, size, or material, **ask instead of guessing**. Record non-decisive guesses in `Assumptions`.
+Ask only these six questions. First extract every answer already present in the user's brief; do not re-ask answered items. Ask only the decisive unknowns still missing. If an answer would change identity, era, culture, size, or material, **ask instead of guessing**. Record non-decisive guesses in `Assumptions`.
 
 1. What is it made of, and how was it made?
 2. What happened to it — contact, weather, age, repair?
@@ -134,7 +134,7 @@ All ten must be `yes`:
 
 - A mark exists with no cause.
 - A decisive assumption was invented without asking.
-- Example textures or contoh texture were used as standard, calibration, or proof.
+- Example textures or example texture were used as standard, calibration, or proof.
 - Albedo contains lighting.
 - Texture compensates for form, anatomy, or material mismatch.
 - Final render was never seen or user-confirmed.

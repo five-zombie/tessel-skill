@@ -1,6 +1,6 @@
 # Fictional Session: Quarry-Cut Stone Tile Set
 
-Dry-run eval for tiling. Uses no example texture and no contoh texture asset.
+Dry-run eval for tiling. Uses no example texture and no example texture asset.
 
 ## 1. Brief
 
@@ -33,7 +33,7 @@ Assumptions: Three variants, muted cool tone.
 Source of truth: procedural for cut grain; craft for chips and damp joints.
 Mirror decision: No mirrored quadrants; each variant authored separately.
 Duplication decision: Cut grain repeats by process; cracks and chips are placed by stress and joints.
-References: None supplied; contoh texture ngak boleh jadi standard.
+References: None supplied; example textures are never the standard.
 Invariants: No visible grid at 1x; three distinct variants; seams continuous.
 Edit authorization: New tile set; freeze variant silhouettes after approval.
 Provenance: AI-assisted.

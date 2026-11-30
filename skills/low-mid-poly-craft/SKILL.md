@@ -18,7 +18,7 @@ Load this skill **before the first mesh mutation**. The target is **low-mid poly
 5. Every repeated module or mirrored side needs a cause. Mirror only for genuinely bilateral subjects; otherwise break it at causal points.
 6. No random vertex displacement. Irregularity must come from structure, wear, or material — not noise.
 7. Texture, emissive, or bloom never rescues a weak silhouette. Fix the form or stop.
-8. Example meshes, showcase props, and "contoh low-poly" assets are **not** the standard. Default: **contoh low-poly ngak boleh jadi standard**. A user may authorize principles for **one session only**; permission never persists.
+8. Example meshes, showcase props, and "example low-poly" assets are **not** the standard. Default: **example low-poly assets are never the standard**. A user may authorize principles for **one session only**; permission never persists.
 9. Target is a **human-made-feel mesh**. Keep provenance truthful: AI-assisted, not purely human-authored.
 
 Read supporting references as needed:
@@ -83,7 +83,7 @@ Do not load a companion for a bounded technical fix that this skill already cove
 
 ## Required intake
 
-Ask only these six questions. If an answer would change identity, scale, handedness, or the approved look, **ask instead of guessing**. Record non-decisive guesses in `Assumptions`.
+Ask only these six questions. First extract every answer already present in the user's brief; do not re-ask answered items. Ask only the decisive unknowns still missing. If an answer would change identity, scale, handedness, or the approved look, **ask instead of guessing**. Record non-decisive guesses in `Assumptions`.
 
 1. What is the target screen size or camera distance?
 2. What is the hard triangle/quad budget, and what is it for (game, print, sky, hero)?
@@ -123,7 +123,7 @@ Then fill the edge map table from [edge-map-template.md](references/edge-map-tem
 | --- | --- | --- | --- | --- |
 ```
 
-Run `python3 scripts/check_contract.py <contract>` before the first mesh mutation. A failed contract gate means no modeling, no piece-meal fixes.
+Resolve `scripts/check_contract.py` relative to this `SKILL.md`'s directory, not the user's project root, then run `python3 <skill-dir>/scripts/check_contract.py <contract>` before the first mesh mutation. If shell execution is unavailable, verify every required contract field manually against the template and say so explicitly; never claim the script ran. A failed contract gate means no modeling, no piece-meal fixes.
 
 ## Tool discipline
 
@@ -153,12 +153,15 @@ Score the audit before export:
 ## Audit score
 
 Target-size read: <0-100>
+Target-size read evidence: <one concrete observation>
 Turntable read: <0-100>
+Turntable read evidence: <one concrete observation>
 Topology + budget: <0-100>
+Topology + budget evidence: <one concrete observation>
 Verification: seen / user-confirmed / none
 ```
 
-Pass requires overall 80 or above, no level below 60, and verification of `seen` or `user-confirmed`. Run `python3 scripts/score_audit.py <audit-report>`. A failed score means no export.
+Pass requires overall 80 or above, no level below 60, verification of `seen` or `user-confirmed`, and one concrete evidence line per level. Run `python3 <skill-dir>/scripts/score_audit.py <audit-report>` with the same skill-relative path resolution. If shell execution is unavailable, apply the same gate by hand and state that it was checked manually; never claim the script ran. A failed score means no export.
 
 Use [stop-condition-templates.md](references/stop-condition-templates.md) for exact wording when the brief is incoherent, budget or screen size is missing, reference permission is unclear, the render is invisible, a living-artist style is requested, or a localized fix escalates into a design change. Do not hide a stopped condition with texture or bloom.
 
@@ -175,19 +178,17 @@ All ten must be `yes`:
 7. Mirror and duplication decisions are causal.
 8. Topology clean at joints and silhouette; budget respected.
 9. Audit scorecard passed: overall 80+, no level below 60, verification recorded; materials distinct on turntable.
-10. Provenance states AI-assisted; no example or contoh low-poly asset was used as a standard.
+10. Provenance states AI-assisted; no example or example low-poly asset was used as a standard.
 
 ## Hard failures
 
-- Budget unknown or exceeded without approval.
-- Mid feel attempted through texture, jitter, or bloom instead of form.
-- Texture used to rescue a weak silhouette.
-- Uniform bevel, uniform flat shading, or uniform smoothing.
-- Random displacement called handmade.
-- Mirrored detail on a handed object.
-- N-gon at a joint or pole on the silhouette.
-- Export without a passing audit scorecard.
-- Final render never seen or user-confirmed.
+Stop instead of proceeding when a Non-negotiable rule or a Step 0 row is violated, or when:
+
+- Budget or target screen size is unknown or exceeded without approval.
+- The render was never seen and the user did not confirm it.
+- The audit gate did not pass.
+
+Those rules are the source of truth; this list only names the stop conditions.
 
 ## Prompt discipline
 

@@ -1,6 +1,6 @@
 # Texture Audit
 
-Audit before selecting a repair pass, before calling a surface done, and after export. Judge the texture against the contract and its causes — never against example textures or contoh texture.
+Audit before selecting a repair pass, before calling a surface done, and after export. Judge the texture against the contract and its causes — never against example textures or example texture.
 
 ## Three distances
 

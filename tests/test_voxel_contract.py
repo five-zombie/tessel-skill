@@ -41,8 +41,11 @@ Provenance: AI-assisted
 VALID_AUDIT = """## Audit score
 
 Target-size read: 90
+Target-size read evidence: silhouette reads at 160 px
 Rotation read: 86
+Rotation read evidence: chamfer holds at 180 degrees
 Grid + voxel budget: 92
+Grid + voxel budget evidence: 700 voxels within budget
 Verification: seen
 """
 

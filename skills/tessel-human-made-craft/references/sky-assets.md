@@ -2,7 +2,7 @@
 
 Use this for sky textures, skydomes, cloud layers, backdrops, and atmosphere studies in Tessel.
 
-**Sky asset contoh ngak boleh jadi standard.** Bundled example assets and any showcase sky asset are not references, calibration, or proof of quality. These rules come from how sky works as a light field, not from copying an example.
+**Sky example assets are never the standard.** Bundled example assets and any showcase sky asset are not references, calibration, or proof of quality. These rules come from how sky works as a light field, not from copying an example.
 
 Read [ai-failure-modes.md](ai-failure-modes.md) first for duplication and mirroring. This file adds sky-specific causes and checks. Always call MCP `tools/list` before using any tool name below.
 

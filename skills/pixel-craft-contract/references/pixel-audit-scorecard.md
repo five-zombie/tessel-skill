@@ -8,8 +8,11 @@ Convert the three audit levels into numbers before export. Example sprites are n
 ## Audit score
 
 1x readability: <0-100>
+1x readability evidence: <one concrete observation>
 Target zoom read: <0-100>
+Target zoom read evidence: <one concrete observation>
 Palette + grid discipline: <0-100>
+Palette + grid discipline evidence: <one concrete observation>
 Verification: seen / user-confirmed / none
 ```
 

@@ -1,6 +1,6 @@
 # Repair Playbook
 
-One change at a time. Restate invariants and the exact region before each pass. Never add polygons, texture, or glow to hide a symptom without diagnosing its cause. Contoh low-poly meshes are not a standard.
+One change at a time. Restate invariants and the exact region before each pass. Never add polygons, texture, or glow to hide a symptom without diagnosing its cause. Example low-poly meshes are not a standard.
 
 ## 1. Silhouette fails at target size
 

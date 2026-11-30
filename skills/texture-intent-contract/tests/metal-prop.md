@@ -1,6 +1,6 @@
 # Fictional Session: Brass Latch
 
-Dry-run eval for metal. Uses no example texture and no contoh texture asset.
+Dry-run eval for metal. Uses no example texture and no example texture asset.
 
 ## 1. Brief
 
@@ -33,7 +33,7 @@ Assumptions: "old" = used, not destroyed.
 Source of truth: craft for contact marks; capture-principle for oxide location.
 Mirror decision: No mirrored wear; only the near-side edge is polished.
 Duplication decision: No repeated scratch stamps; each mark follows the thumb path.
-References: None supplied; contoh texture ngak boleh jadi standard.
+References: None supplied; example textures are never the standard.
 Invariants: Brass reads as brass at 1x; flat face stays quiet.
 Edit authorization: New texture; freeze contact edge after approval.
 Provenance: AI-assisted.

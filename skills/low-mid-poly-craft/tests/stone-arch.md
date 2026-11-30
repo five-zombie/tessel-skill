@@ -1,6 +1,6 @@
 # Fictional Session: Stone Arch Fragment
 
-Dry-run eval for planar simplification. Uses no contoh low-poly asset and no example mesh.
+Dry-run eval for planar simplification. Uses no example low-poly asset and no example mesh.
 
 ## 1. Brief
 
@@ -36,7 +36,7 @@ Assumptions: static environment prop.
 Source of truth: craft for chip; capture-principle for cut-stone planes.
 Mirror decision: no mirrored chip; upper-left only.
 Duplication decision: slab repetition allowed by quarry process, varied by cut direction.
-References: none supplied; contoh low-poly ngak boleh jadi standard.
+References: none supplied; example low-poly assets are never the standard.
 Invariants: 800 tris max; grounded; reads at 300 px.
 Edit authorization: new prop; freeze silhouette after approval.
 Provenance: AI-assisted.
@@ -68,10 +68,13 @@ Verify schemas first (`tools/list` if MCP). Smallest sufficient set: inspect →
 ## Audit score
 
 Target-size read: 92
+Target-size read evidence: arch opening reads instantly at 240 px
 Turntable read: 88
+Turntable read evidence: voussoir joints hold from the side view
 Topology + budget: 94
+Topology + budget evidence: 780 tris within 800; poles hidden inside the arch
 Verification: seen
 
 ## 6. Done check
 
-Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no contoh low-poly asset was used as a standard.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no example low-poly asset was used as a standard.

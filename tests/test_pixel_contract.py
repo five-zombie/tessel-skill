@@ -42,8 +42,11 @@ Provenance: AI-assisted
 VALID_AUDIT = """## Audit score
 
 1x readability: 90
+1x readability evidence: icon reads at native size
 Target zoom read: 86
+Target zoom read evidence: outline survives 4x zoom
 Palette + grid discipline: 92
+Palette + grid discipline evidence: 12 colors on-grid
 Verification: seen
 """
 

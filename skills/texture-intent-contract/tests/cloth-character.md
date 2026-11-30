@@ -1,6 +1,6 @@
 # Fictional Session: Woven Courier Cloak
 
-Dry-run eval for cloth. Uses no example texture and no contoh texture asset.
+Dry-run eval for cloth. Uses no example texture and no example texture asset.
 
 ## 1. Brief
 
@@ -33,7 +33,7 @@ Assumptions: Muted dye, no pattern.
 Source of truth: procedural for weave; craft for shoulder and hem marks.
 Mirror decision: No mirrored wear; left shoulder stays quiet.
 Duplication decision: Weave repeats by process; fray marks authored at drag points.
-References: None supplied; contoh texture ngak boleh jadi standard.
+References: None supplied; example textures are never the standard.
 Invariants: Reads as cloth at 1x; center back stays quiet; right shoulder worn.
 Edit authorization: New texture; freeze wear zones after approval.
 Provenance: AI-assisted.

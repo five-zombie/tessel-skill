@@ -1,6 +1,6 @@
 # Artifact Audit
 
-Audit before selecting a pass, before calling an asset done, and before export. Judge the asset itself — never against Tessel's bundled `examples/` assets or showcase sky assets. **Sky asset contoh ngak boleh jadi standard.** For sky, apply [sky-assets.md](sky-assets.md) in addition to this checklist.
+Audit before selecting a pass, before calling an asset done, and before export. Judge the asset itself — never against Tessel's bundled `examples/` assets or showcase sky assets. **Sky example assets are never the standard.** For sky, apply [sky-assets.md](sky-assets.md) in addition to this checklist.
 
 ## Three scales
 

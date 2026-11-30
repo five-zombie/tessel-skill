@@ -8,8 +8,11 @@ Convert the three audit levels into numbers before export. Example builds are ne
 ## Audit score
 
 Target-size read: <0-100>
+Target-size read evidence: <one concrete observation>
 Rotation read: <0-100>
+Rotation read evidence: <one concrete observation>
 Grid + voxel budget: <0-100>
+Grid + voxel budget evidence: <one concrete observation>
 Verification: seen / user-confirmed / none
 ```
 

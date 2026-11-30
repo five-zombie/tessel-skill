@@ -2,7 +2,7 @@
 
 Use these when a session hits a stop condition in `SKILL.md`. Say the line, stop the mutating pass, and wait for the user. Do not disguise the block with texture, glow, or extra polygons.
 
-Contoh low-poly assets and example meshes are not standards here. **Contoh low-poly ngak boleh jadi standard.**
+Example low-poly assets and example meshes are not standards here. **Example low-poly assets are never the standard.**
 
 ## 1. Budget or screen size missing
 
@@ -62,6 +62,6 @@ Contoh low-poly assets and example meshes are not standards here. **Contoh low-p
 
 Any file adding a stop-condition template must keep:
 
-- at least one explicit non-standard rule for contoh low-poly or example meshes;
+- at least one explicit non-standard rule for example low-poly or example meshes;
 - a `Then:` action that stops mutation or asks the user;
 - no instruction to solve the block with subdivision, texture, or glow.

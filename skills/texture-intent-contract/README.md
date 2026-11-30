@@ -2,7 +2,7 @@
 
 Generic Agent Skill for texture, material, and surface-authoring sessions. It makes an AI agent decide **why a surface looks the way it does** before applying any mark: substrate, process, history, scale, tiling, and light response.
 
-Default rule: **contoh texture ngak boleh jadi standard**.
+Default rule: **example textures are never the standard**.
 
 ## What it enforces
 

@@ -1,6 +1,6 @@
 # Fictional Session: Compact Camera Prop
 
-Dry-run eval for low-mid poly. Uses no contoh low-poly asset and no example mesh.
+Dry-run eval for low-mid poly. Uses no example low-poly asset and no example mesh.
 
 ## 1. Brief
 
@@ -36,7 +36,7 @@ Assumptions: 200 px is closest intended view.
 Source of truth: craft for dial and wear; capture-principle for brass response.
 Mirror decision: no mirrored dial; right side only.
 Duplication decision: no repeated screw stamps; each fastener placed at a real join.
-References: none supplied; contoh low-poly ngak boleh jadi standard.
+References: none supplied; example low-poly assets are never the standard.
 Invariants: 1,200 tris max; reads at 200 px; right dial only.
 Edit authorization: new prop; freeze silhouette after approval.
 Provenance: AI-assisted.
@@ -68,10 +68,13 @@ Verify schemas first (`tools/list` if MCP). Smallest sufficient set: inspect mod
 ## Audit score
 
 Target-size read: 90
+Target-size read evidence: camera body and lens read at 200 px without texture
 Turntable read: 86
+Turntable read evidence: lens mount joint stays clean at 180 degrees
 Topology + budget: 92
+Topology + budget evidence: 1,180 tris within 1,200; no n-gon at the lens mount
 Verification: seen
 
 ## 6. Done check
 
-Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no contoh low-poly asset was used as a standard.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no example low-poly asset was used as a standard.

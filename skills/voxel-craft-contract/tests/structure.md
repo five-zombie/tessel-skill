@@ -54,8 +54,11 @@ Verify tool schemas before use. Smallest sufficient set: inspect grid → block 
 ## Audit score
 
 Target-size read: 92
+Target-size read evidence: tower opening reads at 240 px
 Rotation read: 84
+Rotation read evidence: corner chamfer holds at 180 degrees
 Grid + voxel budget: 94
+Grid + voxel budget evidence: 900 voxels within budget, no floating blocks
 Verification: seen
 
 ## 6. Done check

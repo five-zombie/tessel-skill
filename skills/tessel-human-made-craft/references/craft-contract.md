@@ -2,7 +2,7 @@
 
 Write this contract before the first mutating tool call. It is the record of decisions that make the asset read as intentionally authored; if a line cannot be justified as capture, craft, story, or function, delete it.
 
-Never derive the contract from Tessel's bundled `examples/` assets or from a sky example asset. Derive it from the user's brief, the failure-mode audit in [ai-failure-modes.md](ai-failure-modes.md), and, for sky, [sky-assets.md](sky-assets.md). "Sky asset contoh ngak boleh jadi standard" is the default.
+Never derive the contract from Tessel's bundled `examples/` assets or from a sky example asset. Derive it from the user's brief, the failure-mode audit in [ai-failure-modes.md](ai-failure-modes.md), and, for sky, [sky-assets.md](sky-assets.md). "Sky example assets are never the standard" is the default.
 
 ```text
 Intent: <what the asset communicates and why it exists>

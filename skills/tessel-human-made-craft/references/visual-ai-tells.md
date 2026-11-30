@@ -1,6 +1,6 @@
 # Visual AI Tells — Catalog by Category
 
-Use this when auditing any render, screenshot, sprite sheet, or export from Tessel. These are *symptoms*, not style preferences. A symptom is only cleared when its cause is explained or repaired. Never compare against Tessel's bundled `examples/` assets or showcase sky assets; **sky asset contoh ngak boleh jadi standard**. For sky details, use [sky-assets.md](sky-assets.md).
+Use this when auditing any render, screenshot, sprite sheet, or export from Tessel. These are *symptoms*, not style preferences. A symptom is only cleared when its cause is explained or repaired. Never compare against Tessel's bundled `examples/` assets or showcase sky assets; **sky example assets are never the standard**. For sky details, use [sky-assets.md](sky-assets.md).
 
 For duplication and mirroring specifically, read [ai-failure-modes.md](ai-failure-modes.md) first — this file expands the rest.
 

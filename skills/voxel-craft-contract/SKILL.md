@@ -73,7 +73,7 @@ No skill depends on another. Do not load a companion for a bounded voxel-level f
 
 ## Required intake
 
-Ask only these seven questions. If an answer would change identity, scale, grid, palette, or the approved look, **ask instead of guessing**. Record non-decisive guesses in `Assumptions`.
+Ask only these seven questions. First extract every answer already present in the user's brief; do not re-ask answered items. Ask only the decisive unknowns still missing. If an answer would change identity, scale, grid, palette, or the approved look, **ask instead of guessing**. Record non-decisive guesses in `Assumptions`.
 
 1. What is the grid resolution (voxel size in world units)?
 2. What is the hard voxel budget, and what is it for?
@@ -103,7 +103,7 @@ Edit authorization
 Provenance: AI-assisted
 ```
 
-Run `python3 scripts/check_voxel_contract.py <contract>` before the first voxel. A failed contract gate means no building and no piece-meal fixes.
+Resolve `scripts/check_voxel_contract.py` relative to this `SKILL.md`'s directory, not the user's project root, then run `python3 <skill-dir>/scripts/check_voxel_contract.py <contract>` before the first voxel. If shell execution is unavailable, verify every required contract field manually against the template and say so explicitly; never claim the script ran. A failed contract gate means no building and no piece-meal fixes.
 
 ## Tool discipline
 
@@ -133,12 +133,15 @@ Score the audit before export:
 ## Audit score
 
 Target-size read: <0-100>
+Target-size read evidence: <one concrete observation>
 Rotation read: <0-100>
+Rotation read evidence: <one concrete observation>
 Grid + voxel budget: <0-100>
+Grid + voxel budget evidence: <one concrete observation>
 Verification: seen / user-confirmed / none
 ```
 
-Pass requires overall 80 or above, no level below 60, and verification of `seen` or `user-confirmed`. Run `python3 scripts/score_voxel_audit.py <audit-report>`. A failed score means no export.
+Pass requires overall 80 or above, no level below 60, verification of `seen` or `user-confirmed`, and one concrete evidence line per level. Run `python3 <skill-dir>/scripts/score_voxel_audit.py <audit-report>` with the same skill-relative path resolution. If shell execution is unavailable, apply the same gate by hand and state that it was checked manually; never claim the script ran. A failed score means no export.
 
 Use [stop-condition-templates.md](references/stop-condition-templates.md) when the brief is incoherent, grid or budget is missing, the render is invisible, a living-artist style is requested, or a localized fix escalates into a design change.
 

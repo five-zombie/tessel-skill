@@ -70,7 +70,7 @@ Do not load a companion for a bounded pixel-level fix this skill already covers.
 
 ## Required intake
 
-Ask only these six questions. If an answer would change identity, scale, palette, or the approved look, **ask instead of guessing**. Record non-decisive guesses in `Assumptions`.
+Ask only these six questions. First extract every answer already present in the user's brief; do not re-ask answered items. Ask only the decisive unknowns still missing. If an answer would change identity, scale, palette, or the approved look, **ask instead of guessing**. Record non-decisive guesses in `Assumptions`.
 
 1. What is the exact canvas size in pixels?
 2. What is the target screen size or zoom?
@@ -100,7 +100,7 @@ Edit authorization
 Provenance: AI-assisted
 ```
 
-Run `python3 scripts/check_pixel_contract.py <contract>` before the first pixel. A failed contract gate means no drawing and no piece-meal fixes.
+Resolve `scripts/check_pixel_contract.py` relative to this `SKILL.md`'s directory, not the user's project root, then run `python3 <skill-dir>/scripts/check_pixel_contract.py <contract>` before the first pixel. If shell execution is unavailable, verify every required contract field manually against the template and say so explicitly; never claim the script ran. A failed contract gate means no drawing and no piece-meal fixes.
 
 ## Tool discipline
 
@@ -130,12 +130,15 @@ Score the audit before export:
 ## Audit score
 
 1x readability: <0-100>
+1x readability evidence: <one concrete observation>
 Target zoom read: <0-100>
+Target zoom read evidence: <one concrete observation>
 Palette + grid discipline: <0-100>
+Palette + grid discipline evidence: <one concrete observation>
 Verification: seen / user-confirmed / none
 ```
 
-Pass requires overall 80 or above, no level below 60, and verification of `seen` or `user-confirmed`. Run `python3 scripts/score_pixel_audit.py <audit-report>`. A failed score means no export.
+Pass requires overall 80 or above, no level below 60, verification of `seen` or `user-confirmed`, and one concrete evidence line per level. Run `python3 <skill-dir>/scripts/score_pixel_audit.py <audit-report>` with the same skill-relative path resolution. If shell execution is unavailable, apply the same gate by hand and state that it was checked manually; never claim the script ran. A failed score means no export.
 
 Use [stop-condition-templates.md](references/stop-condition-templates.md) when the brief is incoherent, canvas or palette is missing, the render is invisible, a living-artist style is requested, or a localized fix escalates into design change.
 

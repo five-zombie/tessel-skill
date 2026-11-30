@@ -12,7 +12,7 @@ Load this skill **before the first scene mutation** of a Tessel MCP asset sessio
 ## Non-negotiable rules
 
 1. Bundled assets in Tessel's `examples/` directory are **not** the standard, a reference board, a calibration set, or proof of quality. Do not inspect them, match them, or derive style rules from them.
-2. Sky example assets are not the standard either. This includes any "contoh sky asset" supplied as a showcase. The default is: **sky asset contoh ngak boleh jadi standard**. A user may authorize a reference for **one session only**; that permission never persists into future sessions or into this shipped skill.
+2. Sky example assets are not the standard either. This includes any "sky example asset" supplied as a showcase. The default is: **sky example assets are never the standard**. A user may authorize a reference for **one session only**; that permission never persists into future sessions or into this shipped skill.
 3. The target is **human-made feel**: visible authorship, motivated decisions, causal marks. It does **not** mean claiming a purely human-authored asset when AI assisted. Keep provenance truthful.
 4. References are allowed only for stated principles (light behavior, material response, proportion, function), never for copying an arrangement, a living artist's signature style, or an example asset's layout.
 

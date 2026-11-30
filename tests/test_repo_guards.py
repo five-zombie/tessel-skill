@@ -35,36 +35,61 @@ class MetadataGuardTests(unittest.TestCase):
         code, output = run(load_guard("check_metadata.py"))
         self.assertEqual(0, code, output)
 
+    def _fixture(self, module, root: pathlib.Path) -> None:
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        (root / "package.json").write_text(json.dumps(package), encoding="utf-8")
+        (root / "plugin.json").write_text(json.dumps(plugin), encoding="utf-8")
+        (root / "README.md").write_text(
+            "# Tessel Skill\n/tessel-skill:demo\nfive-zombie/tessel-skill\n"
+            + "\n".join(p.name for p in (ROOT / "skills").iterdir() if p.is_dir()),
+            encoding="utf-8",
+        )
+        (root / "LICENSE").write_text(
+            f"MIT License\n\nCopyright (c) 2026 {module.CANONICAL_AUTHOR}\n",
+            encoding="utf-8",
+        )
+        skills = root / "skills"
+        for skill_dir in (ROOT / "skills").iterdir():
+            if not skill_dir.is_dir():
+                continue
+            dest = skills / skill_dir.name
+            (dest / "scripts").mkdir(parents=True)
+            (dest / "agents").mkdir(parents=True)
+            for rel in ("SKILL.md", "agents/openai.yaml"):
+                shutil.copy(skill_dir / rel, dest / rel)
+            shutil.copy(skill_dir / "scripts" / "lint_skill.py", dest / "scripts" / "lint_skill.py")
+
     def test_version_mismatch_is_rejected(self) -> None:
         module = load_guard("check_metadata.py")
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
-            package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
-            plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+            self._fixture(module, root)
+            plugin_path = root / "plugin.json"
+            plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
             plugin["version"] = "9.9.9"
-            (root / "package.json").write_text(json.dumps(package), encoding="utf-8")
-            (root / "plugin.json").write_text(json.dumps(plugin), encoding="utf-8")
-            (root / "README.md").write_text(
-                "# tessel-skill\n/tessel-skill:demo\n" + "\n".join(
-                    p.name for p in (ROOT / "skills").iterdir() if p.is_dir()
-                ),
-                encoding="utf-8",
-            )
-            skills = root / "skills"
-            for skill_dir in (ROOT / "skills").iterdir():
-                if not skill_dir.is_dir():
-                    continue
-                dest = skills / skill_dir.name
-                (dest / "scripts").mkdir(parents=True)
-                (dest / "agents").mkdir(parents=True)
-                for rel in ("SKILL.md", "agents/openai.yaml"):
-                    shutil.copy(skill_dir / rel, dest / rel)
-                shutil.copy(skill_dir / "scripts" / "lint_skill.py", dest / "scripts" / "lint_skill.py")
+            plugin_path.write_text(json.dumps(plugin), encoding="utf-8")
 
             module.ROOT = root
             code, output = run(module)
             self.assertEqual(1, code)
             self.assertIn("version mismatch", output)
+
+    def test_non_english_token_is_rejected(self) -> None:
+        module = load_guard("check_metadata.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            self._fixture(module, root)
+            skill_md = next((root / "skills").glob("*/SKILL.md"))
+            skill_md.write_text(
+                skill_md.read_text(encoding="utf-8") + "\nMantra: contoh example.\n",
+                encoding="utf-8",
+            )
+
+            module.ROOT = root
+            code, output = run(module)
+            self.assertEqual(1, code)
+            self.assertIn("non-English token 'contoh'", output)
 
 
 class ToolingParityGuardTests(unittest.TestCase):

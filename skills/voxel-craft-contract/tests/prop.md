@@ -55,8 +55,11 @@ Verify tool schemas before use. Smallest sufficient set: inspect grid → block 
 ## Audit score
 
 Target-size read: 90
+Target-size read evidence: hammer silhouette reads at 160 px
 Rotation read: 88
+Rotation read evidence: single chamfer holds at 180 degrees
 Grid + voxel budget: 92
+Grid + voxel budget evidence: 640 voxels within budget, interior removed
 Verification: seen
 
 ## 6. Done check

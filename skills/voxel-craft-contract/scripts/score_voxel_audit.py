@@ -10,8 +10,11 @@ Required block:
     ## Audit score
 
     Target-size read: <0-100>
+    Target-size read evidence: <one concrete observation>
     Rotation read: <0-100>
+    Rotation read evidence: <one concrete observation>
     Grid + voxel budget: <0-100>
+    Grid + voxel budget evidence: <one concrete observation>
     Verification: seen / user-confirmed / none
 
 Weights are 40 / 30 / 30. Pass requires overall >= 80, every level >= 60,
@@ -39,6 +42,12 @@ FIELD_PATTERNS = {
     "Rotation read": re.compile(r"(?im)^\s*Rotation read:\s*(\d{1,3})\s*$"),
     "Grid + voxel budget": re.compile(r"(?im)^\s*Grid\s*\+\s*voxel budget:\s*(\d{1,3})\s*$"),
     "Verification": re.compile(r"(?im)^\s*Verification:\s*([A-Za-z-]+)\s*$"),
+}
+
+EVIDENCE_PATTERNS = {
+    "Target-size read": re.compile(r"(?im)^\s*Target-size read evidence:\s*(\S.{11,})\s*$"),
+    "Rotation read": re.compile(r"(?im)^\s*Rotation read evidence:\s*(\S.{11,})\s*$"),
+    "Grid + voxel budget": re.compile(r"(?im)^\s*Grid\s*\+\s*voxel budget evidence:\s*(\S.{11,})\s*$"),
 }
 
 
@@ -72,6 +81,8 @@ def validate_score(text: str) -> list[str]:
         scores[name] = score
         if score < MIN_LEVEL:
             errors.append(f"{name} is {score}, below the minimum of {MIN_LEVEL}")
+        if not EVIDENCE_PATTERNS[name].search(text):
+            errors.append(f"{name}: missing concrete evidence line")
 
     verification = values.get("Verification", "").lower()
     if not verification:

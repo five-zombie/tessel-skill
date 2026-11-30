@@ -54,8 +54,11 @@ Verify tool schemas before use. Smallest sufficient set: inspect canvas → bloc
 ## Audit score
 
 1x readability: 88
+1x readability evidence: idle pose reads at 32 px
 Target zoom read: 86
+Target zoom read evidence: face and hand pixels stay on-grid at 4x zoom
 Palette + grid discipline: 90
+Palette + grid discipline evidence: 16 colors, no subpixel shading
 Verification: user-confirmed
 
 ## 6. Done check

@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions used to check that the skill generalizes across modes. None uses Tessel `examples/` assets or a showcase sky asset. **Sky asset contoh ngak boleh jadi standard** everywhere, including non-sky evals.
+Fictional sessions used to check that the skill generalizes across modes. None uses Tessel `examples/` assets or a showcase sky asset. **Sky example assets are never the standard** everywhere, including non-sky evals.
 
 ## Cases
 

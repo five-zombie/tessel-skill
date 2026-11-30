@@ -2,7 +2,7 @@
 
 Diagnose these **before** the brief is turned into tool calls. The question is not "does this look detailed?" but "would a human have made this decision, and why?"
 
-This standard is defined here. Bundled Tessel `examples/` assets and showcase sky assets are not references, not calibration, and not evidence of quality. Default: **sky asset contoh ngak boleh jadi standard**. For sky-specific causes, read [sky-assets.md](sky-assets.md).
+This standard is defined here. Bundled Tessel `examples/` assets and showcase sky assets are not references, not calibration, and not evidence of quality. Default: **sky example assets are never the standard**. For sky-specific causes, read [sky-assets.md](sky-assets.md).
 
 ## 1. Duplication — copy-paste used as design
 

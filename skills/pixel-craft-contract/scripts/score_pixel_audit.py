@@ -10,8 +10,11 @@ Required block:
     ## Audit score
 
     1x readability: <0-100>
+    1x readability evidence: <one concrete observation>
     Target zoom read: <0-100>
+    Target zoom read evidence: <one concrete observation>
     Palette + grid discipline: <0-100>
+    Palette + grid discipline evidence: <one concrete observation>
     Verification: seen / user-confirmed / none
 
 Weights are 40 / 30 / 30. Pass requires overall >= 80, every level >= 60,
@@ -39,6 +42,12 @@ FIELD_PATTERNS = {
     "Target zoom read": re.compile(r"(?im)^\s*Target zoom read:\s*(\d{1,3})\s*$"),
     "Palette + grid discipline": re.compile(r"(?im)^\s*Palette\s*\+\s*grid discipline:\s*(\d{1,3})\s*$"),
     "Verification": re.compile(r"(?im)^\s*Verification:\s*([A-Za-z-]+)\s*$"),
+}
+
+EVIDENCE_PATTERNS = {
+    "1x readability": re.compile(r"(?im)^\s*1x readability evidence:\s*(\S.{11,})\s*$"),
+    "Target zoom read": re.compile(r"(?im)^\s*Target zoom read evidence:\s*(\S.{11,})\s*$"),
+    "Palette + grid discipline": re.compile(r"(?im)^\s*Palette\s*\+\s*grid discipline evidence:\s*(\S.{11,})\s*$"),
 }
 
 
@@ -72,6 +81,8 @@ def validate_score(text: str) -> list[str]:
         scores[name] = score
         if score < MIN_LEVEL:
             errors.append(f"{name} is {score}, below the minimum of {MIN_LEVEL}")
+        if not EVIDENCE_PATTERNS[name].search(text):
+            errors.append(f"{name}: missing concrete evidence line")
 
     verification = values.get("Verification", "").lower()
     if not verification:

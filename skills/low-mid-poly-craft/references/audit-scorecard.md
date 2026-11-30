@@ -1,6 +1,6 @@
 # Audit Scorecard
 
-Turn the three audit levels into numbers. Example meshes and contoh low-poly assets are not a standard; score the mesh against the contract only.
+Turn the three audit levels into numbers. Example meshes and example low-poly assets are not a standard; score the mesh against the contract only.
 
 ## Required block
 
@@ -8,8 +8,11 @@ Turn the three audit levels into numbers. Example meshes and contoh low-poly ass
 ## Audit score
 
 Target-size read: <0-100>
+Target-size read evidence: <one concrete observation>
 Turntable read: <0-100>
+Turntable read evidence: <one concrete observation>
 Topology + budget: <0-100>
+Topology + budget evidence: <one concrete observation>
 Verification: seen / user-confirmed / none
 ```
 

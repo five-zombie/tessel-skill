@@ -73,8 +73,11 @@ class ContractGateTests(unittest.TestCase):
 VALID_AUDIT = """## Audit score
 
 Target-size read: 90
+Target-size read evidence: silhouette reads at 200 px
 Turntable read: 86
+Turntable read evidence: joint clean at 180 degrees
 Topology + budget: 92
+Topology + budget evidence: 1,000 tris within budget
 Verification: seen
 """
 
@@ -109,6 +112,10 @@ class AuditScoreTests(unittest.TestCase):
     def test_missing_field_fails(self) -> None:
         text = VALID_AUDIT.replace("Verification: seen\n", "")
         self.assertTrue(any("missing audit field" in e for e in scorer.validate_score(text)))
+
+    def test_missing_evidence_fails(self) -> None:
+        text = VALID_AUDIT.replace("Target-size read evidence: silhouette reads at 200 px\n", "")
+        self.assertTrue(any("missing concrete evidence" in e for e in scorer.validate_score(text)))
 
 
 if __name__ == "__main__":

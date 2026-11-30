@@ -2,7 +2,7 @@
 
 Agent skill for Tessel MCP asset sessions. It makes an AI agent author assets that read as intentionally made by defining its own quality standard **without using Tessel's bundled example assets or sky showcase assets as a reference or benchmark**.
 
-Default rule: **sky asset contoh ngak boleh jadi standard**.
+Default rule: **sky example assets are never the standard**.
 
 ## What it enforces
 

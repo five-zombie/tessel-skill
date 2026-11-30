@@ -1,6 +1,6 @@
 # Low-Poly Audit
 
-Audit before selecting a repair pass, before calling a mesh done, and after export. Judge against the contract — never against contoh low-poly or example meshes.
+Audit before selecting a repair pass, before calling a mesh done, and after export. Judge against the contract — never against example low-poly or example meshes.
 
 ## Three levels
 

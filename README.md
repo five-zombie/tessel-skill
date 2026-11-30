@@ -1,12 +1,12 @@
-# Agent Skills Collection
+# Tessel Skill
 
-A collection of installable Agent Skills. Each skill is a self-contained directory with a `SKILL.md`, optional `references/`, `scripts/`, `tests/`, and `agents/openai.yaml`. Users install only the skills they need.
+A collection of installable game-asset craft skills. Each skill is a self-contained directory with a `SKILL.md`, optional `references/`, `scripts/`, `tests/`, and `agents/openai.yaml`. Users install only the skills they need.
 
 Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
 
 ## Included skills
 
-- `tessel-human-made-craft` — guides AI agents designing assets through Tessel MCP from the first prompt, so results read as intentionally authored instead of generatively uniform. Diagnoses duplication and mirroring first, writes a causal craft contract before the first mutation, and audits before export. Bundled example assets and showcase sky assets are never the standard.
+- `tessel-human-made-craft` — the Tessel MCP lifecycle skill. Use it from the first prompt of any Tessel asset session (pixel, voxel, low-poly, sky, or character) so results read as intentionally authored instead of generatively uniform. It diagnoses duplication and mirroring first, writes a causal craft contract before the first mutation, and also performs the full cross-domain audit before export. Bundled example assets and showcase sky assets are never the standard.
 - `texture-intent-contract` — generic texture/material skill. Forces substrate, process, history, scale, tiling, and light-response decisions before any texture mark, then audits at three distances. Tool-agnostic with an optional Tessel MCP module. Example textures are never the standard.
 - `low-mid-poly-craft` — generic low-poly skill for "mid feel but low poly". Declares polygon budget and target screen size first, spends facets on silhouette and joints, controls hard/soft edges, scores the three-level audit from 0-100, and covers joint loops and platform LODs. Example low-poly assets are never the standard.
 - `repair-intent-gate` — generic gate for repair requests. Mirrors user intent with a 0-100 confidence score, rejects invented assumptions, locks the hero camera, records face identity, and blocks transform-as-polish before any mutation.
@@ -23,10 +23,12 @@ Install only the skill that matches the request. These are routing hints, not de
 | Voxel art, block builds, grid models | `voxel-craft-contract` |
 | Low-mid poly meshes, game-ready props | `low-mid-poly-craft` |
 | Surfaces, materials, texture intent | `texture-intent-contract` |
-| Full asset audit before export | `tessel-human-made-craft` |
+| Tessel MCP asset work from the first prompt, or full cross-domain audit before export | `tessel-human-made-craft` |
 | Repair, polish, or fix an existing asset | `repair-intent-gate` |
 
 For a voxel build that becomes a mesh, use `voxel-craft-contract` first, then `low-mid-poly-craft`.
+
+The skills deliberately share one workflow shape: decide intent and write a contract before the first mutation, then audit before export. That is a shared standard, not a call chain — activate one medium skill at a time. `tessel-human-made-craft` is the Tessel MCP lifecycle skill (start → audit) and the only skill that performs a full cross-domain audit; the other skills refer to it for that audit slice only. Companion routing tables in each `SKILL.md` state exactly when a second skill is relevant.
 
 ## Repository layout
 
@@ -39,10 +41,14 @@ For a voxel build that becomes a mesh, use `voxel-craft-contract` first, then `l
 ├── package.json
 ├── plugin.json
 ├── scripts/
+│   ├── check_metadata.py
+│   ├── check_tooling_parity.py
 │   └── validate-skill-package.py
 ├── tests/
 │   ├── test_lowmid_contract.py
 │   ├── test_pixel_contract.py
+│   ├── test_prose_skill_linters.py
+│   ├── test_repo_guards.py
 │   ├── test_repair_gate.py
 │   ├── test_skill_packages.py
 │   └── test_voxel_contract.py
@@ -65,7 +71,7 @@ For a voxel build that becomes a mesh, use `voxel-craft-contract` first, then `l
     │       ├── character.md
     │       ├── lowpoly-prop.md
     │       └── pixel-sprite.md
-    └── texture-intent-contract/
+    ├── texture-intent-contract/
         ├── SKILL.md
         ├── agents/openai.yaml
         ├── references/
@@ -163,15 +169,15 @@ For a voxel build that becomes a mesh, use `voxel-craft-contract` first, then `l
 
 ## Install individual skills
 
-Replace `<owner>/<repo>` with this repository's GitHub owner and name after publishing:
+Install from the canonical repository slug:
 
 ```bash
-npx skills add <owner>/<repo> --skill tessel-human-made-craft
-npx skills add <owner>/<repo> --skill texture-intent-contract
-npx skills add <owner>/<repo> --skill low-mid-poly-craft
-npx skills add <owner>/<repo> --skill repair-intent-gate
-npx skills add <owner>/<repo> --skill pixel-craft-contract
-npx skills add <owner>/<repo> --skill voxel-craft-contract
+npx skills add five-zombie/tessel-skill --skill tessel-human-made-craft
+npx skills add five-zombie/tessel-skill --skill texture-intent-contract
+npx skills add five-zombie/tessel-skill --skill low-mid-poly-craft
+npx skills add five-zombie/tessel-skill --skill repair-intent-gate
+npx skills add five-zombie/tessel-skill --skill pixel-craft-contract
+npx skills add five-zombie/tessel-skill --skill voxel-craft-contract
 ```
 
 Manual install: copy the desired `skills/<name>/` directory into your agent's skills directory (for example `.agents/skills/<name>/`).
@@ -181,7 +187,7 @@ Manual install: copy the desired `skills/<name>/` directory into your agent's sk
 `plugin.json` declares the plugin manifest; the `skills/` layout supplies the skills. No Antigravity-specific duplicate of `SKILL.md` is required.
 
 ```bash
-agy plugin install https://github.com/<owner>/<repo>.git
+agy plugin install https://github.com/five-zombie/tessel-skill.git
 ```
 
 The plugin installs with all skills available as `/tessel-skill:<skill-name>`. The canonical project name is `tessel-skill` in both `package.json` and `plugin.json`; renaming either one changes the install namespace.
@@ -227,6 +233,8 @@ python3 scripts/check_tooling_parity.py  # scorer shape + shared linter checks a
 ```
 
 Both run in CI. When adding a skill or changing a scorer/linter, run them locally first. `npm run validate` runs both; `npm test` runs the unit suite.
+
+Every audit score must carry one concrete evidence line per level (for example, a visible silhouette fact or a measured budget figure). All three shipped scorers reject a report that omits any evidence line.
 
 ## License
 

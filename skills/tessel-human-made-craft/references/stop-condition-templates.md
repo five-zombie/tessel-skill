@@ -2,7 +2,7 @@
 
 Use these when a session hits a stop condition in `SKILL.md`. Say the line, stop the mutating pass, and wait for the user. Do not disguise the block with bloom, noise, extra detail, or a generated repair.
 
-Bundled `examples/` assets and showcase sky assets are not standards here. **Sky asset contoh ngak boleh jadi standard.**
+Bundled `examples/` assets and showcase sky assets are not standards here. **Sky example assets are never the standard.**
 
 ## 1. Decisive brief item missing
 

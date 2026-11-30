@@ -132,13 +132,13 @@ After mutating, verify it. If the render cannot be seen, ask the user to confirm
 
 Verify tool names and schemas in the active session (`tools/list` for MCP tools). Never rely on remembered argument names. Use the smallest sufficient tool set for the current pass.
 
-Run the gate before mutating:
+Resolve `scripts/check_repair_intent.py` relative to this `SKILL.md`'s directory, not the user's project root. Run the gate before mutating:
 
 ```bash
-python3 scripts/check_repair_intent.py repair-plan.md
+python3 <skill-dir>/scripts/check_repair_intent.py repair-plan.md
 ```
 
-The script checks class, intent mirror, assumption basis, confidence score, confirmation, camera frame, face identity, backface policy, forbidden operations, assertion, and provenance. A failed gate means no mutation and no partial fixes.
+The script checks class, intent mirror, assumption basis, confidence score, confirmation, camera frame, face identity, backface policy, forbidden operations, assertion, and provenance. If shell execution is unavailable, check those fields manually against the repair plan and state that the gate was checked by hand; never claim the script ran. A failed gate means no mutation and no partial fixes.
 
 ## Definition of done
 

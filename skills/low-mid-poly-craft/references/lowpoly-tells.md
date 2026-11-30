@@ -1,6 +1,6 @@
 # Low-Poly Tells
 
-Symptoms, not style preferences. A tell clears only when the cause is explained or repaired. Never calibrate against contoh low-poly or example meshes.
+Symptoms, not style preferences. A tell clears only when the cause is explained or repaired. Never calibrate against example low-poly or example meshes.
 
 ## 1. Form and silhouette
 

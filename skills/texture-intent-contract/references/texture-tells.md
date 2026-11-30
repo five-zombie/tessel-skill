@@ -1,6 +1,6 @@
 # Texture Tells
 
-Symptoms, not style preferences. A tell is cleared only when the cause is explained or repaired. Never calibrate against example textures or contoh texture. See [material-logic.md](material-logic.md), [scale-and-tiling.md](scale-and-tiling.md), and [light-response.md](light-response.md).
+Symptoms, not style preferences. A tell is cleared only when the cause is explained or repaired. Never calibrate against example textures or example texture. See [material-logic.md](material-logic.md), [scale-and-tiling.md](scale-and-tiling.md), and [light-response.md](light-response.md).
 
 ## 1. Noise and decoration
 

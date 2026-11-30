@@ -55,8 +55,11 @@ Verify tool schemas before use. Smallest sufficient set: inspect grid → block 
 ## Audit score
 
 Target-size read: 88
+Target-size read evidence: character reads at 180 px with clear handed detail
 Rotation read: 86
+Rotation read evidence: front and back asymmetry holds at 180 degrees
 Grid + voxel budget: 90
+Grid + voxel budget evidence: 720 voxels within budget, interior hollow
 Verification: user-confirmed
 
 ## 6. Done check

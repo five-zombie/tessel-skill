@@ -1,6 +1,6 @@
 # Fictional Session: One-Handed Sword Draw
 
-Dry-run eval for rigged character mode. Uses no Tessel `examples/` asset and no showcase sky asset. **Sky asset contoh ngak boleh jadi standard** by default.
+Dry-run eval for rigged character mode. Uses no Tessel `examples/` asset and no showcase sky asset. **Sky example assets are never the standard** by default.
 
 ## 1. Brief
 

@@ -1,6 +1,6 @@
 # Fictional Session: Brief → Contract → Tool Pass → Audit
 
-This is a dry-run test of the workflow. It uses no Tessel `examples/` asset and no showcase sky asset. **Sky asset contoh ngak boleh jadi standard.**
+This is a dry-run test of the workflow. It uses no Tessel `examples/` asset and no showcase sky asset. **Sky example assets are never the standard.**
 
 ## 1. User brief (fictional)
 

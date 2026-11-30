@@ -25,6 +25,7 @@ EXPECTED_WEIGHTS = [0.4, 0.3, 0.3]
 EXPECTED_OVERALL = 80
 EXPECTED_MIN_LEVEL = 60
 EXPECTED_VERIFIED = {"seen", "user-confirmed"}
+SCORER_GLOBALS = ["LEVELS", "FIELD_PATTERNS", "EVIDENCE_PATTERNS"]
 
 LINTER_GLOBALS = [
     "REQUIRED_FILES",
@@ -108,6 +109,9 @@ def _scorer_errors() -> list[str]:
         shapes.setdefault(_normalized_dump(source), []).append(str(rel))
 
         tree = ast.parse(source)
+        missing_globals = [name for name in SCORER_GLOBALS if _assignment(tree, name) is None]
+        if missing_globals:
+            errors.append(f"{rel}: missing shared definitions {missing_globals}")
         levels = _literal(_assignment(tree, "LEVELS"))
         if not isinstance(levels, list) or len(levels) != len(EXPECTED_WEIGHTS):
             errors.append(f"{rel}: LEVELS must have {len(EXPECTED_WEIGHTS)} entries")

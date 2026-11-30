@@ -1,6 +1,6 @@
 # Material Logic
 
-Texture is the record of a material and what happened to it. It is not a layer of marks. **Contoh texture ngak boleh jadi standard**: derive rules from the brief and physics, not from a showcase surface.
+Texture is the record of a material and what happened to it. It is not a layer of marks. **Example textures are never the standard**: derive rules from the brief and physics, not from a showcase surface.
 
 ## Substrate / process / history matrix
 

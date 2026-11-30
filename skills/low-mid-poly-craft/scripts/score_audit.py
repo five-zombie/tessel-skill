@@ -10,8 +10,11 @@ Required block:
     ## Audit score
 
     Target-size read: 88
+    Target-size read evidence: silhouette reads at 200 px without texture help
     Turntable read: 82
+    Turntable read evidence: hinge joint stays clean at 180 degrees
     Topology + budget: 94
+    Topology + budget evidence: 1,180 tris, no n-gon at the hinge
     Verification: seen / user-confirmed / none
 
 Weights are 40 / 30 / 30. Pass requires overall >= 80, every level >= 60,
@@ -39,6 +42,12 @@ FIELD_PATTERNS = {
     "Turntable read": re.compile(r"(?im)^\s*Turntable read:\s*(\d{1,3})\s*$"),
     "Topology + budget": re.compile(r"(?im)^\s*Topology\s*\+\s*Budget:\s*(\d{1,3})\s*$"),
     "Verification": re.compile(r"(?im)^\s*Verification:\s*([A-Za-z-]+)\s*$"),
+}
+
+EVIDENCE_PATTERNS = {
+    "Target-size read": re.compile(r"(?im)^\s*Target-size read evidence:\s*(\S.{11,})\s*$"),
+    "Turntable read": re.compile(r"(?im)^\s*Turntable read evidence:\s*(\S.{11,})\s*$"),
+    "Topology + budget": re.compile(r"(?im)^\s*Topology\s*\+\s*budget evidence:\s*(\S.{11,})\s*$"),
 }
 
 
@@ -72,6 +81,8 @@ def validate_score(text: str) -> list[str]:
         scores[name] = score
         if score < MIN_LEVEL:
             errors.append(f"{name} is {score}, below the minimum of {MIN_LEVEL}")
+        if not EVIDENCE_PATTERNS[name].search(text):
+            errors.append(f"{name}: missing concrete evidence line")
 
     verification = values.get("Verification", "").lower()
     if not verification:

@@ -1,6 +1,6 @@
 # Platform and LOD
 
-Good editor results can fail after engine import. Decide platform behavior before export, not after. Example meshes and contoh low-poly assets are not a standard.
+Good editor results can fail after engine import. Decide platform behavior before export, not after. Example meshes and example low-poly assets are not a standard.
 
 ## Required contract block
 

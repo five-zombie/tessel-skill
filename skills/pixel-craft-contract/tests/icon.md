@@ -54,8 +54,11 @@ Verify tool schemas before use. Smallest sufficient set: inspect canvas → bloc
 ## Audit score
 
 1x readability: 92
+1x readability evidence: 32x32 key icon reads at native size
 Target zoom read: 88
+Target zoom read evidence: 1px outline survives 4x nearest-neighbor zoom
 Palette + grid discipline: 94
+Palette + grid discipline evidence: 12 colors, no anti-aliased pixels
 Verification: seen
 
 ## 6. Done check

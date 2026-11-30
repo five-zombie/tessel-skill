@@ -5,8 +5,7 @@ Usage:
     python3 scripts/lint_skill.py [skill_root]
 
 Checks structure, relative links, required concepts, eval coverage, Trigger/Then
-pairs, contract gates, audit score gates, and that no file treats contoh
-low-poly or example meshes as a standard.
+pairs, contract gates, audit score gates, and that no file treats example meshes as a standard.
 """
 
 from __future__ import annotations
@@ -53,7 +52,7 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Definition of done",
         "human-made-feel",
-        "contoh low-poly ngak boleh jadi standard",
+        "example low-poly assets are never the standard",
         "smallest sufficient tool set",
         "check_contract.py",
         "score_audit.py",
@@ -67,7 +66,7 @@ REQUIRED_TOKENS = {
         "smooth",
     ],
     "README.md": [
-        "contoh low-poly ngak boleh jadi standard",
+        "example low-poly assets are never the standard",
         "lint_skill.py",
         "camera-prop.md",
         "character-bust.md",
@@ -84,7 +83,7 @@ REQUIRED_TOKENS = {
     "agents/openai.yaml": [
         "allow_implicit_invocation: true",
         "budget",
-        "contoh low-poly",
+        "example low-poly",
     ],
     "references/perceived-density.md": [
         "Perceived Density",
@@ -139,7 +138,7 @@ REQUIRED_TOKENS = {
     "references/lowpoly-tells.md": [
         "Low-Poly Tells",
         "Rule of thumb",
-        "contoh low-poly",
+        "example low-poly",
     ],
     "references/lowpoly-audit.md": [
         "Three levels",
@@ -164,7 +163,7 @@ REQUIRED_TOKENS = {
     ],
     "references/stop-condition-templates.md": [
         "Stop-Condition Templates",
-        "Contoh low-poly ngak boleh jadi standard",
+        "Example low-poly assets are never the standard",
         "Cannot visually inspect the render",
         "living artist",
         "scope: session-only",
@@ -177,7 +176,7 @@ REQUIRED_TOKENS = {
     "tests/README.md": [
         "Eval Set",
         "lint_skill.py",
-        "Contoh low-poly ngak boleh jadi standard",
+        "Example low-poly assets are never the standard",
     ],
     "tests/camera-prop.md": [
         "tools/list",
@@ -190,7 +189,7 @@ REQUIRED_TOKENS = {
         "Verification:",
         "Audit",
         "Provenance",
-        "no contoh low-poly",
+        "no example low-poly",
     ],
     "tests/character-bust.md": [
         "tools/list",
@@ -203,7 +202,7 @@ REQUIRED_TOKENS = {
         "Verification:",
         "Audit",
         "Provenance",
-        "no contoh low-poly",
+        "no example low-poly",
     ],
     "tests/stone-arch.md": [
         "tools/list",
@@ -216,7 +215,7 @@ REQUIRED_TOKENS = {
         "Verification:",
         "Audit",
         "Provenance",
-        "no contoh low-poly",
+        "no example low-poly",
     ],
 }
 
@@ -231,19 +230,19 @@ EXTERNAL_LINK_RE = re.compile(r"^(?:https?://|mailto:|#)")
 POSITIVE_USE_RE = re.compile(
     r"\b(?:use|using|follow|match|copy|benchmark|calibrate|treat)\b"
     r"[^.\n]{0,120}"
-    r"(?:examples/|example\s+mesh|contoh\s+low-poly|showcase\s+mesh)"
+    r"(?:examples/|example\s+mesh|example\s+low-poly|showcase\s+mesh)"
     r"[^.\n]{0,60}\b(?:as|for)\b"
     r"[^.\n]{0,30}\b(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
     re.IGNORECASE,
 )
 EXAMPLE_IS_STANDARD_RE = re.compile(
-    r"(?:examples/|example\s+mesh|contoh\s+low-poly|showcase\s+mesh)"
+    r"(?:examples/|example\s+mesh|example\s+low-poly|showcase\s+mesh)"
     r"[^.\n]{0,80}\b(?:is|are)\b\s+(?:the\s+)?"
     r"(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
     re.IGNORECASE,
 )
 NEGATION_RE = re.compile(
-    r"\b(?:not|never|no|do\s+not|avoid|forbidden|ngak\s+boleh)\b",
+    r"\b(?:not|never|no|do\s+not|avoid|forbidden)\b",
     re.IGNORECASE,
 )
 
@@ -298,7 +297,7 @@ def main() -> int:
             negated = bool(NEGATION_RE.search(line))
             if not negated and (POSITIVE_USE_RE.search(line) or EXAMPLE_IS_STANDARD_RE.search(line)):
                 errors.append(
-                    f"{md.relative_to(root)}:{lineno}: contoh low-poly/example mesh treated as a standard"
+                    f"{md.relative_to(root)}:{lineno}: example low-poly/example mesh treated as a standard"
                 )
 
     skill = root / "SKILL.md"

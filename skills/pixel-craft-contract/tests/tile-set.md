@@ -54,8 +54,11 @@ Verify tool schemas before use. Smallest sufficient set: inspect grid → block 
 ## Audit score
 
 1x readability: 90
+1x readability evidence: tile seam reads at native 16 px
 Target zoom read: 92
+Target zoom read evidence: all four overlays align at 4x zoom
 Palette + grid discipline: 88
+Palette + grid discipline evidence: 12 colors shared across the set
 Verification: seen
 
 ## 6. Done check

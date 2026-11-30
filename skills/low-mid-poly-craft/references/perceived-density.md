@@ -2,7 +2,7 @@
 
 **Low-mid poly** means low *actual* density and mid *perceived* density. The eye judges silhouette, large value breaks, and edge quality — not triangle count.
 
-**Contoh low-poly ngak boleh jadi standard.** Derive density from the brief, not from a showcase mesh.
+**Example low-poly assets are never the standard.** Derive density from the brief, not from a showcase mesh.
 
 ## Budget allocation
 

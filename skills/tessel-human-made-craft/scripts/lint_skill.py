@@ -44,13 +44,13 @@ REQUIRED_TOKENS = {
         "Stop conditions",
         "Definition of done",
         "human-made feel",
-        "sky asset contoh ngak boleh jadi standard",
+        "sky example assets are never the standard",
         "purely human-authored",
         "smallest sufficient tool set",
         "stop-condition-templates.md",
     ],
     "README.md": [
-        "sky asset contoh ngak boleh jadi standard",
+        "sky example assets are never the standard",
         "lint_skill.py",
         "brief-to-contract.md",
         "pixel-sprite.md",
@@ -88,7 +88,7 @@ REQUIRED_TOKENS = {
     ],
     "references/sky-assets.md": [
         "light field",
-        "Sky asset contoh ngak boleh jadi standard",
+        "Sky example assets are never the standard",
         "Mirror and duplication decisions for sky",
         "Sky audit add-on",
         "AI-assisted",
@@ -96,7 +96,7 @@ REQUIRED_TOKENS = {
     "references/visual-ai-tells.md": [
         "Sky and atmosphere",
         "Workflow-level tells",
-        "sky asset contoh ngak boleh jadi standard",
+        "sky example assets are never the standard",
     ],
     "references/artifact-audit.md": [
         "Source of truth",
@@ -105,7 +105,7 @@ REQUIRED_TOKENS = {
     ],
     "references/stop-condition-templates.md": [
         "Stop-Condition Templates",
-        "Sky asset contoh ngak boleh jadi standard",
+        "Sky example assets are never the standard",
         "Cannot visually inspect the render",
         "living artist",
         "scope: session-only",
@@ -113,7 +113,7 @@ REQUIRED_TOKENS = {
     "tests/README.md": [
         "Eval Set",
         "lint_skill.py",
-        "Sky asset contoh ngak boleh jadi standard",
+        "Sky example assets are never the standard",
     ],
     "tests/brief-to-contract.md": [
         "tools/list",

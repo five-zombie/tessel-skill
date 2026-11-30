@@ -2,7 +2,7 @@
 
 Use these when a session hits a stop condition in `SKILL.md`. Say the line, stop the mutating pass, and wait for the user. Do not disguise the block with noise, bloom, or extra detail.
 
-Example textures and contoh texture are not standards here. **Contoh texture ngak boleh jadi standard.**
+Example textures and example texture are not standards here. **Example textures are never the standard.**
 
 ## 1. Decisive brief item missing
 
@@ -62,6 +62,6 @@ Example textures and contoh texture are not standards here. **Contoh texture nga
 
 Any file adding a stop-condition template must keep:
 
-- at least one explicit non-standard rule for contoh texture or example textures;
+- at least one explicit non-standard rule for example texture or example textures;
 - a `Then:` action that stops mutation or asks the user;
 - no instruction to solve the block with post-processing.

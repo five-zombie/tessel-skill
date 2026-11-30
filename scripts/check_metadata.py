@@ -17,6 +17,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CANONICAL_NAME = "tessel-skill"
+REPO_SLUG = "five-zombie/tessel-skill"
+CANONICAL_AUTHOR = f"{REPO_SLUG} contributors"
+# Shipped skills are public and written in English. Reject the old Indonesian
+# anti-example mantra so it cannot creep back into a skill file.
+FORBIDDEN_SKILL_TOKENS = ("ngak", "nggak", "contoh", "boleh jadi")
+TEXT_SUFFIXES = {".md", ".py", ".yaml", ".yml"}
 
 
 def main() -> int:
@@ -25,7 +31,8 @@ def main() -> int:
     package_path = ROOT / "package.json"
     plugin_path = ROOT / "plugin.json"
     readme_path = ROOT / "README.md"
-    for path in (package_path, plugin_path, readme_path):
+    license_path = ROOT / "LICENSE"
+    for path in (package_path, plugin_path, readme_path, license_path):
         if not path.is_file():
             errors.append(f"missing {path.relative_to(ROOT)}")
 
@@ -33,6 +40,7 @@ def main() -> int:
         package = json.loads(package_path.read_text(encoding="utf-8"))
         plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
         readme = readme_path.read_text(encoding="utf-8")
+        license_text = license_path.read_text(encoding="utf-8")
 
         if package.get("name") != CANONICAL_NAME:
             errors.append(
@@ -53,6 +61,12 @@ def main() -> int:
             errors.append("package.json: files must include 'skills'")
         if not package.get("description"):
             errors.append("package.json: missing description")
+        if package.get("author") != CANONICAL_AUTHOR:
+            errors.append(
+                f"package.json author {package.get('author')!r} != {CANONICAL_AUTHOR!r}"
+            )
+        if f"Copyright (c) 2026 {CANONICAL_AUTHOR}" not in license_text:
+            errors.append("LICENSE: copyright holder does not match canonical author")
         if not package.get("repository"):
             errors.append("package.json: missing repository")
         schema = str(plugin.get("$schema", ""))
@@ -62,6 +76,15 @@ def main() -> int:
             errors.append("plugin.json: missing description")
         if f"/{CANONICAL_NAME}:" not in readme:
             errors.append(f"README.md: plugin namespace /{CANONICAL_NAME}: is not documented")
+        if REPO_SLUG not in readme:
+            errors.append(f"README.md: canonical repository slug {REPO_SLUG!r} is not documented")
+        title = readme.splitlines()[0] if readme.splitlines() else ""
+        normalized_title = title.lower().removeprefix("#").strip().replace(" ", "-")
+        if normalized_title != CANONICAL_NAME:
+            errors.append(f"README.md: title must be '# Tessel Skill', got {title!r}")
+        for stale in ("<owner>", "<repo>", "Agent Skills Collection"):
+            if stale in readme:
+                errors.append(f"README.md: stale placeholder or name {stale!r}")
 
         skill_dirs = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
         if not skill_dirs:
@@ -72,6 +95,16 @@ def main() -> int:
             for rel in ("SKILL.md", "agents/openai.yaml", "scripts/lint_skill.py"):
                 if not (skill_dir / rel).is_file():
                     errors.append(f"{skill_dir.name}: missing {rel}")
+
+        for path in (ROOT / "skills").rglob("*"):
+            if not path.is_file() or path.suffix not in TEXT_SUFFIXES:
+                continue
+            if "__pycache__" in path.parts:
+                continue
+            text = path.read_text(encoding="utf-8").lower()
+            for token in FORBIDDEN_SKILL_TOKENS:
+                if token in text:
+                    errors.append(f"{path.relative_to(ROOT)}: non-English token {token!r}")
 
     if errors:
         print("FAIL: repository metadata")

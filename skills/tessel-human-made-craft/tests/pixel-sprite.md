@@ -1,6 +1,6 @@
 # Fictional Session: Pixel Courier Sprite
 
-Dry-run eval for pixel mode. Uses no Tessel `examples/` asset and no showcase sky asset. **Sky asset contoh ngak boleh jadi standard** even when the eval is not about sky.
+Dry-run eval for pixel mode. Uses no Tessel `examples/` asset and no showcase sky asset. **Sky example assets are never the standard** even when the eval is not about sky.
 
 ## 1. Brief
 
