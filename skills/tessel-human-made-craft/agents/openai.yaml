@@ -1,6 +1,6 @@
 interface:
   display_name: "Tessel Human-Made Craft"
   short_description: "Author Tessel assets with a human-made-feel craft contract; diagnose duplication, mirroring, and wrong medium first"
-  default_prompt: "Use $tessel-human-made-craft at the start of this Tessel MCP asset session. Diagnose generative failure modes first, capture assumptions, write a craft contract, call tools/list, build with the smallest sufficient tool set, and audit before export."
+  default_prompt: "Use $tessel-human-made-craft for the session-level craft contract and pre-export audit in this Tessel MCP session. Diagnose generative failure modes first, capture assumptions, write a craft contract, call tools/list, build with the smallest sufficient tool set, and audit before export. Keep a medium-specific or repair skill primary when that is the request."
 policy:
   allow_implicit_invocation: true

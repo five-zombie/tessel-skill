@@ -1,13 +1,13 @@
 ---
 name: tessel-human-made-craft
-description: Guide AI agents designing assets through Tessel MCP from the first prompt so the result reads as intentionally authored instead of generatively uniform. Use at the start of any Tessel asset session (pixel, voxel, low-poly, sky texture/skydome, or rigged character) when the user wants a handcrafted, human-made-feel, non-generic asset, or before exporting any Tessel asset that must not look AI-generated. Defines its own quality standard.
+description: Guide AI agents through the Tessel MCP session-level craft contract and cross-domain audit so assets read as intentionally authored instead of generatively uniform. Use when the request is about that contract or audit slice; medium-specific and repair requests belong to their own skills. Defines its own quality standard.
 metadata:
   short-description: Author Tessel assets with a human-made-feel craft contract
 ---
 
 # Tessel Human-Made Craft
 
-Load this skill **before the first scene mutation** of a Tessel MCP asset session. It is a production contract for the agent, not a post-processing step and not a file-polishing checklist.
+Load this skill **before the first scene mutation** when the request is about the Tessel MCP session-level craft contract or pre-export audit. It is a production contract for the agent, not a post-processing step, a file-polishing checklist, or an automatic entry point for every Tessel request.
 
 ## Non-negotiable rules
 
@@ -26,6 +26,8 @@ Read supporting references when needed:
 
 ## Activation routing
 
+This skill is the session-level craft and audit slice. If the request is a bounded fix to an existing asset or a medium-specific contract decision, that skill is primary; use this one for the contract/audit slice or when the user explicitly asks for human-made-feel.
+
 Use the **full workflow** for a new asset, a mode switch, silhouette/composition/material change, authored animation, pre-export audit, or any request that says "human-made", "not AI-looking", or "handcrafted".
 
 Use a **localized route** when the user asks for one bounded technical fix with a node id, coordinates, or exact property and no design decision (for example: move this node, change one palette slot, undo one pass). In that route:
@@ -39,7 +41,7 @@ If the localized fix would change identity, symmetry, composition, or the approv
 
 ## Companion routing
 
-This skill owns the Tessel MCP lifecycle: start → contract → build → audit → export. It does not replace a medium contract. No skill loads another automatically.
+This skill covers the session-level craft and audit slice in Tessel MCP. It does not replace a medium contract or a repair gate. No skill loads another automatically.
 
 | Signal | Companion | Scope |
 | --- | --- | --- |

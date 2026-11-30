@@ -32,7 +32,9 @@ Install only the skill that matches the request. These are routing hints, not de
 
 For a voxel build that becomes a mesh, use `voxel-craft-contract` first, then `low-mid-poly-craft`.
 
-The skills deliberately share one workflow shape: decide intent and write a contract before the first mutation, then audit before export. That is the shared anti-slop standard above, not a call chain — activate one skill at a time. Each skill enforces human-made-feel in its own medium; no skill owns the standard. Companion routing tables in each `SKILL.md` state when another skill is relevant.
+When rows overlap, choose by the decision the request actually needs: **repair gate** for a fix to an existing asset, **medium contract** for a medium-specific decision, **Tessel session skill** only for the session-level craft contract and cross-domain audit slice. A companion table inside a `SKILL.md` is an optional second slice, never an automatic load.
+
+The skills deliberately share one workflow shape: decide intent and write a contract before the first mutation, then audit before export. That is the shared anti-slop standard above, not a call chain — activate one skill at a time. Each skill enforces human-made-feel in its own medium; no skill owns the standard. Companion routing tables in each `SKILL.md` state when another skill is relevant, and never override the precedence above.
 
 ## Repository layout
 
