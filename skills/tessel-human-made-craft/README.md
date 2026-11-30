@@ -13,7 +13,7 @@ Agent skill for Tessel MCP asset sessions. It makes an AI agent author assets th
 6. **Craft contract** written before the first mutation, including mirror and duplication decisions.
 7. **Tool discipline** — call `tools/list` every session; use the smallest sufficient tool set; never rely on remembered names.
 8. **Three-scale audit** plus the visual tell catalog before export.
-9. **Stop conditions with ready-to-use templates** for impossible briefs, unclear references, invisible final renders, style-copy requests, and escalations.
+9. **Stop conditions with ready-to-use templates** for impossible briefs, unclear references, agents without image evaluation, style-copy requests, and escalations.
 10. **Ten-item definition of done** and truthful AI-assisted provenance.
 
 ## Files

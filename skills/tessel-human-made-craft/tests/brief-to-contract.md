@@ -86,7 +86,7 @@ Do not explore unrelated mesh, character, or voxel tools for this asset.
 - Silhouette at a glance: not applicable as a shape test; instead check the overall value field reads as dusk, not noon.
 - Normal size: one source, low-left; no mirrored cloud symmetry; no text; 1:1 crop holds.
 - Enlarged: no single-pixel speckle, no identical chips in repeated bands, no seam at tile edge.
-- If the agent cannot see the render: ask the user to confirm the three scales; do not claim the audit passed from `pixel_inspect` alone.
+- If this agent cannot evaluate images: ask the user to confirm the three scales; do not claim the audit passed from `pixel_inspect` alone.
 
 ## 8. Definition of done for this session
 

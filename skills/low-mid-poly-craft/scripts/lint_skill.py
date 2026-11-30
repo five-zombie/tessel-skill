@@ -159,7 +159,7 @@ REQUIRED_TOKENS = {
     ],
     "references/stop-condition-templates.md": [
         "Stop-Condition Templates",
-        "Cannot visually inspect the render",
+        "Cannot evaluate the rendered image",
         "living artist",
         "scope: session-only",
     ],

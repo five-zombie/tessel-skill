@@ -8,7 +8,7 @@ Audit before selecting a repair pass, before calling a surface done, and after e
 2. **4× craft.** Enlarged, do marks have causes? Check contact edges, recesses, seams, weave/grain direction, and region boundaries.
 3. **Tile boundary.** For repeating textures, inspect the actual exported seam at 1×. Check value, direction, and mark density, not just pixel equality.
 
-If you cannot see the render, ask the user to confirm all three. Do not claim a pass from scene state alone.
+If this agent cannot evaluate images, ask the user to confirm all three. Do not claim a pass from scene state alone.
 
 ## Region matrix re-check
 

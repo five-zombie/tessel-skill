@@ -31,12 +31,12 @@ A supplied reference is session-local only.
 
 **Then:** record `References: <source> | allowed principles: <...> | forbidden: arrangement/style | scope: session-only` in the contract. Never persist the permission.
 
-## 4. Cannot visually inspect the render
+## 4. Cannot evaluate the rendered image
 
-**Trigger:** the agent cannot see the screenshot/sprite/render and scene state alone is not proof.
+**Trigger:** Tessel MCP can return the screenshot/sprite/render, but this agent cannot evaluate images (no image input or vision support in this model/interface). Scene state alone is not proof.
 
 **Say:**
-> "I can inspect scene state, but I can't visually verify the result. Please check three scales: (1) silhouette/value field at a glance, (2) composition and medium at normal size, (3) hands, joints, seams, contact, or text enlarged. Confirm all three, or tell me what fails, before I claim this is done."
+> "The render is available from Tessel MCP, but I can't evaluate images in this session. Please check three scales: (1) silhouette/value field at a glance, (2) composition and medium at normal size, (3) hands, joints, seams, contact, or text enlarged. Confirm all three, or tell me what fails, before I claim this is done."
 
 **Then:** keep the definition-of-done item for audit at `no` until the user confirms. Do not export as "approved".
 

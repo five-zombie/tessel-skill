@@ -31,12 +31,12 @@ A supplied reference is session-local only.
 
 **Then:** record `References: <source> | allowed principles: <...> | forbidden: layout/pattern | scope: session-only`. Never persist the permission.
 
-## 4. Cannot visually inspect the render
+## 4. Cannot evaluate the rendered image
 
-**Trigger:** the agent cannot see the render and texture state alone is not proof.
+**Trigger:** the rendered image is not available, or this agent cannot evaluate images (model/interface limitation). Texture state alone is not proof.
 
 **Say:**
-> "I can inspect texture state, but I can't visually verify the result. Please check three distances: (1) 1× material read, (2) 4× marks and contact, (3) exported tile boundary. Confirm all three or tell me what fails before I call this done."
+> "I can inspect texture state, but I can't evaluate the rendered image in this session. Please check three distances: (1) 1× material read, (2) 4× marks and contact, (3) exported tile boundary. Confirm all three or tell me what fails before I call this done."
 
 **Then:** keep the audit item at `no` until the user confirms. Do not export as approved.
 

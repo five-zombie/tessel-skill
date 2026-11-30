@@ -8,7 +8,7 @@ Audit before selecting a repair pass, before calling a mesh done, and after expo
 2. **Turntable / rotated view.** Rotate around the mesh. Check that the silhouette holds from other angles, materials stay distinct, hard/soft edges behave, and no mirrored or repeated module becomes obvious.
 3. **Topology + budget.** Count triangles/quads against the contract. Check joints, poles, n-gons, flipped faces, and deformation zones. Run the tool's topology validation if available.
 
-If you cannot see the render and the user has not confirmed levels 1 and 2, those items are `no`. Scene state alone is not proof.
+If this agent cannot evaluate images and the user has not confirmed levels 1 and 2, those items are `no`. Scene state alone is not proof.
 
 ## Scored audit
 

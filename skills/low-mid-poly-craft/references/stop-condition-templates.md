@@ -31,12 +31,12 @@ A supplied reference is session-local only.
 
 **Then:** record `References: <source> | allowed principles: <...> | forbidden: exact layout | scope: session-only`. Never persist the permission.
 
-## 4. Cannot visually inspect the render
+## 4. Cannot evaluate the rendered image
 
-**Trigger:** the agent cannot see the render and mesh state alone is not proof.
+**Trigger:** the rendered image is not available, or this agent cannot evaluate images (model/interface limitation). Mesh state alone is not proof.
 
 **Say:**
-> "I can inspect topology and counts, but I can't visually verify the result. Please check two views: (1) target-size silhouette, (2) a turntable for edges and materials. Confirm both, or tell me what fails, before I call this done."
+> "I can inspect topology and counts, but I can't evaluate the rendered image in this session. Please check two views: (1) target-size silhouette, (2) a turntable for edges and materials. Confirm both, or tell me what fails, before I call this done."
 
 **Then:** keep target-size and turntable audit items at `no` until confirmed.
 

@@ -45,4 +45,4 @@ Also audit the contract itself:
 
 One deliberate change at a time. Before each change, restate the invariants and the exact region being changed. Prefer a localized edit over regenerating the whole scene. Use `history_undo` if the pass drifts. After resizing, masking, or export, recheck the important details in the final file. If a single refined pass keeps the same systemic artificial surface language, stop refining through the same route and change the production grammar (for example, rebuild the silhouette explicitly instead of polishing its texture).
 
-Before declaring done, run the ten-item **Definition of done** in `SKILL.md`; every item must be `yes`. If you cannot see the render and the user has not confirmed the three scales, the answer is `no`.
+Before declaring done, run the ten-item **Definition of done** in `SKILL.md`; every item must be `yes`. If this agent cannot evaluate images and the user has not confirmed the three scales, the answer is `no`.

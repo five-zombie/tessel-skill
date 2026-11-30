@@ -76,4 +76,4 @@ For the full symptom catalog by composition, anatomy, lighting, texture, medium,
 1. Write the AI's likely default move for this brief in one sentence, including the likely wrong medium.
 2. Mark it **permitted** only if a cause exists in the subject's physics, manufacture, anatomy, story, or stated light source.
 3. Decide capture vs craft, then put the decision in the contract: `No mirror_* on <region>; duplication permitted for <elements> only, varied by <attribute>; medium = <mode>; references = principles only.`
-4. Verify with `scene_inspect`, `pixel_inspect` / `voxel_inspect` / `mesh_inspect`, `character_inspect_clip`, `silhouette_check`, and `luminance_value_check`. Scene state alone is not visual proof; ask the user to confirm if you cannot see the render.
+4. Verify with `scene_inspect`, `pixel_inspect` / `voxel_inspect` / `mesh_inspect`, `character_inspect_clip`, `silhouette_check`, and `luminance_value_check`. Scene state alone is not visual proof; ask the user to confirm if this agent cannot evaluate images.

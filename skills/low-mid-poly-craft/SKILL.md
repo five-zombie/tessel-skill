@@ -144,7 +144,7 @@ Never regenerate the whole mesh for a localized drift; undo the pass and restate
 
 ## Audit and stop
 
-Audit at three levels: **target-size read**, **turntable / rotated view**, and **topology + budget check**. See [lowpoly-audit.md](references/lowpoly-audit.md). If you cannot see the render and the user has not confirmed, the audit item is `no`.
+Audit at three levels: **target-size read**, **turntable / rotated view**, and **topology + budget check**. See [lowpoly-audit.md](references/lowpoly-audit.md). If this agent cannot evaluate images and the user has not confirmed, the audit item is `no`.
 
 Score the audit before export:
 

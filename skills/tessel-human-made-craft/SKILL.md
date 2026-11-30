@@ -106,7 +106,7 @@ Every choice must be explainable as capture, craft, story, or function. A choice
 
 Audit at three scales and by material region: silhouette at a glance, composition and medium consistency at normal size, then high-risk details (hands, face, joints, seams, tool contact, text) enlarged. Use `viewport_set_shading_mode` with `silhouette_check` and `luminance_value_check`, plus `viewport_screenshot` or `viewport_render_turntable_gif`, and `mesh_validate_topology` / `mesh_preflight` for low-poly. Apply [artifact-audit.md](references/artifact-audit.md), the symptom catalog in [visual-ai-tells.md](references/visual-ai-tells.md).
 
-If you cannot visually inspect the rendered result, do not claim the audit passed: ask the user to confirm the three scales. Querying scene state is not a substitute for looking at the asset.
+If this agent cannot evaluate images, do not claim the audit passed even when Tessel MCP returns the render: ask the user to confirm the three scales. Querying scene state is not a substitute for looking at the asset.
 
 ### 6. Repair locally, export traceably
 

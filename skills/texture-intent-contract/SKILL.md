@@ -124,7 +124,7 @@ Never regenerate the whole surface for a localized drift; undo the pass and re-s
 
 ## Audit and stop
 
-Audit at three distances: **1× read**, **4× craft**, and **tile boundary**. Check per region, not per canvas. Use [texture-audit.md](references/texture-audit.md). If you cannot see the render and the user has not confirmed all three distances, the audit item is `no`.
+Audit at three distances: **1× read**, **4× craft**, and **tile boundary**. Check per region, not per canvas. Use [texture-audit.md](references/texture-audit.md). If this agent cannot evaluate images and the user has not confirmed all three distances, the audit item is `no`.
 
 Use [stop-condition-templates.md](references/stop-condition-templates.md) for exact wording when the brief is incoherent, a decisive item is missing, reference permission is unclear, the render is invisible, a living-artist style is requested, or a localized fix escalates into a design change. Do not hide a stopped condition with bloom, noise, or more detail.
 
