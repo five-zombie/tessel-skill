@@ -22,6 +22,7 @@ Load this skill **before any repair mutation**. It is a gate, not a generation s
 9. Do not duplicate a module to solve "too small". Scale one volume instead.
 10. Do not expand a localized repair into a global transform. Escalate and ask if the repair requires structural change.
 11. Truthful provenance: AI-assisted.
+12. Target is a **human-made-feel repair**: a motivated, localized decision tied to the request and the object's logic, never transform-as-polish or generic uniformity.
 
 Read supporting references as needed:
 

@@ -4,6 +4,10 @@ A collection of installable game-asset craft skills. Each skill is a self-contai
 
 Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
 
+## Shared anti-slop standard
+
+Human-made-feel is the governing standard of this collection: visible authorship, motivated decisions, causal marks, and truthful AI-assisted provenance. Every skill enforces it in its own medium through a contract before mutation and an audit before export. No skill owns the standard; the six skills are peers.
+
 ## Included skills
 
 - `tessel-human-made-craft` — Tessel MCP session skill for deliberate asset authoring. Writes a causal craft contract before the first mutation and audits before export. Bound to Tessel MCP tools.
@@ -28,7 +32,7 @@ Install only the skill that matches the request. These are routing hints, not de
 
 For a voxel build that becomes a mesh, use `voxel-craft-contract` first, then `low-mid-poly-craft`.
 
-The skills deliberately share one workflow shape: decide intent and write a contract before the first mutation, then audit before export. That is a shared standard, not a call chain — activate one skill at a time. Each skill is self-contained; companion routing tables in each `SKILL.md` state when another skill is relevant.
+The skills deliberately share one workflow shape: decide intent and write a contract before the first mutation, then audit before export. That is the shared anti-slop standard above, not a call chain — activate one skill at a time. Each skill enforces human-made-feel in its own medium; no skill owns the standard. Companion routing tables in each `SKILL.md` state when another skill is relevant.
 
 ## Repository layout
 
