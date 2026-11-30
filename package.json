@@ -1,7 +1,7 @@
 {
   "name": "agent-skills-collection",
   "version": "0.1.0",
-  "description": "Installable Agent Skills for Tessel MCP craft, generic texture/material intent, and low-mid poly mesh authoring.",
+  "description": "Installable Agent Skills for Tessel MCP craft, texture/material intent, low-mid poly meshing, and repair intent gating.",
   "license": "MIT",
   "files": [
     "skills"
@@ -20,6 +20,9 @@
     "surface",
     "low-poly",
     "low-mid-poly",
-    "mesh"
+    "mesh",
+    "repair",
+    "gate",
+    "intent"
   ]
 }

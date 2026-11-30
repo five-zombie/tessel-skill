@@ -2,5 +2,5 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agent-skills",
   "version": "0.1.0",
-  "description": "Installable Agent Skills for Tessel MCP craft, texture/material intent, and low-mid poly mesh authoring."
+  "description": "Installable Agent Skills for Tessel MCP craft, texture/material intent, low-mid poly meshing, and repair intent gating."
 }

@@ -7,8 +7,9 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
 ## Included skills
 
 - `tessel-human-made-craft` — guides AI agents designing assets through Tessel MCP from the first prompt, so results read as intentionally authored instead of generatively uniform. Diagnoses duplication and mirroring first, writes a causal craft contract before the first mutation, and audits before export. Bundled example assets and showcase sky assets are never the standard.
-- `texture-intent-contract` — generic texture/material skill. Forces substrate, process, history, scale, tiling, and light-response decisions before any texture mark, then audits at three distances. Tool-agnostic with an optional Tessel MCP module. Contoh texture is never the standard.
-- `low-mid-poly-craft` — generic low-poly skill for "mid feel but low poly". Declares polygon budget and target screen size first, spends facets on silhouette and joints, controls hard/soft edges, and audits at target size, turntable, and topology. Contoh low-poly is never the standard.
+- `texture-intent-contract` — generic texture/material skill. Forces substrate, process, history, scale, tiling, and light-response decisions before any texture mark, then audits at three distances. Tool-agnostic with an optional Tessel MCP module. Example textures are never the standard.
+- `low-mid-poly-craft` — generic low-poly skill for "mid feel but low poly". Declares polygon budget and target screen size first, spends facets on silhouette and joints, controls hard/soft edges, and audits at target size, turntable, and topology. Example low-poly assets are never the standard.
+- `repair-intent-gate` — generic gate for repair requests. Classifies intent from wording, locks the hero camera, records face identity, and blocks transform-as-polish before any mutation.
 
 ## Repository layout
 
@@ -60,7 +61,7 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
         │   ├── cloth-character.md
         │   ├── metal-prop.md
         │   └── stone-tile-set.md
-    └── low-mid-poly-craft/
+    ├── low-mid-poly-craft/
         ├── SKILL.md
         ├── agents/openai.yaml
         ├── references/
@@ -77,11 +78,25 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
         │   └── topology-budget.md
         ├── scripts/check_contract.py
         ├── scripts/lint_skill.py
+        ├── tests/
+        │   ├── README.md
+        │   ├── camera-prop.md
+        │   ├── character-bust.md
+        │   └── stone-arch.md
+    └── repair-intent-gate/
+        ├── SKILL.md
+        ├── agents/openai.yaml
+        ├── references/
+        │   ├── camera-and-face-identity.md
+        │   ├── intent-classification.md
+        │   └── repair-tells.md
+        ├── scripts/check_repair_intent.py
+        ├── scripts/lint_skill.py
         └── tests/
             ├── README.md
-            ├── camera-prop.md
-            ├── character-bust.md
-            └── stone-arch.md
+            ├── building-facade.md
+            ├── character-orientation.md
+            └── texture-polish.md
 ```
 
 ## Install individual skills
@@ -92,6 +107,7 @@ Replace `<owner>/<repo>` with this repository's GitHub owner and name after publ
 npx skills add <owner>/<repo> --skill tessel-human-made-craft
 npx skills add <owner>/<repo> --skill texture-intent-contract
 npx skills add <owner>/<repo> --skill low-mid-poly-craft
+npx skills add <owner>/<repo> --skill repair-intent-gate
 ```
 
 Manual install: copy the desired `skills/<name>/` directory into your agent's skills directory (for example `.agents/skills/<name>/`).
@@ -122,6 +138,8 @@ python3 skills/tessel-human-made-craft/scripts/lint_skill.py
 python3 skills/texture-intent-contract/scripts/lint_skill.py
 python3 skills/low-mid-poly-craft/scripts/lint_skill.py
 python3 skills/low-mid-poly-craft/scripts/check_contract.py skills/low-mid-poly-craft/tests/camera-prop.md
+python3 skills/repair-intent-gate/scripts/lint_skill.py
+python3 skills/repair-intent-gate/scripts/check_repair_intent.py skills/repair-intent-gate/tests/building-facade.md
 ```
 
 The generic validator enforces package structure and links for every skill. The per-skill linter enforces that skill's own rules and eval coverage.

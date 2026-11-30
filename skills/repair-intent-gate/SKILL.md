@@ -1,0 +1,127 @@
+---
+name: repair-intent-gate
+description: Gate repair requests before any mutation so the AI fixes the requested class of problem instead of substituting a transform. Use when a user asks to polish, clean up, make parts read as one, hide a visible back face, fix composition, or change size. Requires request classification, a locked hero camera, face identity, a before/after assertion, and an explicit forbidden-operation check. Tool-agnostic.
+metadata:
+  short-description: Classify repair intent before mutating, and block transform-as-polish
+---
+
+# Repair Intent Gate
+
+Load this skill **before any repair mutation**. It is a gate, not a generation skill. Its job is to stop the AI from replacing an appearance complaint with a transform.
+
+## Non-negotiable rules
+
+1. Classify the request before any tool call. The class decides which operations are allowed.
+2. A word that means polish, continuity, or a visible back face puts the request in `surface/finish`. **Rotate is not polish.**
+3. Lock the hero camera before repairing. "Front" means the direction of the camera, not the direction of the object.
+4. Give each face an identity: `front`, `side`, `rear`, `roof`. "Rear" is a geometric property, not an orientation result.
+5. Write a before/after assertion. After the repair, verify the assertion. If it failed, undo the pass.
+6. Do not duplicate a module to solve "too small". Scale one volume instead.
+7. Do not expand a localized repair into a global transform. Escalate and ask if the repair requires structural change.
+8. Truthful provenance: AI-assisted.
+9. Example assets and showcase models are not the standard. Derive decisions from the request and the locked camera.
+
+Read supporting references as needed:
+
+- [intent-classification.md](references/intent-classification.md) **first**, before planning any repair.
+- [camera-and-face-identity.md](references/camera-and-face-identity.md) for hero view, face IDs, and backface policy.
+- [repair-tells.md](references/repair-tells.md) when auditing a repair or a failed attempt.
+- [tests/building-facade.md](tests/building-facade.md) for a worked example of continuity versus rotation.
+
+## Activation routing
+
+Use the **full gate** for any repair request, including polish, continuity, size, facing, uniqueness, or "make it look right".
+
+Use a **localized route** only when the user names an exact region or property and no design decision is involved. In that route:
+
+1. Still classify the request and lock the hero view.
+2. Make only the requested edit with the smallest sufficient tool set.
+3. Re-check the assertion for that region.
+4. Audit before export.
+
+Escalate to the full gate if orientation, face identity, scale, composition, or an approved master would change.
+
+## Required classification
+
+Read the user's words, not the desired implementation. Map them to exactly one class:
+
+| Class | Typical wording | Allowed | Forbidden |
+| --- | --- | --- | --- |
+| `surface/finish` | polish, clean up, read as one, shows the back, continuity | facade, material, detail, color, transition | rotate, mirror, scale, duplicate, move |
+| `form/scale` | too small, too short, taller | volume, height, proportion | duplicate |
+| `orientation` | face that way, turn 90 degrees, point it there | rotate | silent facade changes |
+| `composition` | not unique, too uniform, more hierarchy | hierarchy, variation, ordering | copy-paste modules |
+
+If the wording fits more than one class, choose the class that matches the **visible symptom**, then ask before doing anything else.
+
+## Camera frame contract
+
+Write these fields before the repair:
+
+```text
+Hero view: <camera and direction>
+Front face id: <facade identity>
+Visible faces from hero: <faces>
+Backface policy: hidden / intentional
+Invariant: <what must remain true>
+```
+
+Every operation is judged from the hero view. An operation that solves the problem from another angle is not a repair.
+
+## Face identity map
+
+```text
+face id | surface role | allowed in hero view | owner region
+front   | primary facade | yes | main volume
+rear    | service side   | no  | rear volume
+```
+
+If both sides are modeled as `rear`, rotation cannot fix the problem. Build a proper `front` facade on the visible side.
+
+## Before/after assertion
+
+Write one checkable sentence before mutating:
+
+```text
+Assertion: after the repair, the hero view sees the front facade of both volumes; no rear facade is visible.
+```
+
+After mutating, verify it. If the render cannot be seen, ask the user to confirm. Do not claim success from tool output alone.
+
+## Tool discipline
+
+Verify tool names and schemas in the active session (`tools/list` for MCP tools). Never rely on remembered argument names. Use the smallest sufficient tool set for the current pass.
+
+Run the gate before mutating:
+
+```bash
+python3 scripts/check_repair_intent.py repair-plan.md
+```
+
+A failed gate means no mutation and no partial fixes.
+
+## Definition of done
+
+All eight must be `yes`:
+
+1. Request class chosen from the user's wording.
+2. Hero view and front face ID recorded.
+3. Face identity map covers the affected faces.
+4. Backface policy stated.
+5. Forbidden operations checked against the planned operations.
+6. Before/after assertion written before mutation.
+7. Assertion verified after mutation, or user-confirmed.
+8. Provenance states AI-assisted.
+
+## Hard failures
+
+- Rotating, mirroring, scaling, or duplicating to answer a `surface/finish` request.
+- Duplicating a module to answer "too small".
+- Changing face identity without recording it.
+- Losing the hero view frame during the repair.
+- Claiming the assertion passed without seeing or confirming the render.
+- Treating a structural change as a localized polish.
+
+## Repair discipline
+
+One deliberate change at a time. Restate the class, the hero view, and the assertion before each pass. Prefer a localized edit over regenerating the whole asset. Undo a pass that breaks the assertion. If the class is wrong, stop and reclassify instead of continuing.

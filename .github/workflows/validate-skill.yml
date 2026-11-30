@@ -50,6 +50,14 @@ jobs:
             python3 -B skills/low-mid-poly-craft/scripts/check_contract.py "$contract" || exit 1
           done
 
+      - name: Validate repair intent plans
+        run: |
+          for plan in skills/repair-intent-gate/tests/building-facade.md \
+                      skills/repair-intent-gate/tests/texture-polish.md \
+                      skills/repair-intent-gate/tests/character-orientation.md; do
+            python3 -B skills/repair-intent-gate/scripts/check_repair_intent.py "$plan" || exit 1
+          done
+
       - name: Validate package and plugin metadata
         run: |
           python3 -B -c "import json; p = json.load(open('package.json', encoding='utf-8')); assert isinstance(p, dict) and p.get('name') and p.get('version') and p.get('license') and 'skills' in p.get('files', [])"
