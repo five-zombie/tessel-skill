@@ -10,6 +10,23 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
 - `texture-intent-contract` — generic texture/material skill. Forces substrate, process, history, scale, tiling, and light-response decisions before any texture mark, then audits at three distances. Tool-agnostic with an optional Tessel MCP module. Example textures are never the standard.
 - `low-mid-poly-craft` — generic low-poly skill for "mid feel but low poly". Declares polygon budget and target screen size first, spends facets on silhouette and joints, controls hard/soft edges, scores the three-level audit from 0-100, and covers joint loops and platform LODs. Example low-poly assets are never the standard.
 - `repair-intent-gate` — generic gate for repair requests. Mirrors user intent with a 0-100 confidence score, rejects invented assumptions, locks the hero camera, records face identity, and blocks transform-as-polish before any mutation.
+- `pixel-craft-contract` — generic pixel art skill. Declares canvas size, target screen size, palette source and count, outline policy, dither policy, and nearest-neighbor scaling before the first pixel. No anti-aliasing or subpixel marks. Scores a three-level audit before export. Example sprites are never the standard.
+- `voxel-craft-contract` — generic voxel art skill. Declares grid resolution, voxel budget, target screen size, silhouette signature, edge policy, face value rule, and palette count before the first voxel. Removes hidden interior mass and scores a three-level audit before export. Example builds are never the standard.
+
+## Choose by medium
+
+Install only the skill that matches the request. These are routing hints, not dependencies; no skill loads another automatically.
+
+| Request | Skill |
+| --- | --- |
+| Pixel art, sprites, icons, tiles | `pixel-craft-contract` |
+| Voxel art, block builds, grid models | `voxel-craft-contract` |
+| Low-mid poly meshes, game-ready props | `low-mid-poly-craft` |
+| Surfaces, materials, texture intent | `texture-intent-contract` |
+| Full asset audit before export | `tessel-human-made-craft` |
+| Repair, polish, or fix an existing asset | `repair-intent-gate` |
+
+For a voxel build that becomes a mesh, use `voxel-craft-contract` first, then `low-mid-poly-craft`.
 
 ## Repository layout
 
@@ -24,7 +41,11 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
 ├── scripts/
 │   └── validate-skill-package.py
 ├── tests/
-│   └── test_skill_packages.py
+│   ├── test_lowmid_contract.py
+│   ├── test_pixel_contract.py
+│   ├── test_repair_gate.py
+│   ├── test_skill_packages.py
+│   └── test_voxel_contract.py
 └── skills/
     ├── tessel-human-made-craft/
     │   ├── SKILL.md
@@ -87,20 +108,57 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
         │   ├── camera-prop.md
         │   ├── character-bust.md
         │   └── stone-arch.md
-    └── repair-intent-gate/
+    ├── repair-intent-gate/
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   ├── references/
+    │   │   ├── camera-and-face-identity.md
+    │   │   ├── intent-classification.md
+    │   │   └── repair-tells.md
+    │   ├── scripts/check_repair_intent.py
+    │   ├── scripts/lint_skill.py
+    │   └── tests/
+    │       ├── README.md
+    │       ├── building-facade.md
+    │       ├── character-orientation.md
+    │       └── texture-polish.md
+    ├── pixel-craft-contract/
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   ├── references/
+    │   │   ├── grid-and-scale.md
+    │   │   ├── outline-and-dither.md
+    │   │   ├── palette-discipline.md
+    │   │   ├── pixel-audit-scorecard.md
+    │   │   ├── pixel-tells.md
+    │   │   └── stop-condition-templates.md
+    │   ├── scripts/check_pixel_contract.py
+    │   ├── scripts/score_pixel_audit.py
+    │   ├── scripts/lint_skill.py
+    │   └── tests/
+    │       ├── README.md
+    │       ├── icon.md
+    │       ├── character-sprite.md
+    │       └── tile-set.md
+    └── voxel-craft-contract/
         ├── SKILL.md
         ├── agents/openai.yaml
         ├── references/
-        │   ├── camera-and-face-identity.md
-        │   ├── intent-classification.md
-        │   └── repair-tells.md
-        ├── scripts/check_repair_intent.py
+        │   ├── volume-and-budget.md
+        │   ├── grid-and-chamfer.md
+        │   ├── face-value-and-palette.md
+        │   ├── voxel-tells.md
+        │   ├── voxel-audit-scorecard.md
+        │   ├── voxel-to-poly.md
+        │   └── stop-condition-templates.md
+        ├── scripts/check_voxel_contract.py
+        ├── scripts/score_voxel_audit.py
         ├── scripts/lint_skill.py
         └── tests/
             ├── README.md
-            ├── building-facade.md
-            ├── character-orientation.md
-            └── texture-polish.md
+            ├── prop.md
+            ├── character.md
+            └── structure.md
 ```
 
 ## Install individual skills
@@ -112,6 +170,8 @@ npx skills add <owner>/<repo> --skill tessel-human-made-craft
 npx skills add <owner>/<repo> --skill texture-intent-contract
 npx skills add <owner>/<repo> --skill low-mid-poly-craft
 npx skills add <owner>/<repo> --skill repair-intent-gate
+npx skills add <owner>/<repo> --skill pixel-craft-contract
+npx skills add <owner>/<repo> --skill voxel-craft-contract
 ```
 
 Manual install: copy the desired `skills/<name>/` directory into your agent's skills directory (for example `.agents/skills/<name>/`).
@@ -145,6 +205,12 @@ python3 skills/low-mid-poly-craft/scripts/check_contract.py skills/low-mid-poly-
 python3 skills/low-mid-poly-craft/scripts/score_audit.py skills/low-mid-poly-craft/tests/camera-prop.md
 python3 skills/repair-intent-gate/scripts/lint_skill.py
 python3 skills/repair-intent-gate/scripts/check_repair_intent.py skills/repair-intent-gate/tests/building-facade.md
+python3 skills/pixel-craft-contract/scripts/lint_skill.py
+python3 skills/pixel-craft-contract/scripts/check_pixel_contract.py skills/pixel-craft-contract/tests/icon.md
+python3 skills/pixel-craft-contract/scripts/score_pixel_audit.py skills/pixel-craft-contract/tests/icon.md
+python3 skills/voxel-craft-contract/scripts/lint_skill.py
+python3 skills/voxel-craft-contract/scripts/check_voxel_contract.py skills/voxel-craft-contract/tests/prop.md
+python3 skills/voxel-craft-contract/scripts/score_voxel_audit.py skills/voxel-craft-contract/tests/prop.md
 ```
 
 The generic validator enforces package structure and links for every skill. The per-skill linter enforces that skill's own rules and eval coverage.

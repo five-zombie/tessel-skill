@@ -58,6 +58,24 @@ jobs:
             python3 -B skills/low-mid-poly-craft/scripts/score_audit.py "$report" || exit 1
           done
 
+      - name: Validate pixel contracts and scores
+        run: |
+          for report in skills/pixel-craft-contract/tests/icon.md \
+                        skills/pixel-craft-contract/tests/character-sprite.md \
+                        skills/pixel-craft-contract/tests/tile-set.md; do
+            python3 -B skills/pixel-craft-contract/scripts/check_pixel_contract.py "$report" || exit 1
+            python3 -B skills/pixel-craft-contract/scripts/score_pixel_audit.py "$report" || exit 1
+          done
+
+      - name: Validate voxel contracts and scores
+        run: |
+          for report in skills/voxel-craft-contract/tests/prop.md \
+                        skills/voxel-craft-contract/tests/character.md \
+                        skills/voxel-craft-contract/tests/structure.md; do
+            python3 -B skills/voxel-craft-contract/scripts/check_voxel_contract.py "$report" || exit 1
+            python3 -B skills/voxel-craft-contract/scripts/score_voxel_audit.py "$report" || exit 1
+          done
+
       - name: Validate repair intent plans
         run: |
           for plan in skills/repair-intent-gate/tests/building-facade.md \

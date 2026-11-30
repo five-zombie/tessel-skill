@@ -1,0 +1,6 @@
+interface:
+  display_name: "Voxel Craft Contract"
+  short_description: "Make voxel builds read as solid volumes inside an explicit budget"
+  default_prompt: "Use $voxel-craft-contract before building. Declare grid resolution, voxel budget, target screen size, silhouette signature, edge policy, face value rule, and palette count. Run check_voxel_contract.py before the first voxel, remove hidden interior mass, apply face values by the declared rule, score the audit with score_voxel_audit.py before export, and keep provenance AI-assisted. No sub-voxel detail and no random scatter."
+policy:
+  allow_implicit_invocation: true

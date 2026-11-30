@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pixel Craft Contract"
+  short_description: "Make pixel art read at 1x with a disciplined palette and grid"
+  default_prompt: "Use $pixel-craft-contract before drawing. Declare canvas size, target screen size, palette source and count, outline policy, dither policy, and scale rule. Run check_pixel_contract.py before the first pixel, work at integer pixels with nearest-neighbor scaling, score the audit with score_pixel_audit.py before export, and keep provenance AI-assisted. No anti-aliasing and no subpixel marks."
+policy:
+  allow_implicit_invocation: true
