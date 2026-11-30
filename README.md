@@ -6,14 +6,14 @@ Compatible with Codex, Antigravity (`agy`), and other skills-compatible agents.
 
 ## Included skills
 
-- `tessel-human-made-craft` — the Tessel MCP lifecycle skill. Use it from the first prompt of any Tessel asset session (pixel, voxel, low-poly, sky, or character) so results read as intentionally authored instead of generatively uniform. It diagnoses duplication and mirroring first, writes a causal craft contract before the first mutation, and also performs the full cross-domain audit before export.
+- `tessel-human-made-craft` — Tessel MCP session skill for deliberate asset authoring. Writes a causal craft contract before the first mutation and audits before export. Bound to Tessel MCP tools.
 - `texture-intent-contract` — generic texture/material skill. Forces substrate, process, history, scale, tiling, and light-response decisions before any texture mark, then audits at three distances. Tool-agnostic with an optional Tessel MCP module.
 - `low-mid-poly-craft` — generic low-poly skill for "mid feel but low poly". Declares polygon budget and target screen size first, spends facets on silhouette and joints, controls hard/soft edges, scores the three-level audit from 0-100, and covers joint loops and platform LODs.
 - `repair-intent-gate` — generic gate for repair requests. Mirrors user intent with a 0-100 confidence score, rejects invented assumptions, locks the hero camera, records face identity, and blocks transform-as-polish before any mutation.
 - `pixel-craft-contract` — generic pixel art skill. Declares canvas size, target screen size, palette source and count, outline policy, dither policy, and nearest-neighbor scaling before the first pixel. No anti-aliasing or subpixel marks. Scores a three-level audit before export.
 - `voxel-craft-contract` — generic voxel art skill. Declares grid resolution, voxel budget, target screen size, silhouette signature, edge policy, face value rule, and palette count before the first voxel. Removes hidden interior mass and scores a three-level audit before export.
 
-## Choose by medium
+## Choose by request
 
 Install only the skill that matches the request. These are routing hints, not dependencies; no skill loads another automatically.
 
@@ -23,12 +23,12 @@ Install only the skill that matches the request. These are routing hints, not de
 | Voxel art, block builds, grid models | `voxel-craft-contract` |
 | Low-mid poly meshes, game-ready props | `low-mid-poly-craft` |
 | Surfaces, materials, texture intent | `texture-intent-contract` |
-| Tessel MCP asset work from the first prompt, or full cross-domain audit before export | `tessel-human-made-craft` |
+| Tessel MCP sessions with a craft contract and pre-export audit | `tessel-human-made-craft` |
 | Repair, polish, or fix an existing asset | `repair-intent-gate` |
 
 For a voxel build that becomes a mesh, use `voxel-craft-contract` first, then `low-mid-poly-craft`.
 
-The skills deliberately share one workflow shape: decide intent and write a contract before the first mutation, then audit before export. That is a shared standard, not a call chain — activate one medium skill at a time. `tessel-human-made-craft` is the Tessel MCP lifecycle skill (start → audit) and the only skill that performs a full cross-domain audit; the other skills refer to it for that audit slice only. Companion routing tables in each `SKILL.md` state exactly when a second skill is relevant.
+The skills deliberately share one workflow shape: decide intent and write a contract before the first mutation, then audit before export. That is a shared standard, not a call chain — activate one skill at a time. Each skill is self-contained; companion routing tables in each `SKILL.md` state when another skill is relevant.
 
 ## Repository layout
 
