@@ -1,6 +1,6 @@
 # Grid and Chamfer
 
-The grid is the medium. A voxel off-grid or a detail smaller than a voxel cannot exist. Example builds are never the standard.
+The grid is the medium. A voxel off-grid or a detail smaller than a voxel cannot exist.
 
 ## Contract fields
 

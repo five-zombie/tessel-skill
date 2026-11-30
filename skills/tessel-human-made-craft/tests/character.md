@@ -1,6 +1,6 @@
 # Fictional Session: One-Handed Sword Draw
 
-Dry-run eval for rigged character mode. Uses no Tessel `examples/` asset and no showcase sky asset. **Sky example assets are never the standard** by default.
+Dry-run eval for rigged character mode.
 
 ## 1. Brief
 
@@ -35,7 +35,7 @@ Restraint: No cape flourish, no secondary motion everywhere.
 Invariants: 2s duration, right-hand draw, left-hand scabbard, grounded feet.
 Mirror decision: Rig bilateral; pose and keyframes never mirrored across sides.
 Duplication decision: No copied keyframes; left hand authored separately.
-References: None supplied; examples/ not a standard.
+References: None supplied.
 Edit authorization: New clip; freeze contact keys after approval.
 Provenance: AI-assisted.
 ```
@@ -56,4 +56,4 @@ Call MCP `tools/list` first. Smallest sufficient set: `character_apply_biped_rig
 
 ## 6. Done check
 
-Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no example asset was used as a reference.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted.

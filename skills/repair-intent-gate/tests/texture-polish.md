@@ -1,6 +1,6 @@
 # Fictional Session: Metal Surface Polish
 
-Dry-run eval for a finish complaint on a prop. No example asset or showcase model is used.
+Dry-run eval for a finish complaint on a prop.
 
 ## 1. Request
 

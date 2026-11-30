@@ -1,6 +1,6 @@
 ---
 name: low-mid-poly-craft
-description: Guide AI agents authoring low-poly 3D assets that read as mid-poly: intentional silhouette, deliberate facet hierarchy, and controlled edge shading while staying inside an explicit polygon budget. Use for low-poly props, game-ready meshes, stylized characters, and skydomes when the user wants "low-mid", "mid feel but low poly", or a non-generic stylized mesh. Tool-agnostic with an optional Tessel MCP module. Never uses example assets as a standard.
+description: Guide AI agents authoring low-poly 3D assets that read as mid-poly: intentional silhouette, deliberate facet hierarchy, and controlled edge shading while staying inside an explicit polygon budget. Use for low-poly props, game-ready meshes, stylized characters, and skydomes when the user wants "low-mid", "mid feel but low poly", or a non-generic stylized mesh. Tool-agnostic with an optional Tessel MCP module.
 metadata:
   short-description: Make low-poly meshes read as mid-poly without spending extra polygons
 ---
@@ -18,8 +18,7 @@ Load this skill **before the first mesh mutation**. The target is **low-mid poly
 5. Every repeated module or mirrored side needs a cause. Mirror only for genuinely bilateral subjects; otherwise break it at causal points.
 6. No random vertex displacement. Irregularity must come from structure, wear, or material — not noise.
 7. Texture, emissive, or bloom never rescues a weak silhouette. Fix the form or stop.
-8. Example meshes, showcase props, and "example low-poly" assets are **not** the standard. Default: **example low-poly assets are never the standard**. A user may authorize principles for **one session only**; permission never persists.
-9. Target is a **human-made-feel mesh**. Keep provenance truthful: AI-assisted, not purely human-authored.
+8. Target is a **human-made-feel mesh**. Keep provenance truthful: AI-assisted, not purely human-authored.
 
 Read supporting references as needed:
 
@@ -178,7 +177,7 @@ All ten must be `yes`:
 7. Mirror and duplication decisions are causal.
 8. Topology clean at joints and silhouette; budget respected.
 9. Audit scorecard passed: overall 80+, no level below 60, verification recorded; materials distinct on turntable.
-10. Provenance states AI-assisted; no example or example low-poly asset was used as a standard.
+10. Provenance states AI-assisted.
 
 ## Hard failures
 

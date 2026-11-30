@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions used to check that the skill generalizes across material types and tools. None uses an example texture or example texture asset. **Example textures are never the standard** everywhere.
+Fictional sessions used to check that the skill generalizes across material types and tools.
 
 ## Cases
 

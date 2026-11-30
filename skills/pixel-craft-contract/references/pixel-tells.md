@@ -1,6 +1,6 @@
 # Pixel Tells
 
-Symptoms that the medium has been treated as a low-resolution image instead of a grid. Example sprites are never the standard.
+Symptoms that the medium has been treated as a low-resolution image instead of a grid.
 
 ## 1. Blur and anti-aliasing
 

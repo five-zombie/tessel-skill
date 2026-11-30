@@ -1,6 +1,6 @@
 # Fictional Session: Mall Facade Continuity
 
-Dry-run eval for a continuity complaint. No example asset or showcase model is used.
+Dry-run eval for a continuity complaint.
 
 ## 1. Request
 

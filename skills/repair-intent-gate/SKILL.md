@@ -22,7 +22,6 @@ Load this skill **before any repair mutation**. It is a gate, not a generation s
 9. Do not duplicate a module to solve "too small". Scale one volume instead.
 10. Do not expand a localized repair into a global transform. Escalate and ask if the repair requires structural change.
 11. Truthful provenance: AI-assisted.
-12. Example assets and showcase models are not the standard. Derive decisions from the request and the locked camera.
 
 Read supporting references as needed:
 

@@ -1,6 +1,6 @@
 ---
 name: texture-intent-contract
-description: Guide AI agents before any texture, material, or surface-authoring pass so texture is caused by substrate, history, scale, and light response instead of noise. Use when a user asks for texturing, materials, surface detail, albedo/roughness/normal maps, tiling sets, or a less AI-looking surface. Tool-agnostic, with an optional Tessel MCP module. Never uses example textures or showcase assets as a standard.
+description: Guide AI agents before any texture, material, or surface-authoring pass so texture is caused by substrate, history, scale, and light response instead of noise. Use when a user asks for texturing, materials, surface detail, albedo/roughness/normal maps, tiling sets, or a less AI-looking surface. Tool-agnostic, with an optional Tessel MCP module.
 metadata:
   short-description: Decide material intent and texture scale before authoring any texture
 ---
@@ -16,9 +16,8 @@ Load this skill **before the first texture, material, or surface-mark mutation**
 3. Declare **scale first**: world units per texel/mark and the intended viewing distances. A mark without scale is not a mark, it is decoration.
 4. Assign a **source of truth per region**: `capture` (observed behavior reduced to principles), `craft` (hand-authored at causal points), or `procedural` (repetition allowed only because the process repeats).
 5. Quiet regions are deliberate. If nothing caused a mark, the surface stays quiet.
-6. Example textures, showcase surfaces, and "example texture" assets are **not** the standard, reference board, or calibration set. Default: **example textures are never the standard**. A user may authorize principles for **one session only**; permission never persists.
-7. Target is a **human-made-feel surface**: motivated, authored decisions. Never claim a purely human-authored provenance for AI-assisted work.
-8. Texture never rescues a broken silhouette or wrong material. Stop and fix the cause instead of adding detail.
+6. Target is a **human-made-feel surface**: motivated, authored decisions. Never claim a purely human-authored provenance for AI-assisted work.
+7. Texture never rescues a broken silhouette or wrong material. Stop and fix the cause instead of adding detail.
 
 Read supporting references as needed:
 
@@ -142,13 +141,12 @@ All ten must be `yes`:
 7. Repeat, seam, and mirror decisions are explicit and causal.
 8. Albedo, roughness, normal, and emissive are separate decisions with no baked light.
 9. Three-distance audit passed and region matrix rechecked after export.
-10. Provenance states AI-assisted; no example or showcase texture was used as a standard.
+10. Provenance states AI-assisted.
 
 ## Hard failures
 
 - A mark exists with no cause.
 - A decisive assumption was invented without asking.
-- Example textures or example texture were used as standard, calibration, or proof.
 - Albedo contains lighting.
 - Texture compensates for form, anatomy, or material mismatch.
 - Final render was never seen or user-confirmed.

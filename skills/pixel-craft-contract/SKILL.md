@@ -1,6 +1,6 @@
 ---
 name: pixel-craft-contract
-description: Guide AI agents authoring pixel art that stays pixel art. Use for icons, sprites, tiles, portraits, and UI art when the user asks for pixel art, a fixed canvas, a limited palette, or a specific pixel scale. Requires canvas size, target screen size, palette policy, outline policy, dither policy, and nearest-neighbor scaling before the first pixel. Tool-agnostic. Example sprites are never the standard.
+description: Guide AI agents authoring pixel art that stays pixel art. Use for icons, sprites, tiles, portraits, and UI art when the user asks for pixel art, a fixed canvas, a limited palette, or a specific pixel scale. Requires canvas size, target screen size, palette policy, outline policy, dither policy, and nearest-neighbor scaling before the first pixel. Tool-agnostic.
 metadata:
   short-description: Make pixel art read at 1x with a disciplined palette and grid
 ---
@@ -18,8 +18,7 @@ Load this skill **before the first pixel is placed**. Pixel art is a grid medium
 5. Silhouette and value hierarchy carry the read. Dither explains material or light; it never replaces form.
 6. Outline is a decision. Use none, selective, or complete, and apply it consistently.
 7. Every mirrored side or repeated tile needs a cause. Break symmetry at causal points.
-8. Example sprites, showcase art, and reference screenshots are **not** the standard. A user may authorize principles for **one session only**; permission never persists.
-9. Target is a **human-made-feel sprite**. Keep provenance truthful: AI-assisted, not purely human-authored.
+8. Target is a **human-made-feel sprite**. Keep provenance truthful: AI-assisted, not purely human-authored.
 
 Read supporting references as needed:
 
@@ -155,7 +154,7 @@ All ten must be `yes`:
 7. Outline and dither decisions applied as declared.
 8. Mirror and duplication decisions are causal.
 9. Audit scorecard passed: overall 80+, no level below 60, verification recorded.
-10. Provenance states AI-assisted; no example sprite was used as a standard.
+10. Provenance states AI-assisted.
 
 ## Hard failures
 

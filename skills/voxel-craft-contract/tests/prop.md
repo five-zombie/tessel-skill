@@ -1,6 +1,6 @@
 # Fictional Session: Watchtower Prop
 
-Dry-run eval for a voxel prop. No example build or showcase model is used.
+Dry-run eval for a voxel prop.
 
 ## 1. Brief
 
@@ -64,4 +64,4 @@ Verification: seen
 
 ## 6. Done check
 
-Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted. No example build was used as a standard.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted.

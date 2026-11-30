@@ -1,6 +1,6 @@
 # Palette Discipline
 
-A palette is a declared system, not a collection of convenient colors. Example sprites are never the standard.
+A palette is a declared system, not a collection of convenient colors.
 
 ## Contract fields
 

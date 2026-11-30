@@ -1,6 +1,6 @@
 # Fictional Session: Pixel Courier Sprite
 
-Dry-run eval for pixel mode. Uses no Tessel `examples/` asset and no showcase sky asset. **Sky example assets are never the standard** even when the eval is not about sky.
+Dry-run eval for pixel mode.
 
 ## 1. Brief
 
@@ -34,7 +34,7 @@ Restraint: No text, no glow, no speckle.
 Invariants: 32x32, right-hand grip, no mirrored arm.
 Mirror decision: Torso baseline may be symmetric; arm/letter region never mirrored.
 Duplication decision: No repeated fold stamps; each fold placed by joint cause.
-References: None supplied; examples/ not a standard.
+References: None supplied.
 Edit authorization: New asset; freeze pose after approval.
 Provenance: AI-assisted.
 ```
@@ -54,4 +54,4 @@ Call MCP `tools/list` first. Smallest sufficient set: `scene_set_mode(pixel)`, `
 
 ## 6. Done check
 
-Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no example asset was used as a reference.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted.

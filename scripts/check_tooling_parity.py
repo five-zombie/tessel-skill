@@ -33,8 +33,6 @@ LINTER_GLOBALS = [
     "EVAL_FILES",
     "LINK_RE",
     "EXTERNAL_LINK_RE",
-    "POSITIVE_USE_RE",
-    "EXAMPLE_IS_STANDARD_RE",
 ]
 LINTER_SHARED_PATTERNS = ["LINK_RE", "EXTERNAL_LINK_RE"]
 LINTER_CORE_CHECKS = [
@@ -47,9 +45,6 @@ LINTER_CORE_CHECKS = [
     "definition of done has",
     "PASS:",
 ]
-# The Tessel skill has no NEGATION_RE and uses different wording for its
-# examples-as-standard check; both phrasings satisfy the shared invariant.
-STANDARD_CHECK_VARIANTS = ("treated as a standard", "framed as a standard")
 LINTER_REQUIRED_FILES = [
     "SKILL.md",
     "README.md",
@@ -158,8 +153,6 @@ def _linter_errors() -> list[str]:
         for check in LINTER_CORE_CHECKS:
             if check not in source:
                 errors.append(f"{rel}: missing core check {check!r}")
-        if not any(variant in source for variant in STANDARD_CHECK_VARIANTS):
-            errors.append(f"{rel}: missing examples-as-standard check")
 
         required = _literal(_assignment(tree, "REQUIRED_FILES"))
         if isinstance(required, list):

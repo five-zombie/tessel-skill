@@ -1,6 +1,6 @@
 # Repair Tells
 
-Symptoms of a wrong-class repair. A tell clears only when the requested class is handled and the assertion passes. Example assets and showcase models are not the standard.
+Symptoms of a wrong-class repair. A tell clears only when the requested class is handled and the assertion passes.
 
 ## 1. Transform-as-polish
 

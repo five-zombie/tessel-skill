@@ -1,6 +1,6 @@
 # Pixel Audit Scorecard
 
-Convert the three audit levels into numbers before export. Example sprites are never the standard.
+Convert the three audit levels into numbers before export.
 
 ## Required block
 

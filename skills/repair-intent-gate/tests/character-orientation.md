@@ -1,6 +1,6 @@
 # Fictional Session: Character Orientation
 
-Dry-run eval for a legitimate rotation request. No example asset or showcase model is used.
+Dry-run eval for a legitimate rotation request.
 
 ## 1. Request
 

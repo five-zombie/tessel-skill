@@ -34,7 +34,6 @@ REQUIRED_FILES = [
 REQUIRED_TOKENS = {
     "SKILL.md": [
         "name: pixel-craft-contract",
-        "example sprites are never the standard",
         "Canvas size",
         "Target screen size",
         "Palette source",
@@ -51,7 +50,6 @@ REQUIRED_TOKENS = {
         "AI-assisted",
     ],
     "README.md": [
-        "example sprites are never the standard",
         "check_pixel_contract.py",
         "score_pixel_audit.py",
         "icon.md",
@@ -105,7 +103,6 @@ REQUIRED_TOKENS = {
         "Stop-Condition Templates",
         "Canvas size is missing",
         "Anti-aliasing is requested",
-        "Example sprites are offered",
     ],
     "tests/README.md": [
         "Eval Set",
@@ -172,24 +169,6 @@ EVAL_FILES = [
 
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
 EXTERNAL_LINK_RE = re.compile(r"^(?:https?://|mailto:|#)")
-POSITIVE_USE_RE = re.compile(
-    r"\b(?:use|using|follow|match|copy|benchmark|calibrate|treat)\b"
-    r"[^.\n]{0,120}"
-    r"(?:examples/|example\s+sprite|showcase\s+sprite|reference\s+screenshot)"
-    r"[^.\n]{0,60}\b(?:as|for)\b"
-    r"[^.\n]{0,30}\b(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
-    re.IGNORECASE,
-)
-EXAMPLE_IS_STANDARD_RE = re.compile(
-    r"(?:examples/|example\s+sprite|showcase\s+sprite|reference\s+screenshot)"
-    r"[^.\n]{0,80}\b(?:is|are)\b\s+(?:the\s+)?"
-    r"(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
-    re.IGNORECASE,
-)
-NEGATION_RE = re.compile(
-    r"\b(?:not|never|no|do\s+not|avoid|forbidden)\b",
-    re.IGNORECASE,
-)
 
 
 def _load_module(name: str, path: pathlib.Path):
@@ -238,10 +217,6 @@ def main() -> int:
                 continue
             if not (md.parent / clean).resolve().exists():
                 errors.append(f"{md.relative_to(root)}: broken link {target!r}")
-        for lineno, line in enumerate(text.splitlines(), 1):
-            negated = bool(NEGATION_RE.search(line))
-            if not negated and (POSITIVE_USE_RE.search(line) or EXAMPLE_IS_STANDARD_RE.search(line)):
-                errors.append(f"{md.relative_to(root)}:{lineno}: example sprite treated as a standard")
 
     skill = root / "SKILL.md"
     if skill.is_file():

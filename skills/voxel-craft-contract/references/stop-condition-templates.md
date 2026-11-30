@@ -1,6 +1,6 @@
 # Stop-Condition Templates
 
-Use these when the brief cannot support a decision. Example builds are never the standard.
+Use these when the brief cannot support a decision.
 
 **Trigger:** Grid resolution is missing.
 **Then:** "I need the grid resolution before placing a voxel. What is the voxel size in world units?"
@@ -30,4 +30,4 @@ Use these when the brief cannot support a decision. Example builds are never the
 **Then:** "That change affects the declared contract, not just one voxel. Should we update the contract first?"
 
 **Trigger:** Example builds are offered as the quality bar.
-**Then:** "Example builds cannot be the standard. I can use stated principles for this session only. Which principles should I use?"
+**Then:** "Tell me which principles I may use from that for this session, or describe them directly."

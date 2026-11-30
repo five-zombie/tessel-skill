@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions used to check that the skill generalizes across modes. None uses Tessel `examples/` assets or a showcase sky asset. **Sky example assets are never the standard** everywhere, including non-sky evals.
+Fictional sessions used to check that the skill generalizes across modes. Each is derived from a brief only.
 
 ## Cases
 
@@ -30,4 +30,4 @@ From the skill root:
 python3 scripts/lint_skill.py
 ```
 
-The linter checks structure, links, required concepts, eval coverage, and that no file promotes `examples/` or sky examples to a standard.
+The linter checks structure, links, required concepts, and eval coverage.

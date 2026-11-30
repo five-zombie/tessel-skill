@@ -1,6 +1,6 @@
 ---
 name: voxel-craft-contract
-description: Guide AI agents authoring voxel art that stays voxel art. Use for props, characters, structures, and dioramas when the user asks for voxel art, a grid build, Minecraft-style blocks, or a specific voxel budget. Requires grid resolution, voxel budget, target screen size, silhouette signature, edge policy, face value rule, and palette count before the first voxel. Tool-agnostic. Example builds are never the standard.
+description: Guide AI agents authoring voxel art that stays voxel art. Use for props, characters, structures, and dioramas when the user asks for voxel art, a grid build, Minecraft-style blocks, or a specific voxel budget. Requires grid resolution, voxel budget, target screen size, silhouette signature, edge policy, face value rule, and palette count before the first voxel. Tool-agnostic.
 metadata:
   short-description: Make voxel builds read as solid volumes inside an explicit budget
 ---
@@ -18,8 +18,7 @@ Load this skill **before the first voxel is placed**. Voxel art is a grid volume
 5. Silhouette and face-value hierarchy carry the read. Random scatter is not detail.
 6. Face shading follows the declared rule. Per-face brightness chosen after the fact is a failure.
 7. Every mirrored patch or repeated block needs a cause. Break symmetry at causal points.
-8. Example builds, showcase models, and reference screenshots are **not** the standard. A user may authorize principles for **one session only**; permission never persists.
-9. Target is a **human-made-feel build**. Keep provenance truthful: AI-assisted, not purely human-authored.
+8. Target is a **human-made-feel build**. Keep provenance truthful: AI-assisted, not purely human-authored.
 
 Read supporting references as needed:
 
@@ -158,7 +157,7 @@ All ten must be `yes`:
 7. Palette count respected; no off-palette color or ramp drift.
 8. Mirror and duplication decisions are causal.
 9. Audit scorecard passed: overall 80+, no level below 60, verification recorded.
-10. Provenance states AI-assisted; no example build was used as a standard.
+10. Provenance states AI-assisted.
 
 ## Hard failures
 

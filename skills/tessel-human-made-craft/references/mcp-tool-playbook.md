@@ -23,7 +23,7 @@ For a bounded technical fix with an existing id/coordinate and no design decisio
 
 ## Sky texture / skydome
 
-Use [sky-assets.md](sky-assets.md) for the craft rules; sky examples are not the standard. Verify names with `tools/list` first.
+Use [sky-assets.md](sky-assets.md) for the craft rules. Verify names with `tools/list` first.
 
 - Pixel sky: `scene_set_mode` (`pixel`), `palette_set_color`, `pixel_create_canvas`, `pixel_flood_fill`, `pixel_draw` / `pixel_draw_line` / `pixel_draw_rect`, `pixel_inspect`, `pixel_export_sprite_sheet`.
 - Low-poly skydome: `scene_set_mode` (`lowpoly`), `mesh_create_primitive` / `mesh_create_raw`, `mesh_set_vertex_colors`, `mesh_set_material`, `mesh_paint_spot`, `mesh_inspect`.

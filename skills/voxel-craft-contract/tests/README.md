@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions that test the voxel contract before building and the score gate before export. No example build or showcase model is used.
+Fictional sessions that test the voxel contract before building and the score gate before export.
 
 ## Cases
 

@@ -2,7 +2,6 @@
 
 Generic Agent Skill for pixel art. A pixel image is a grid medium, not a low-resolution illustration.
 
-Default rule: **example sprites are never the standard**.
 
 ## What it enforces
 

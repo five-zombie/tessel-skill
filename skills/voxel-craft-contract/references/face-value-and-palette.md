@@ -1,6 +1,6 @@
 # Face Value and Palette
 
-Face values are assigned by a declared rule, not chosen one face at a time. Example builds are never the standard.
+Face values are assigned by a declared rule, not chosen one face at a time.
 
 ## Contract fields
 

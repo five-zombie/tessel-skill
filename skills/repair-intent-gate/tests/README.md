@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions that test whether the gate blocks transform-as-polish, duplicate-as-scale, and unmirrored intent. No example assets or showcase models are used.
+Fictional sessions that test whether the gate blocks transform-as-polish, duplicate-as-scale, and unmirrored intent.
 
 ## Cases
 

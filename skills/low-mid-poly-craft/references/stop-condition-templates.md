@@ -2,7 +2,7 @@
 
 Use these when a session hits a stop condition in `SKILL.md`. Say the line, stop the mutating pass, and wait for the user. Do not disguise the block with texture, glow, or extra polygons.
 
-Example low-poly assets and example meshes are not standards here. **Example low-poly assets are never the standard.**
+A supplied reference is session-local only.
 
 ## 1. Budget or screen size missing
 
@@ -24,10 +24,10 @@ Example low-poly assets and example meshes are not standards here. **Example low
 
 ## 3. Reference permission unclear
 
-**Trigger:** user points to an example mesh, showcase prop, or image without saying what may be used.
+**Trigger:** user points to an image without saying what may be used.
 
 **Say:**
-> "I won't use that as a standard. I can use it only for stated principles — [list: proportion / silhouette / facet placement / material separation] — for this session only. Proceed on that basis, or describe the principles directly?"
+> "Tell me which principles I may use from that for this session, or describe them directly."
 
 **Then:** record `References: <source> | allowed principles: <...> | forbidden: exact layout | scope: session-only`. Never persist the permission.
 
@@ -62,7 +62,7 @@ Example low-poly assets and example meshes are not standards here. **Example low
 
 Any file adding a stop-condition template should keep:
 
-- at least one explicit non-standard rule for example low-poly or example meshes;
+- a session-local scope rule for user-supplied references;
 - a `Then:` action that stops mutation or asks the user;
 - no instruction to solve the block with subdivision, texture, or glow.
 

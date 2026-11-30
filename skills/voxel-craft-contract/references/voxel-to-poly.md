@@ -1,6 +1,6 @@
 # Voxel to Poly
 
-A voxel build can be handed to mesh work, but the grid is not a substitute for mesh craft. Example meshes and example builds are never the standard.
+A voxel build can be handed to mesh work, but the grid is not a substitute for mesh craft.
 
 ## Handoff block
 

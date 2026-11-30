@@ -1,6 +1,6 @@
 # Audit Scorecard
 
-Turn the three audit levels into numbers. Example meshes and example low-poly assets are not a standard; score the mesh against the contract only.
+Turn the three audit levels into numbers. Score the mesh against the contract only.
 
 ## Required block
 

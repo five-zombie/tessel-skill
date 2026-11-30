@@ -1,6 +1,6 @@
 # Joint Patterns
 
-Topology rules for recurring joints. These are loop rules, not example meshes. Example meshes and example low-poly assets are not a standard.
+Topology rules for recurring joints. These are loop rules.
 
 ## Required table
 

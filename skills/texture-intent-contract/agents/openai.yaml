@@ -1,6 +1,6 @@
 interface:
   display_name: "Texture Intent Contract"
   short_description: "Decide material intent, scale, and light response before authoring any texture"
-  default_prompt: "Use $texture-intent-contract before this texture, material, or surface-authoring pass. Diagnose noise-as-texture first, capture the brief, assign a source of truth per region, declare scale and tiling, verify tool schemas, build in passes, and audit at three distances. Example textures and example texture are not standards."
+  default_prompt: "Use $texture-intent-contract before this texture, material, or surface-authoring pass. Diagnose noise-as-texture first, capture the brief, assign a source of truth per region, declare scale and tiling, verify tool schemas, build in passes, and audit at three distances."
 policy:
   allow_implicit_invocation: true

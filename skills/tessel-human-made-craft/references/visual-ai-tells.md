@@ -1,6 +1,6 @@
 # Visual AI Tells — Catalog by Category
 
-Use this when auditing any render, screenshot, sprite sheet, or export from Tessel. These are *symptoms*, not style preferences. A symptom is only cleared when its cause is explained or repaired. Never compare against Tessel's bundled `examples/` assets or showcase sky assets; **sky example assets are never the standard**. For sky details, use [sky-assets.md](sky-assets.md).
+Use this when auditing any render, screenshot, sprite sheet, or export from Tessel. These are *symptoms*, not style preferences. A symptom is only cleared when its cause is explained or repaired. For sky details, use [sky-assets.md](sky-assets.md).
 
 For duplication and mirroring specifically, read [ai-failure-modes.md](ai-failure-modes.md) first — this file expands the rest.
 
@@ -93,7 +93,6 @@ For duplication and mirroring specifically, read [ai-failure-modes.md](ai-failur
 | `Object_1`, `Mesh_2_copy` names | `scene_inspect` | `scene_rename_node`, `scene_set_node_metadata` extras |
 | Identical transforms on repeated nodes | `scene_inspect` | `scene_set_node_transform` |
 | Provenance described as purely human-authored | Project notes | State AI-assisted workflow truthfully |
-| Example asset or sky example used as the standard | Contract `References` line | Replace with principles from the brief; session-local permission only |
 | Decisive assumption invented without asking | Intake notes | Stop and ask before further mutation |
 
 ## 9. Sky and atmosphere

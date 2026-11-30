@@ -1,6 +1,6 @@
 # Volume and Budget
 
-A voxel build is a solid volume with an explicit count. Scattered cubes are not a build. Example builds are never the standard.
+A voxel build is a solid volume with an explicit count. Scattered cubes are not a build.
 
 ## Contract fields
 

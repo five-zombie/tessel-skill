@@ -2,7 +2,7 @@
 
 Write this contract before the first mutating tool call. It is the record of decisions that make the asset read as intentionally authored; if a line cannot be justified as capture, craft, story, or function, delete it.
 
-Never derive the contract from Tessel's bundled `examples/` assets or from a sky example asset. Derive it from the user's brief, the failure-mode audit in [ai-failure-modes.md](ai-failure-modes.md), and, for sky, [sky-assets.md](sky-assets.md). "Sky example assets are never the standard" is the default.
+Derive the contract from the user's brief and the failure-mode audit in [ai-failure-modes.md](ai-failure-modes.md); for sky, also [sky-assets.md](sky-assets.md).
 
 ```text
 Intent: <what the asset communicates and why it exists>
@@ -32,6 +32,6 @@ Provenance: <AI-assisted; describe the workflow truthfully>
 - **Keep quiet regions quiet.** Uniform micro-detail, universal sharpness, and evenly distributed distress read as procedural.
 - **Mirror is a baseline, not a finish.** List exactly where bilateral symmetry is justified and which causal details break it. See the mirror tests in the failure-mode reference.
 - **Duplication must be varied by cause.** Repetition is allowed when manufacture or pattern explains it; each copy still gets a reason for its specific scale, angle, wear, or placement.
-- **References have scope.** A user-supplied or external reference may inform principles only. Copying its arrangement, a living artist's signature style, or an example asset is forbidden. Explicit user authorization makes a reference a standard for the current session only; it does not persist into future sessions or this shipped skill.
+- **References have scope.** A user-supplied or external reference may inform principles only. Copying its arrangement or a living artist's signature style is forbidden.
 - **Invariants beat prompts.** Once approved, geometry, camera, identity, and non-target regions do not drift during local repairs.
 - **No quality soup.** "Masterpiece, stunning, ultra-detailed, 8K, cinematic" are not decisions. Use concrete nouns, verbs, spatial relations, and surface behavior.

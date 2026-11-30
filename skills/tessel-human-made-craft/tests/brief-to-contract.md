@@ -1,6 +1,6 @@
 # Fictional Session: Brief → Contract → Tool Pass → Audit
 
-This is a dry-run test of the workflow. It uses no Tessel `examples/` asset and no showcase sky asset. **Sky example assets are never the standard.**
+This is a dry-run test of the workflow.
 
 ## 1. User brief (fictional)
 
@@ -16,7 +16,7 @@ Captured from the brief:
 - Palette: not specified → ask before choosing a large palette; provisional constraint: restricted, warm near horizon, cooler at zenith.
 - Assumptions: "calm" means low-contrast cloud bands, not no clouds; "observed" means light field logic, not photorealism. Both are recorded, not treated as facts if decisive.
 - Decisive missing item: exact palette count. Ask the user. Do not build until answered or explicitly delegated.
-- Reference supplied: none. Default stands: no example asset as standard.
+- Reference supplied: none.
 
 For this dry run, assume the user answers: "12 colors max, you choose them."
 
@@ -51,7 +51,7 @@ Restraint: No stars, no text, no bloom, no speckle.
 Invariants: 64x32, max 12 palette slots, low-left source, no mirrored clouds.
 Mirror decision: No mirror_x/mirror_y on clouds; radial falloff around low-left sun allowed.
 Duplication decision: Cloud bands may repeat only with varied scale, value, and edge density by distance.
-References: None supplied; examples/ and showcase sky assets are not standards.
+References: None supplied.
 Edit authorization: New asset; master not yet approved. After approval, only local band edits.
 Provenance: AI-assisted; record the causal light/wind decisions in project notes.
 ```

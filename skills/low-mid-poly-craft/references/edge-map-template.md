@@ -1,6 +1,6 @@
 # Edge Map Template
 
-Turn "edge strategy" from prose into an auditable table. Fill this before the first mesh mutation and re-check it after every shading pass. Example low-poly meshes are not a standard.
+Turn "edge strategy" from prose into an auditable table. Fill this before the first mesh mutation and re-check it after every shading pass.
 
 ## Required table
 

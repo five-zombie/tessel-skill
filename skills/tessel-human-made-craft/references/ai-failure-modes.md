@@ -2,7 +2,7 @@
 
 Diagnose these **before** the brief is turned into tool calls. The question is not "does this look detailed?" but "would a human have made this decision, and why?"
 
-This standard is defined here. Bundled Tessel `examples/` assets and showcase sky assets are not references, not calibration, and not evidence of quality. Default: **sky example assets are never the standard**. For sky-specific causes, read [sky-assets.md](sky-assets.md).
+This standard is defined here, from the brief and from cause. For sky-specific causes, read [sky-assets.md](sky-assets.md).
 
 ## 1. Duplication — copy-paste used as design
 
@@ -60,7 +60,7 @@ This standard is defined here. Bundled Tessel `examples/` assets and showcase sk
 For the full symptom catalog by composition, anatomy, lighting, texture, medium, story, and motion, see [visual-ai-tells.md](visual-ai-tells.md). The short list here is a reminder, not the complete audit.
 
 - **Wrong medium grammar.** The AI picks the easiest medium instead of the brief's medium: a low-poly prop where pixel was requested, a character rig for a static sky, or a voxel grid on a hand-inked sprite. Lock the medium in the contract before building.
-- **Reference-as-standard drift.** Treating a bundled example, a showcase sky asset, or a user reference's exact arrangement as the target. References may inform principles only; explicit permission is session-local.
+- **Reference-as-standard drift.** Treating a user reference's exact arrangement as the target. References inform principles only; permission is session-local.
 - **Silent decisive assumption.** Filling identity, crop, handedness, era, or culture with a guess. If it decides the silhouette or meaning, ask.
 - **Source-of-truth contradiction.** Adding wear, dirt, or hand marks to a surface whose stated source of truth cannot produce them. Capture and craft decisions come before surface marks.
 - **Sky default tell.** A generic blue gradient plus scattered cloud stamps, or mirrored weather. See [sky-assets.md](sky-assets.md) for cause-based repair.

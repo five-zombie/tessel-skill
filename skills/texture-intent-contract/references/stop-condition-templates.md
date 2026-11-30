@@ -2,7 +2,7 @@
 
 Use these when a session hits a stop condition in `SKILL.md`. Say the line, stop the mutating pass, and wait for the user. Do not disguise the block with noise, bloom, or extra detail.
 
-Example textures and example texture are not standards here. **Example textures are never the standard.**
+A supplied reference is session-local only.
 
 ## 1. Decisive brief item missing
 
@@ -24,10 +24,10 @@ Example textures and example texture are not standards here. **Example textures 
 
 ## 3. Reference permission unclear
 
-**Trigger:** the user points to an example texture, showcase surface, or image without saying what may be used.
+**Trigger:** the user points to an image without saying what may be used.
 
 **Say:**
-> "I won't use that as a standard. I can use it only for stated principles — [list: substrate / wear location / scale / light response] — for this session only. Should I proceed on that basis, or describe the principles directly?"
+> "Tell me which principles I may use from that for this session, or describe them directly."
 
 **Then:** record `References: <source> | allowed principles: <...> | forbidden: layout/pattern | scope: session-only`. Never persist the permission.
 
@@ -62,7 +62,7 @@ Example textures and example texture are not standards here. **Example textures 
 
 Any file adding a stop-condition template should keep:
 
-- at least one explicit non-standard rule for example texture or example textures;
+- a session-local scope rule for user-supplied references;
 - a `Then:` action that stops mutation or asks the user;
 - no instruction to solve the block with post-processing.
 

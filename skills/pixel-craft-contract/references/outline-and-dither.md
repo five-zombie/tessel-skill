@@ -1,6 +1,6 @@
 # Outline and Dither
 
-Outline and dither are declared policies, not defaults. Example sprites are never the standard.
+Outline and dither are declared policies, not defaults.
 
 ## Outline policy
 

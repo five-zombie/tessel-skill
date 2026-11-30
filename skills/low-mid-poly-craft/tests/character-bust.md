@@ -1,6 +1,6 @@
 # Fictional Session: Stylized Courier Bust
 
-Dry-run eval for character topology. Uses no example low-poly asset and no example mesh.
+Dry-run eval for character topology.
 
 ## 1. Brief
 
@@ -37,7 +37,7 @@ Assumptions: static bust, no rig.
 Source of truth: craft for asymmetry; capture-principle for facial planes.
 Mirror decision: head bilateral baseline, scarf and tilt authored one-sided.
 Duplication decision: eyes are paired by anatomy, not copied highlights or marks.
-References: none supplied; example low-poly assets are never the standard.
+References: none supplied.
 Invariants: 900 tris max; face reads at 250 px; left scarf only.
 Edit authorization: new bust; freeze face after approval.
 Provenance: AI-assisted.
@@ -78,4 +78,4 @@ Verification: user-confirmed
 
 ## 6. Done check
 
-Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no example low-poly asset was used as a standard.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted;

@@ -2,7 +2,6 @@
 
 Generic Agent Skill for **low-mid poly** assets: low polygon budget, mid-poly read. Not crude faceted shapes, not smoothed blobs.
 
-Default rule: **example low-poly assets are never the standard**.
 
 ## What it enforces
 

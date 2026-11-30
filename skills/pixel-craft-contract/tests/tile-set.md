@@ -1,6 +1,6 @@
 # Fictional Session: Stone Tile Set
 
-Dry-run eval for tile discipline. No example sprite or showcase art is used.
+Dry-run eval for tile discipline.
 
 ## 1. Brief
 
@@ -63,4 +63,4 @@ Verification: seen
 
 ## 6. Done check
 
-Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted. No example sprite was used as a standard.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted.

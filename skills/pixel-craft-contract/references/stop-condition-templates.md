@@ -1,6 +1,6 @@
 # Stop-Condition Templates
 
-Use these when the brief cannot support a decision. Example sprites are never the standard.
+Use these when the brief cannot support a decision.
 
 **Trigger:** Canvas size is missing.
 **Then:** "I need the exact canvas size in pixels before drawing. What size should the sprite be?"
@@ -27,4 +27,4 @@ Use these when the brief cannot support a decision. Example sprites are never th
 **Then:** "That change affects the declared policy, not just one pixel. Should we update the contract first?"
 
 **Trigger:** Example sprites are offered as the quality bar.
-**Then:** "Example sprites cannot be the standard. I can use stated principles for this session only. Which principles should I use?"
+**Then:** "Tell me which principles I may use from that for this session, or describe them directly."

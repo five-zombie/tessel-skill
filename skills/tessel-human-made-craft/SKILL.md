@@ -1,6 +1,6 @@
 ---
 name: tessel-human-made-craft
-description: Guide AI agents designing assets through Tessel MCP from the first prompt so the result reads as intentionally authored instead of generatively uniform. Use at the start of any Tessel asset session (pixel, voxel, low-poly, sky texture/skydome, or rigged character) when the user wants a handcrafted, human-made-feel, non-generic asset, or before exporting any Tessel asset that must not look AI-generated. Defines its own quality standard; never uses bundled example assets or sky examples as a reference or benchmark.
+description: Guide AI agents designing assets through Tessel MCP from the first prompt so the result reads as intentionally authored instead of generatively uniform. Use at the start of any Tessel asset session (pixel, voxel, low-poly, sky texture/skydome, or rigged character) when the user wants a handcrafted, human-made-feel, non-generic asset, or before exporting any Tessel asset that must not look AI-generated. Defines its own quality standard from the brief.
 metadata:
   short-description: Author Tessel assets with a human-made-feel craft contract
 ---
@@ -11,21 +11,18 @@ Load this skill **before the first scene mutation** of a Tessel MCP asset sessio
 
 ## Non-negotiable rules
 
-1. Bundled assets in Tessel's `examples/` directory are **not** the standard, a reference board, a calibration set, or proof of quality. Do not inspect them, match them, or derive style rules from them.
-2. Sky example assets are not the standard either. This includes any "sky example asset" supplied as a showcase. The default is: **sky example assets are never the standard**. A user may authorize a reference for **one session only**; that permission never persists into future sessions or into this shipped skill.
-3. The target is **human-made-feel**: visible authorship, motivated decisions, causal marks. It does **not** mean claiming a purely human-authored asset when AI assisted. Keep provenance truthful.
-4. References are allowed only for stated principles (light behavior, material response, proportion, function), never for copying an arrangement, a living artist's signature style, or an example asset's layout.
+1. The target is **human-made-feel**: visible authorship, motivated decisions, causal marks. It does **not** mean claiming a purely human-authored asset when AI assisted. Keep provenance truthful.
 
 Read supporting references when needed:
 
 - [ai-failure-modes.md](references/ai-failure-modes.md) **first**, before any plan or tool call. Duplication and mirroring are the primary culprits; mirroring is legitimate only when the subject itself is bilateral.
-- [sky-assets.md](references/sky-assets.md) for sky, skydome, cloud, or atmosphere assets. From first principles; sky examples are not the standard.
+- [sky-assets.md](references/sky-assets.md) for sky, skydome, cloud, or atmosphere assets. From first principles; derive the light field from the brief.
 - [visual-ai-tells.md](references/visual-ai-tells.md) when auditing a render or export: a catalog of visual tells by composition, anatomy, lighting, texture, medium, story, and motion.
 - [craft-contract.md](references/craft-contract.md) before writing the contract and choosing irregularity.
 - [mcp-tool-playbook.md](references/mcp-tool-playbook.md) before issuing MCP calls; tool names are grounded in Tessel's `tools/list` schema, but always re-verify with `tools/list` at runtime.
 - [artifact-audit.md](references/artifact-audit.md) before any repair pass and before export.
 - [stop-condition-templates.md](references/stop-condition-templates.md) when a session must stop: ready-to-use responses that never solve the block with effects.
-- [tests/brief-to-contract.md](tests/brief-to-contract.md) for a worked brief → contract → tool-pass → audit translation that uses no example assets.
+- [tests/brief-to-contract.md](tests/brief-to-contract.md) for a worked brief → contract → tool-pass → audit translation derived from the brief.
 
 ## Activation routing
 
@@ -149,7 +146,6 @@ Reject or repair when any of these remain:
 - Implausible anatomy, pose, gaze, hand-object contact, joint mechanics, or an object that cannot stand/attach/function.
 - Unjustified duplication or mirroring: identical copies, or bilateral symmetry without a physical, mechanical, or narrative cause.
 - Wrong medium grammar: the easiest available medium was used instead of the brief's medium.
-- A bundled `examples/` asset or a sky example asset was used as the standard, reference board, or calibration.
 - A decisive assumption was invented without asking.
 - Surface of truth contradiction: wear, dirt, or hand marks on a surface whose stated source of truth cannot produce them.
 - Light, shadow, reflection, perspective, scale, depth, or contact contradictions.
@@ -166,4 +162,4 @@ Reject or repair when any of these remain:
 
 When translating the brief into tool arguments or a Direct AI prompt, use observable causes instead of quality soup. Avoid "masterpiece, stunning, ultra-detailed, 8K, HDR, cinematic" as substitutes for decisions. Describe who/what, doing what, where, viewed from where, under what motivated light, through which medium, with which material consequences. "Handmade"/"human-made-feel" is only allowed when the contract says what visible decisions produce it.
 
-A concrete translation looks like: brief sentence → contract line → smallest tool pass → audit check. The worked example in [tests/brief-to-contract.md](tests/brief-to-contract.md) uses a dusk sky texture and no example assets.
+A concrete translation looks like: brief sentence → contract line → smallest tool pass → audit check. The worked example in [tests/brief-to-contract.md](tests/brief-to-contract.md) uses a dusk sky texture derived from the brief.

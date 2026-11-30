@@ -1,6 +1,6 @@
 # Grid and Scale
 
-Pixel art is an integer grid. A mark that only exists between pixels is not part of the medium. Example sprites are never the standard.
+Pixel art is an integer grid. A mark that only exists between pixels is not part of the medium.
 
 ## Contract fields
 

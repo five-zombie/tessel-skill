@@ -2,7 +2,6 @@
 
 Generic Agent Skill for voxel art. A voxel build is a grid volume, not scattered cubes.
 
-Default rule: **example builds are never the standard**.
 
 ## What it enforces
 

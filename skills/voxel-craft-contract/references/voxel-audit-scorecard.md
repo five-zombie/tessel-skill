@@ -1,6 +1,6 @@
 # Voxel Audit Scorecard
 
-Convert the three audit levels into numbers before export. Example builds are never the standard.
+Convert the three audit levels into numbers before export.
 
 ## Required block
 

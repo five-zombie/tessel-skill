@@ -1,8 +1,7 @@
 # tessel-human-made-craft
 
-Agent skill for Tessel MCP asset sessions. It makes an AI agent author assets that read as intentionally made by defining its own quality standard **without using Tessel's bundled example assets or sky showcase assets as a reference or benchmark**.
+Agent skill for Tessel MCP asset sessions. It makes an AI agent author assets that read as intentionally made by defining its own quality standard **from a causal contract derived from the brief**.
 
-Default rule: **sky example assets are never the standard**.
 
 ## What it enforces
 
@@ -10,7 +9,7 @@ Default rule: **sky example assets are never the standard**.
 2. **Step 0 — diagnose AI failure modes first**: duplication, mirroring, wrong medium grammar, uniform bevel/noise, over-centering, and sky gradient-plus-stamps.
 3. **Brief intake with assumptions** — decisive guesses must be asked, not invented.
 4. **Capture vs craft decision** — marks require a source of truth that can produce them.
-5. **Reference policy** — principles only; example arrangements and living-artist styles are forbidden; explicit permission is session-local.
+5. **Reference policy** — principles only; living-artist styles are forbidden; explicit permission is session-local.
 6. **Craft contract** written before the first mutation, including mirror and duplication decisions.
 7. **Tool discipline** — call `tools/list` every session; use the smallest sufficient tool set; never rely on remembered names.
 8. **Three-scale audit** plus visual tell catalog and sky-specific checks before export.
@@ -22,7 +21,7 @@ Default rule: **sky example assets are never the standard**.
 - `SKILL.md` — trigger, routing, non-negotiables, workflow, stop conditions, done checklist.
 - `references/ai-failure-modes.md` — duplication and mirroring, plus wrong medium, assumptions, source-of-truth, and reference drift.
 - `references/visual-ai-tells.md` — symptom catalog including sky and workflow tells.
-- `references/sky-assets.md` — first-principles sky light-field rules; sky examples are not standard.
+- `references/sky-assets.md` — first-principles sky light-field rules.
 - `references/craft-contract.md` — the decision record template.
 - `references/mcp-tool-playbook.md` — tool mapping per Tessel mode, with `tools/list` drift rule.
 - `references/artifact-audit.md` — pre-export audit and repair discipline.

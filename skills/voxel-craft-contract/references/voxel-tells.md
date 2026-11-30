@@ -1,6 +1,6 @@
 # Voxel Tells
 
-Symptoms that the build was treated as scattered cubes instead of a grid volume. Example builds are never the standard.
+Symptoms that the build was treated as scattered cubes instead of a grid volume.
 
 ## 1. Scatter and broken volume
 

@@ -4,8 +4,7 @@
 Usage:
     python3 scripts/lint_skill.py [skill_root]
 
-Checks structure, relative links, required concepts, eval coverage, and that no
-file tells the agent to treat bundled examples or sky examples as a standard.
+Checks structure, relative links, required concepts, and eval coverage.
 """
 
 from __future__ import annotations
@@ -44,13 +43,11 @@ REQUIRED_TOKENS = {
         "Stop conditions",
         "Definition of done",
         "human-made-feel",
-        "sky example assets are never the standard",
         "purely human-authored",
         "smallest sufficient tool set",
         "stop-condition-templates.md",
     ],
     "README.md": [
-        "sky example assets are never the standard",
         "lint_skill.py",
         "brief-to-contract.md",
         "pixel-sprite.md",
@@ -61,7 +58,6 @@ REQUIRED_TOKENS = {
     "agents/openai.yaml": [
         "allow_implicit_invocation: true",
         "tools/list",
-        "sky showcase assets are not standards",
     ],
     "references/ai-failure-modes.md": [
         "Duplication",
@@ -88,7 +84,6 @@ REQUIRED_TOKENS = {
     ],
     "references/sky-assets.md": [
         "light field",
-        "Sky example assets are never the standard",
         "Mirror and duplication decisions for sky",
         "Sky audit add-on",
         "AI-assisted",
@@ -96,7 +91,6 @@ REQUIRED_TOKENS = {
     "references/visual-ai-tells.md": [
         "Sky and atmosphere",
         "Workflow-level tells",
-        "sky example assets are never the standard",
     ],
     "references/artifact-audit.md": [
         "Source of truth",
@@ -105,7 +99,6 @@ REQUIRED_TOKENS = {
     ],
     "references/stop-condition-templates.md": [
         "Stop-Condition Templates",
-        "Sky example assets are never the standard",
         "Cannot visually inspect the render",
         "living artist",
         "scope: session-only",
@@ -113,7 +106,6 @@ REQUIRED_TOKENS = {
     "tests/README.md": [
         "Eval Set",
         "lint_skill.py",
-        "Sky example assets are never the standard",
     ],
     "tests/brief-to-contract.md": [
         "tools/list",
@@ -121,8 +113,6 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Audit",
         "Provenance",
-        "no Tessel `examples/` asset",
-        "no showcase sky asset",
     ],
     "tests/pixel-sprite.md": [
         "tools/list",
@@ -130,7 +120,6 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Audit",
         "Provenance",
-        "no Tessel `examples/` asset",
     ],
     "tests/lowpoly-prop.md": [
         "tools/list",
@@ -138,7 +127,6 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Audit",
         "Provenance",
-        "no Tessel `examples/` asset",
     ],
     "tests/character.md": [
         "tools/list",
@@ -146,7 +134,6 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Audit",
         "Provenance",
-        "no Tessel `examples/` asset",
     ],
 }
 
@@ -159,20 +146,6 @@ EVAL_FILES = [
 
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
 EXTERNAL_LINK_RE = re.compile(r"^(?:https?://|mailto:|#)")
-POSITIVE_USE_RE = re.compile(
-    r"\b(?:use|using|follow|match|copy|benchmark|calibrate|treat)\b"
-    r"[^.\n]{0,100}"
-    r"\b(?:bundled\s+)?(?:examples/|sky\s+example|showcase\s+sky)"
-    r"[^.\n]{0,60}\b(?:as|for)\b"
-    r"[^.\n]{0,30}\b(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
-    re.IGNORECASE,
-)
-EXAMPLE_IS_STANDARD_RE = re.compile(
-    r"\b(?:examples/|sky\s+example|showcase\s+sky)"
-    r"[^.\n]{0,80}\b(?:is|are)\b\s+(?:the\s+)?"
-    r"(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
-    re.IGNORECASE,
-)
 
 
 def main() -> int:
@@ -204,11 +177,6 @@ def main() -> int:
             resolved = (md.parent / clean).resolve()
             if not resolved.exists():
                 errors.append(f"{md.relative_to(root)}: broken link {target!r}")
-        for lineno, line in enumerate(text.splitlines(), 1):
-            if POSITIVE_USE_RE.search(line) or EXAMPLE_IS_STANDARD_RE.search(line):
-                errors.append(
-                    f"{md.relative_to(root)}:{lineno}: example/sky asset framed as a standard"
-                )
 
     skill = root / "SKILL.md"
     if skill.is_file():

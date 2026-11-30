@@ -1,6 +1,6 @@
 # Artifact Audit
 
-Audit before selecting a pass, before calling an asset done, and before export. Judge the asset itself — never against Tessel's bundled `examples/` assets or showcase sky assets. **Sky example assets are never the standard.** For sky, apply [sky-assets.md](sky-assets.md) in addition to this checklist.
+Audit before selecting a pass, before calling an asset done, and before export. Judge the asset itself against the brief and the contract. For sky, apply [sky-assets.md](sky-assets.md) in addition to this checklist.
 
 ## Three scales
 
@@ -14,7 +14,7 @@ Also audit the contract itself:
 
 - Does the `Assumptions` line contain any guess that decided identity, crop, handedness, era, or culture without asking?
 - Does `Source of truth` (capture vs craft) explain every mark? Would a pristine manufactured surface have that scratch?
-- Does `References` name only principles with session-local scope, not an example arrangement or living-artist style?
+- Does `References` name only principles with session-local scope or a living-artist style?
 - Does `Medium` match the brief, or did the AI choose the easiest available medium?
 
 ## Duplication and mirror re-check
@@ -30,7 +30,6 @@ Also audit the contract itself:
 - Light, shadow, reflection, perspective, scale, depth, or contact contradicts the scene.
 - Text, numerals, counts, or required spatial relationships wrong.
 - Medium logic changes arbitrarily, or the easiest medium replaced the brief's medium.
-- A bundled example or sky example was used as the standard, reference board, or calibration.
 - A decisive assumption was invented without asking, or a surface mark contradicts its source of truth.
 - Sky reads as a gradient plus cloud stamps, or as arbitrary mirrored weather, instead of a light field.
 - Approved master changed outside the authorized region.

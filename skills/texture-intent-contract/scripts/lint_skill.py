@@ -4,8 +4,8 @@
 Usage:
     python3 scripts/lint_skill.py [skill_root]
 
-Checks structure, relative links, required concepts, eval coverage, Trigger/Then
-pairs, and that no file treats example texture or example textures as a standard.
+Checks structure, relative links, required concepts, eval coverage, and Trigger/Then
+pairs.
 """
 
 from __future__ import annotations
@@ -42,7 +42,6 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Definition of done",
         "human-made-feel",
-        "example textures are never the standard",
         "smallest sufficient tool set",
         "capture",
         "craft",
@@ -50,7 +49,6 @@ REQUIRED_TOKENS = {
         "three distances",
     ],
     "README.md": [
-        "example textures are never the standard",
         "lint_skill.py",
         "metal-prop.md",
         "cloth-character.md",
@@ -60,7 +58,6 @@ REQUIRED_TOKENS = {
     "agents/openai.yaml": [
         "allow_implicit_invocation: true",
         "verify tool schemas",
-        "example texture",
     ],
     "references/material-logic.md": [
         "Substrate",
@@ -87,7 +84,6 @@ REQUIRED_TOKENS = {
     "references/texture-tells.md": [
         "Texture Tells",
         "Rule of thumb",
-        "example texture",
     ],
     "references/texture-audit.md": [
         "Three distances",
@@ -96,7 +92,6 @@ REQUIRED_TOKENS = {
     ],
     "references/stop-condition-templates.md": [
         "Stop-Condition Templates",
-        "Example textures are never the standard",
         "Cannot visually inspect the render",
         "living artist",
         "scope: session-only",
@@ -109,7 +104,6 @@ REQUIRED_TOKENS = {
     "tests/README.md": [
         "Eval Set",
         "lint_skill.py",
-        "Example textures are never the standard",
     ],
     "tests/metal-prop.md": [
         "tools/list",
@@ -117,7 +111,6 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Audit",
         "Provenance",
-        "no example texture",
     ],
     "tests/cloth-character.md": [
         "tools/list",
@@ -125,7 +118,6 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Audit",
         "Provenance",
-        "no example texture",
     ],
     "tests/stone-tile-set.md": [
         "tools/list",
@@ -133,7 +125,6 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Audit",
         "Provenance",
-        "no example texture",
     ],
 }
 
@@ -145,24 +136,6 @@ EVAL_FILES = [
 
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
 EXTERNAL_LINK_RE = re.compile(r"^(?:https?://|mailto:|#)")
-POSITIVE_USE_RE = re.compile(
-    r"\b(?:use|using|follow|match|copy|benchmark|calibrate|treat)\b"
-    r"[^.\n]{0,120}"
-    r"(?:examples/|example\s+texture|showcase\s+texture)"
-    r"[^.\n]{0,60}\b(?:as|for)\b"
-    r"[^.\n]{0,30}\b(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
-    re.IGNORECASE,
-)
-EXAMPLE_IS_STANDARD_RE = re.compile(
-    r"(?:examples/|example\s+texture|showcase\s+texture)"
-    r"[^.\n]{0,80}\b(?:is|are)\b\s+(?:the\s+)?"
-    r"(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
-    re.IGNORECASE,
-)
-NEGATION_RE = re.compile(
-    r"\b(?:not|never|no|do\s+not|avoid|forbidden)\b",
-    re.IGNORECASE,
-)
 
 
 def main() -> int:
@@ -193,12 +166,6 @@ def main() -> int:
                 continue
             if not (md.parent / clean).resolve().exists():
                 errors.append(f"{md.relative_to(root)}: broken link {target!r}")
-        for lineno, line in enumerate(text.splitlines(), 1):
-            negated = bool(NEGATION_RE.search(line))
-            if not negated and (POSITIVE_USE_RE.search(line) or EXAMPLE_IS_STANDARD_RE.search(line)):
-                errors.append(
-                    f"{md.relative_to(root)}:{lineno}: example texture/example treated as a standard"
-                )
 
     skill = root / "SKILL.md"
     if skill.is_file():

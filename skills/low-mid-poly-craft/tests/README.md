@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions used to check the low-mid rule: low actual budget, mid perceived quality. None uses example low-poly or an example mesh. **Example low-poly assets are never the standard** everywhere.
+Fictional sessions used to check the low-mid rule: low actual budget, mid perceived quality.
 
 ## Cases
 

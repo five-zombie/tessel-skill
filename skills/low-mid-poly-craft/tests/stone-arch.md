@@ -1,6 +1,6 @@
 # Fictional Session: Stone Arch Fragment
 
-Dry-run eval for planar simplification. Uses no example low-poly asset and no example mesh.
+Dry-run eval for planar simplification.
 
 ## 1. Brief
 
@@ -36,7 +36,7 @@ Assumptions: static environment prop.
 Source of truth: craft for chip; capture-principle for cut-stone planes.
 Mirror decision: no mirrored chip; upper-left only.
 Duplication decision: slab repetition allowed by quarry process, varied by cut direction.
-References: none supplied; example low-poly assets are never the standard.
+References: none supplied.
 Invariants: 800 tris max; grounded; reads at 300 px.
 Edit authorization: new prop; freeze silhouette after approval.
 Provenance: AI-assisted.
@@ -77,4 +77,4 @@ Verification: seen
 
 ## 6. Done check
 
-Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted; no example low-poly asset was used as a standard.
+Run the ten-item **Definition of done** in `SKILL.md`. Provenance states AI-assisted;

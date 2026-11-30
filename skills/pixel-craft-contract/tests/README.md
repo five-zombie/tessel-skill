@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions that test the pixel contract before drawing and the score gate before export. No example sprite or showcase art is used.
+Fictional sessions that test the pixel contract before drawing and the score gate before export.
 
 ## Cases
 

@@ -22,7 +22,7 @@ Use this only when the active tool is Tessel MCP. For other tools, keep the same
 - Mirror flags (`mirror_x`, `mirror_y`) are off by default for wear and contact marks. Enable only for a bilateral substrate and symmetric process.
 - A palette slot is not a material. Do not let one hue stand in for metal, cloth, and stone.
 - After export, re-open or re-inspect the exported texture at 1× and at the tile boundary. Scene state alone is not proof.
-- For sky/skydome surfaces, also apply the sky rules from the Tessel craft skill if it is installed; sky examples are not a texture standard.
+- For sky/skydome surfaces, also apply the sky rules from the Tessel craft skill if it is installed.
 
 ## Smallest sufficient set
 
