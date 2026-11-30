@@ -1,0 +1,25 @@
+{
+  "name": "agent-skills-collection",
+  "version": "0.1.0",
+  "description": "Installable Agent Skills for Tessel MCP craft, generic texture/material intent, and low-mid poly mesh authoring.",
+  "license": "MIT",
+  "files": [
+    "skills"
+  ],
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "codex",
+    "antigravity",
+    "agy",
+    "tessel",
+    "mcp",
+    "craft",
+    "texture",
+    "material",
+    "surface",
+    "low-poly",
+    "low-mid-poly",
+    "mesh"
+  ]
+}

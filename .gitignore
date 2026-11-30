@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.knowledges/
+knl-config.json
+.knl-config.local.json

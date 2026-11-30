@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tessel Human-Made Craft"
+  short_description: "Author Tessel assets with a human-made-feel craft contract; diagnose duplication, mirroring, and wrong medium first"
+  default_prompt: "Use $tessel-human-made-craft at the start of this Tessel MCP asset session. Diagnose generative failure modes first, capture assumptions, write a craft contract, call tools/list, build with the smallest sufficient tool set, and audit before export. Bundled example assets and sky showcase assets are not standards."
+policy:
+  allow_implicit_invocation: true

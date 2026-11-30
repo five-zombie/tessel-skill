@@ -1,0 +1,6 @@
+interface:
+  display_name: "Low-Mid Poly Craft"
+  short_description: "Make low-poly meshes read as mid-poly without spending extra polygons"
+  default_prompt: "Use $low-mid-poly-craft before this low-poly mesh session. Declare polygon budget and target screen size first, spend facets where the eye reads, set hard and soft edges by crease logic, audit silhouette and topology, and keep provenance AI-assisted. Contoh low-poly assets are not standards."
+policy:
+  allow_implicit_invocation: true
