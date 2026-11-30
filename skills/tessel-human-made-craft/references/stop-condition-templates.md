@@ -58,10 +58,12 @@ Bundled `examples/` assets and showcase sky assets are not standards here. **Sky
 
 **Then:** reopen the contract, restate invariants, and get approval before mutating. Use `history_undo` if a prior pass already drifted.
 
-## Linter contract
+## Maintenance rule
 
-Any file adding a stop-condition template must keep:
+Any file adding a stop-condition template should keep:
 
 - at least one explicit non-standard rule for `examples/` or sky examples;
 - a `Then:` action that stops mutation or asks the user;
 - no instruction to solve the block with post-processing.
+
+The shipped `lint_skill.py` checks that at least six Trigger/Then pairs exist; the three rules above are reviewed by hand.

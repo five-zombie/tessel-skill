@@ -44,6 +44,20 @@ Use a **localized route** only when the user names an exact region or property a
 
 Escalate to the full gate if orientation, face identity, scale, composition, or an approved master would change.
 
+## Companion routing
+
+This skill gates repair intent; it does not author assets. Consult another skill only when the gate escalates into a design or medium decision. No skill depends on another.
+
+| Signal | Companion | Scope |
+| --- | --- | --- |
+| Escalated mesh form, budget, or edge change | `low-mid-poly-craft` | new mesh contract only |
+| Escalated voxel grid, volume, or palette change | `voxel-craft-contract` | new build contract only |
+| Escalated sprite canvas, palette, or outline change | `pixel-craft-contract` | new sprite contract only |
+| Substrate, scale, or light-response decision | `texture-intent-contract` | surface decisions only |
+| Full cross-domain audit before export | `tessel-human-made-craft` | audit only |
+
+Do not consult a companion for a bounded fix that stays inside the locked hero view and the declared class.
+
 ## Required classification
 
 Read the user's words, not the desired implementation. Map them to exactly one class:
@@ -55,7 +69,7 @@ Read the user's words, not the desired implementation. Map them to exactly one c
 | `orientation` | face that way, turn 90 degrees, point it there | rotate | silent facade changes |
 | `composition` | not unique, too uniform, more hierarchy | hierarchy, variation, ordering | copy-paste modules |
 
-If the wording fits more than one class, choose the class that matches the **visible symptom**, then ask before doing anything else.
+If the wording fits more than one class, choose the class that matches the **visible symptom**, then ask before doing anything else. Record it in the repair plan as `Request class: <surface/finish | form/scale | orientation | composition>`.
 
 ## Intent mirror and confidence score
 
@@ -120,10 +134,12 @@ If both sides are modeled as `rear`, rotation cannot fix the problem. Build a pr
 
 ## Before/after assertion
 
-Write one checkable sentence before mutating:
+Write the planned operations and one checkable sentence before mutating:
 
 ```text
+Planned operations: <allowed operations for the class>
 Assertion: after the repair, the hero view sees the front facade of both volumes; no rear facade is visible.
+Provenance: AI-assisted
 ```
 
 After mutating, verify it. If the render cannot be seen, ask the user to confirm. Do not claim success from tool output alone.

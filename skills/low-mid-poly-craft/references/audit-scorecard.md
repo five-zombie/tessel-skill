@@ -66,4 +66,4 @@ Verification is seen or user-confirmed
 
 After any repair, re-score all three levels. Do not carry a previous score forward.
 
-Run `python3 scripts/score_audit.py <audit-report>` before export. See [lowpoly-audit.md](lowpoly-audit.md) for the qualitative checks behind each level.
+Run `python3 <skill-dir>/scripts/score_audit.py <audit-report>` before export, resolving `<skill-dir>` relative to this skill's `SKILL.md`, not the user's project root. See [lowpoly-audit.md](lowpoly-audit.md) for the qualitative checks behind each level.

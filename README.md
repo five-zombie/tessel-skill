@@ -54,6 +54,7 @@ The skills deliberately share one workflow shape: decide intent and write a cont
 │   └── test_voxel_contract.py
 └── skills/
     ├── tessel-human-made-craft/
+    │   ├── README.md
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
     │   ├── references/
@@ -72,49 +73,52 @@ The skills deliberately share one workflow shape: decide intent and write a cont
     │       ├── lowpoly-prop.md
     │       └── pixel-sprite.md
     ├── texture-intent-contract/
-        ├── SKILL.md
-        ├── agents/openai.yaml
-        ├── references/
-        │   ├── light-response.md
-        │   ├── material-logic.md
-        │   ├── scale-and-tiling.md
-        │   ├── stop-condition-templates.md
-        │   ├── tessel-module.md
-        │   ├── texture-audit.md
-        │   └── texture-tells.md
-        ├── scripts/lint_skill.py
-        ├── tests/
-        │   ├── README.md
-        │   ├── cloth-character.md
-        │   ├── metal-prop.md
-        │   └── stone-tile-set.md
+    │   ├── README.md
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   ├── references/
+    │   │   ├── light-response.md
+    │   │   ├── material-logic.md
+    │   │   ├── scale-and-tiling.md
+    │   │   ├── stop-condition-templates.md
+    │   │   ├── tessel-module.md
+    │   │   ├── texture-audit.md
+    │   │   └── texture-tells.md
+    │   ├── scripts/lint_skill.py
+    │   └── tests/
+    │       ├── README.md
+    │       ├── cloth-character.md
+    │       ├── metal-prop.md
+    │       └── stone-tile-set.md
     ├── low-mid-poly-craft/
-        ├── SKILL.md
-        ├── agents/openai.yaml
-        ├── references/
-        │   ├── audit-scorecard.md
-        │   ├── edge-map-template.md
-        │   ├── facet-and-edge-strategy.md
-        │   ├── joint-patterns.md
-        │   ├── lowpoly-audit.md
-        │   ├── lowpoly-tells.md
-        │   ├── material-and-shading.md
-        │   ├── perceived-density.md
-        │   ├── platform-and-lod.md
-        │   ├── repair-playbook.md
-        │   ├── silhouette-and-proportion.md
-        │   ├── stop-condition-templates.md
-        │   ├── tessel-module.md
-        │   └── topology-budget.md
-        ├── scripts/check_contract.py
-        ├── scripts/score_audit.py
-        ├── scripts/lint_skill.py
-        ├── tests/
-        │   ├── README.md
-        │   ├── camera-prop.md
-        │   ├── character-bust.md
-        │   └── stone-arch.md
+    │   ├── README.md
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   ├── references/
+    │   │   ├── audit-scorecard.md
+    │   │   ├── edge-map-template.md
+    │   │   ├── facet-and-edge-strategy.md
+    │   │   ├── joint-patterns.md
+    │   │   ├── lowpoly-audit.md
+    │   │   ├── lowpoly-tells.md
+    │   │   ├── material-and-shading.md
+    │   │   ├── perceived-density.md
+    │   │   ├── platform-and-lod.md
+    │   │   ├── repair-playbook.md
+    │   │   ├── silhouette-and-proportion.md
+    │   │   ├── stop-condition-templates.md
+    │   │   ├── tessel-module.md
+    │   │   └── topology-budget.md
+    │   ├── scripts/check_contract.py
+    │   ├── scripts/score_audit.py
+    │   ├── scripts/lint_skill.py
+    │   └── tests/
+    │       ├── README.md
+    │       ├── camera-prop.md
+    │       ├── character-bust.md
+    │       └── stone-arch.md
     ├── repair-intent-gate/
+    │   ├── README.md
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
     │   ├── references/
@@ -129,6 +133,7 @@ The skills deliberately share one workflow shape: decide intent and write a cont
     │       ├── character-orientation.md
     │       └── texture-polish.md
     ├── pixel-craft-contract/
+    │   ├── README.md
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
     │   ├── references/
@@ -147,6 +152,7 @@ The skills deliberately share one workflow shape: decide intent and write a cont
     │       ├── character-sprite.md
     │       └── tile-set.md
     └── voxel-craft-contract/
+        ├── README.md
         ├── SKILL.md
         ├── agents/openai.yaml
         ├── references/

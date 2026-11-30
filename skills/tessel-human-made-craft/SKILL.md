@@ -13,7 +13,7 @@ Load this skill **before the first scene mutation** of a Tessel MCP asset sessio
 
 1. Bundled assets in Tessel's `examples/` directory are **not** the standard, a reference board, a calibration set, or proof of quality. Do not inspect them, match them, or derive style rules from them.
 2. Sky example assets are not the standard either. This includes any "sky example asset" supplied as a showcase. The default is: **sky example assets are never the standard**. A user may authorize a reference for **one session only**; that permission never persists into future sessions or into this shipped skill.
-3. The target is **human-made feel**: visible authorship, motivated decisions, causal marks. It does **not** mean claiming a purely human-authored asset when AI assisted. Keep provenance truthful.
+3. The target is **human-made-feel**: visible authorship, motivated decisions, causal marks. It does **not** mean claiming a purely human-authored asset when AI assisted. Keep provenance truthful.
 4. References are allowed only for stated principles (light behavior, material response, proportion, function), never for copying an arrangement, a living artist's signature style, or an example asset's layout.
 
 Read supporting references when needed:
@@ -39,6 +39,20 @@ Use a **localized route** when the user asks for one bounded technical fix with 
 4. Still obey the non-negotiable rules and still audit before export.
 
 If the localized fix would change identity, symmetry, composition, or the approved master, stop and escalate to the full workflow.
+
+## Companion routing
+
+This skill owns the Tessel MCP lifecycle: start → contract → build → audit → export. It does not replace a medium contract. No skill loads another automatically.
+
+| Signal | Companion | Scope |
+| --- | --- | --- |
+| Pixel canvas, palette, or frame discipline needs its own gate | `pixel-craft-contract` | medium contract only |
+| Voxel grid, budget, or face-value discipline needs its own gate | `voxel-craft-contract` | medium contract only |
+| Mesh budget, facets, edges, or LOD needs its own gate | `low-mid-poly-craft` | medium contract only |
+| Surface substrate, scale, or light response needs its own decision | `texture-intent-contract` | surface decisions only |
+| Existing asset needs an intent gate before a bounded fix | `repair-intent-gate` | repair intent gate only |
+
+Keep one medium grammar per asset (step 2). Consult a companion only when its specific gate adds a decision this skill does not define; this table is routing, not a call chain.
 
 ## Session workflow
 
@@ -85,7 +99,7 @@ Every choice must be explainable as capture, craft, story, or function. A choice
 ### 4. Build with tools, not with adjectives
 
 1. **Discover tools.** Call MCP `tools/list` in this session and use the names and schemas it returns. Never guess parameter names, invent tools, or reuse remembered names without this check. Tool names in the playbook are examples from the current schema and may drift; `tools/list` wins.
-2. **Cap tool exploration.** Choose the smallest sufficient tool set for the current pass. Do not explore all 169 tools because they exist.
+2. **Cap tool exploration.** Choose the smallest sufficient tool set for the current pass. Do not explore every tool definition just because it exists.
 3. **Work in passes.** Silhouette → major forms → joints/mechanics → surface marks → animation → audit → export. Use `scene_batch` for atomic multi-call passes and `$N.field` placeholders to carry returned `node_id`s forward.
 4. **Inspect between passes.** `pixel_inspect`, `voxel_inspect`, `mesh_inspect`, `mesh_list_vertices`, `character_inspect_weights`, `character_sample_pose`, `scene_inspect`. Do not stack blind mutations.
 5. **Apply causal irregularity only.** Put wear where hands, weather, friction, gravity, or assembly would create it. Use mirror flags only where the subject itself is symmetric. Keep quiet regions quiet. See the playbook for mode-specific tool mappings and [sky-assets.md](references/sky-assets.md) for sky.
@@ -150,6 +164,6 @@ Reject or repair when any of these remain:
 
 ## Prompt discipline
 
-When translating the brief into tool arguments or a Direct AI prompt, use observable causes instead of quality soup. Avoid "masterpiece, stunning, ultra-detailed, 8K, HDR, cinematic" as substitutes for decisions. Describe who/what, doing what, where, viewed from where, under what motivated light, through which medium, with which material consequences. "Handmade"/"human-made feel" is only allowed when the contract says what visible decisions produce it.
+When translating the brief into tool arguments or a Direct AI prompt, use observable causes instead of quality soup. Avoid "masterpiece, stunning, ultra-detailed, 8K, HDR, cinematic" as substitutes for decisions. Describe who/what, doing what, where, viewed from where, under what motivated light, through which medium, with which material consequences. "Handmade"/"human-made-feel" is only allowed when the contract says what visible decisions produce it.
 
 A concrete translation looks like: brief sentence → contract line → smallest tool pass → audit check. The worked example in [tests/brief-to-contract.md](tests/brief-to-contract.md) uses a dusk sky texture and no example assets.

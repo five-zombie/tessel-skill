@@ -36,7 +36,7 @@ REQUIRED_PHRASES = [
 ]
 
 BUDGET_RE = re.compile(
-    r"(?im)^(?:medium|budget)[^\n]*?(\d[\d,\s]*)\s*(?:triangles|tris)\b"
+    r"(?im)^(?:medium|budget)[^\n]*?(\d[\d,\s]*)\s*(?:triangles|tris|quads)\b"
 )
 TARGET_SIZE_RE = re.compile(r"(?im)^target screen size[^\n]*?:\s*(\d+)\s*(?:px|pixels)\b")
 ALLOCATION_RE = re.compile(r"(?im)^budget allocation:\s*(.+)$")

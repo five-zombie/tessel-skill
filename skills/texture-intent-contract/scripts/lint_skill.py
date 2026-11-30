@@ -148,13 +148,13 @@ EXTERNAL_LINK_RE = re.compile(r"^(?:https?://|mailto:|#)")
 POSITIVE_USE_RE = re.compile(
     r"\b(?:use|using|follow|match|copy|benchmark|calibrate|treat)\b"
     r"[^.\n]{0,120}"
-    r"(?:examples/|example\s+texture|example\s+texture|showcase\s+texture)"
+    r"(?:examples/|example\s+texture|showcase\s+texture)"
     r"[^.\n]{0,60}\b(?:as|for)\b"
     r"[^.\n]{0,30}\b(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
     re.IGNORECASE,
 )
 EXAMPLE_IS_STANDARD_RE = re.compile(
-    r"(?:examples/|example\s+texture|example\s+texture|showcase\s+texture)"
+    r"(?:examples/|example\s+texture|showcase\s+texture)"
     r"[^.\n]{0,80}\b(?:is|are)\b\s+(?:the\s+)?"
     r"(?:standard|reference|benchmark|calibration|quality\s+bar)\b",
     re.IGNORECASE,

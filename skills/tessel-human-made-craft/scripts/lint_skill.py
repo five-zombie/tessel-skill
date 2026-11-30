@@ -43,7 +43,7 @@ REQUIRED_TOKENS = {
         "Duplication decision",
         "Stop conditions",
         "Definition of done",
-        "human-made feel",
+        "human-made-feel",
         "sky example assets are never the standard",
         "purely human-authored",
         "smallest sufficient tool set",

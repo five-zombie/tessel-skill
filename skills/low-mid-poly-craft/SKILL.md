@@ -96,8 +96,8 @@ Ask only these six questions. First extract every answer already present in the 
 
 ```text
 Intent / Moment
-Medium: low-mid poly
-Budget (total triangles/quads) + per-region allocation
+Medium: low-mid poly, <N> triangles max
+Budget allocation: <region> <n> / <region> <n> / ... / hidden <n>
 Target screen size: <N> px (camera distance)
 Silhouette signature
 Facet hierarchy (macro planes / meso turns / micro implied)

@@ -23,7 +23,7 @@ Topology + budget: <0-100>
 Verification: seen / user-confirmed / none
 ```
 
-Weights are 40 / 30 / 30. Pass requires overall 80 or above, no level below 60, and verification of `seen` or `user-confirmed`. Run `python3 scripts/score_audit.py <audit-report>`. A failed score routes to the repair playbook by failed level. Do not carry a previous score forward after a repair.
+Weights are 40 / 30 / 30. Pass requires overall 80 or above, no level below 60, and verification of `seen` or `user-confirmed`. Run `python3 <skill-dir>/scripts/score_audit.py <audit-report>` with `<skill-dir>` resolved relative to this skill's `SKILL.md`, not the project root. A failed score routes to the repair playbook by failed level. Do not carry a previous score forward after a repair.
 
 ## Region re-check
 

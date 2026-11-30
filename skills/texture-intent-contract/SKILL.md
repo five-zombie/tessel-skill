@@ -44,6 +44,20 @@ Use a **localized route** when the user asks for one bounded technical fix with 
 
 Escalate to the full workflow if substrate, scale, history, symmetry, or an approved master would change.
 
+## Companion routing
+
+Consult another skill only when the request crosses that skill's boundary. No skill depends on another.
+
+| Signal | Companion | Scope |
+| --- | --- | --- |
+| Mesh form, budget, facets, or edges must be decided | `low-mid-poly-craft` | form decisions only |
+| Voxel grid, volume, or face value must be decided | `voxel-craft-contract` | volume decisions only |
+| Sprite grid or palette discipline must be decided | `pixel-craft-contract` | grid decisions only |
+| Full asset audit before export, across craft domains | `tessel-human-made-craft` | audit only |
+| User asks to polish or fix an existing surface | `repair-intent-gate` | repair intent gate only |
+
+Do not consult a companion for a bounded surface fix this skill already covers.
+
 ## Step 0 — diagnose before designing
 
 Name the likely AI defaults, then mark each permitted or forbidden by cause:
