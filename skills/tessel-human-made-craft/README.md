@@ -1,6 +1,6 @@
 # tessel-human-made-craft
 
-Agent skill for Tessel MCP asset sessions. It makes an AI agent author assets that read as intentionally made by defining its own quality standard **from a causal contract derived from the brief**.
+Agent skill for Tessel MCP asset sessions. It makes an AI agent author assets that read as intentionally made by defining its own quality standard **in a causal contract**.
 
 
 ## What it enforces

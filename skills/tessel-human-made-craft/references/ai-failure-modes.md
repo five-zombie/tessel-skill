@@ -2,7 +2,7 @@
 
 Diagnose these **before** the brief is turned into tool calls. The question is not "does this look detailed?" but "would a human have made this decision, and why?"
 
-This standard is defined here, from the brief and from cause. For sky-specific causes, read [sky-assets.md](sky-assets.md).
+This standard is defined here, from cause. For sky-specific causes, read [sky-assets.md](sky-assets.md).
 
 ## 1. Duplication — copy-paste used as design
 

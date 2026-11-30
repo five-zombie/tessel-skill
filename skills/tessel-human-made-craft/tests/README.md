@@ -1,6 +1,6 @@
 # Eval Set
 
-Fictional sessions used to check that the skill generalizes across modes. Each is derived from a brief only.
+Fictional sessions used to check that the skill generalizes across modes.
 
 ## Cases
 

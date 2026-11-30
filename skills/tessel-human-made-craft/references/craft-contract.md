@@ -2,7 +2,7 @@
 
 Write this contract before the first mutating tool call. It is the record of decisions that make the asset read as intentionally authored; if a line cannot be justified as capture, craft, story, or function, delete it.
 
-Derive the contract from the user's brief and the failure-mode audit in [ai-failure-modes.md](ai-failure-modes.md); for sky, also [sky-assets.md](sky-assets.md).
+Derive the contract from the user's request, the current scene, and the failure-mode audit in [ai-failure-modes.md](ai-failure-modes.md); for sky, also [sky-assets.md](sky-assets.md).
 
 ```text
 Intent: <what the asset communicates and why it exists>
